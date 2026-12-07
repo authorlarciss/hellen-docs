@@ -81,5 +81,6 @@ hellen new /tmp/probe --domain=probe --role=beta && hellen check /tmp/probe
 
 1. `CHARTER.md` — договорённости экосистемы.
 2. `HANDOFF.md` — где остановились и что дальше.
+3. `BACKGROUND.md` — что было в легаси, что переносим и чего в уставе ещё нет.
 3. `lambda/ARCHITECTURE.md` конкретного проекта.
 4. `lambda/adr/` — решения, которые нельзя пересматривать молча.

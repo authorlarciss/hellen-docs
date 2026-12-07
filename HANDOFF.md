@@ -60,6 +60,13 @@ cd ~/Projects/Hellenic/hellen-omicron && .venv/bin/hellen check .
 
 Если `.venv` нет: `uv sync --extra dev`.
 
+## Что из легаси ещё не перенесено
+
+Полный список — `BACKGROUND.md §6` (18 пунктов). Ближайшие по важности:
+владелец фасета и слияние, ревизии/`ETag`/undo, `frame_id`, привязки
+(`attach`/`detach`), идемпотентность записи, `context_mode` и ротация,
+`BINDING_LOST`.
+
 ## Грабли, на которые уже наступали
 
 - **«Слои» вместо модулей** — см. `AGENTS.md §1`. Модули независимы.
