@@ -38,7 +38,7 @@
 | **hellen-omicron** | генератор проектов | работает, `f3af06c` |
 | **hellen-alphabet** | адрес, провенанс, вид, возможность | работает, `c62a3c0` |
 | **hellen-axis** | модель объектов, контракт 9 | работает, `b9c166a` |
-| **hellen-ledger** | летопись сессий | не начат |
+| **hellen-ledger** | летопись: лог, lease, турны, пины | работает, `5883e69` |
 | **hellen-agora** | сборка и хостинг модулей | не начат |
 | **hellen-agent** | рантайм сессий | не начат |
 | **hellen-bridge** | стык летописи и модели | не начат |
@@ -52,6 +52,7 @@
 
 1. ~~`hellen-omicron` — генератор~~ — сделано.
 2. ~~`hellen-alphabet` — четыре типа и резолвер адресов~~ — сделано.
-3. ~~`hellen-axis` (контракт 9)~~ — сделано; дальше `hellen-ledger`, sync/deletion и `hellen-bridge`.
+3. ~~`hellen-axis` (контракт 9)~~ — сделано.
+4. ~~`hellen-ledger` (открытый kind, лог, lease, миграции)~~ — сделано; дальше `hellen-bridge`, sync/deletion и S1.
 
 Подробно — `CHARTER.md §5`, текущее состояние — `HANDOFF.md`.

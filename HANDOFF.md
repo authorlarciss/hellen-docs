@@ -10,6 +10,7 @@
 | `hellen-omicron` | генератор проектов, зелёный | `f3af06c` |
 | `hellen-alphabet` | четыре типа, реестры и резолвер адресов, зелёный | `c62a3c0` |
 | `hellen-axis` | контракт 9: модель, порты, Core, memory/json/sqlite | `b9c166a` |
+| `hellen-ledger` | открытый kind, append-only лог, lease, миграции | `5883e69` |
 
 `hellen-omicron` умеет:
 
@@ -32,11 +33,13 @@ hellen --version
 
 ## Чего ещё нет
 
-- `hellen-ledger` — летопись (следующий шаг).
-- `hellen-bridge`, клиенты.
+- `hellen-bridge` — `to_entities()` v1 и `IProvider` поверх летописи
+  (следующий шаг).
+- `hellen-agora`, `hellen-agent`, клиенты, UI.
 - `hellen-axis`: `plan_sync`/`apply_plan`/`merge_entity`, явная
-  `tombstone_entity` с проверкой входящих ссылок, `collect_dangling`;
-  `IProvider` объявлен, но реализации в этом репозитории нет.
+  `tombstone_entity` с проверкой входящих ссылок, `collect_dangling`.
+- `hellen-ledger`: сборка контекста и `frame_id`, склад выжимок диапазона
+  и привязки, `verify`-индекс, CLI/MCP.
 - Генератор белых списков import-linter: контракт нового модуля пока
   требует ручной правки `pyproject.toml` (см. «Грабли»).
 - Сборка колеса внутри `hellen check` (пока отдельно: `make wheel`;
@@ -44,14 +47,12 @@ hellen --version
 
 ## Ближайшие шаги
 
-1. `hellen new ../hellen-ledger --domain=ledger --role=beta`: открытый
-   `kind`, честный forward-compat (сырая строка сохраняется), URI
-   `hellen://ledger/…`, версия схемы и миграции, проекция
-   `to_entities()` v1.
-2. `hellen-axis`: sync/deletion — `plan_sync`/`apply_plan`/`merge_entity`
-   (ADR-0016/0018), `tombstone_entity` с проверкой входящих ссылок
-   (ADR-0025), `collect_dangling`. Это долг модели, закрыть до стыка.
-3. `hellen-bridge` + `readonly` (шаг 4 устава).
+1. `hellen new ../hellen-bridge --domain=bridge --role=delta`:
+   `to_entities()` v1 (сессии, турны, пины, выжимки → объекты модели) и
+   `IProvider` поверх летописи. Один адаптер, `readonly` в возможностях.
+2. `hellen-axis`: sync/deletion — `plan_sync`/`apply_plan`/`merge_entity`,
+   `tombstone_entity` с проверкой входящих ссылок, `collect_dangling`.
+3. `hellen-agora`/`hellen-agent` и срез S1 (шаг 5 устава).
 
 ## Открытые вопросы (нужна воля Пользователя)
 
@@ -66,10 +67,11 @@ hellen --version
 
 > Прочитай по порядку `~/Projects/Hellenic/hellen-docs/AGENTS.md`,
 > `HANDOFF.md`, `BACKGROUND.md` (§6 — что ещё не перенесено). Проверь, что
-> репозитории чистые. Продолжай с шага 3 устава: `hellen new ../hellen-ledger
-> --domain=ledger --role=beta`, затем открытый `kind`, forward-compat, URI,
-> миграции и `to_entities()` v1. Перед «готово» — `hellen check .` и
-> генерация probe-проекта для `--role=alpha` и `--role=gamma`.
+> репозитории чистые. Продолжай с шага 4 устава: `hellen new
+> ../hellen-bridge --domain=bridge --role=delta`, затем `to_entities()` v1
+> (сессии, турны, пины, выжимки → объекты модели) и `IProvider` поверх
+> летописи, с `readonly`. Перед «готово» — `hellen check .` и генерация
+> probe-проекта для `--role=alpha` и `--role=gamma`.
 
 Что агент должен знать до первого действия:
 
@@ -86,9 +88,11 @@ cd ~/Projects/Hellenic/hellen-docs && git log --oneline -3
 cd ~/Projects/Hellenic/hellen-omicron && git log --oneline -3
 cd ~/Projects/Hellenic/hellen-alphabet && git log --oneline -3
 cd ~/Projects/Hellenic/hellen-axis && git log --oneline -3
+cd ~/Projects/Hellenic/hellen-ledger && git log --oneline -3
 cd ~/Projects/Hellenic/hellen-omicron && .venv/bin/hellen check .
 cd ~/Projects/Hellenic/hellen-alphabet && PATH="$HOME/Projects/Hellenic/hellen-omicron/.venv/bin:$PATH" hellen check .
 cd ~/Projects/Hellenic/hellen-axis && PATH="$PWD/.venv/bin:$HOME/Projects/Hellenic/hellen-omicron/.venv/bin:$PATH" hellen check .
+cd ~/Projects/Hellenic/hellen-ledger && PATH="$PWD/.venv/bin:$HOME/Projects/Hellenic/hellen-omicron/.venv/bin:$PATH" hellen check .
 ```
 
 Если `.venv` нет: `uv sync --extra dev` (в каждом проекте).
@@ -99,7 +103,9 @@ cd ~/Projects/Hellenic/hellen-axis && PATH="$PWD/.venv/bin:$HOME/Projects/Hellen
 владелец фасета и слияние, ревизии/`ETag`/undo, `frame_id`, привязки
 (`attach`/`detach`), идемпотентность записи, `context_mode` и ротация,
 `BINDING_LOST`. В `hellen-axis` уже есть ревизии и владельцы фасетов; sync
-и deletion ещё не перенесены.
+и deletion ещё не перенесены. В `hellen-ledger` есть лог, lease, турны,
+пины, выжимки турна и verify, но нет сборки контекста, выжимок диапазона,
+привязок и индекса.
 
 ## Грабли, на которые уже наступали
 
@@ -119,4 +125,12 @@ cd ~/Projects/Hellenic/hellen-axis && PATH="$PWD/.venv/bin:$HOME/Projects/Hellen
   снимок целиком; семантика наследуется от `MemoryStorage`, а не выводится
   из SQL (ADR-0013).
 - **PEP 660 editable и mypy** — mypy не видит editable-пакет алфавита;
-  `mypy_path` в `hellen-axis` указывает на `../hellen-alphabet`.
+  `mypy_path` в `hellen-axis` и `hellen-ledger` указывает на
+  `../hellen-alphabet`.
+- **Летопись и модель** — не импортируют друг друга; `to_entities()` живёт
+  только в `hellen-bridge` (ADR-0002). Не «упрощать», положив проекцию в
+  ledger.
+- **Открытый kind** — неизвестный вид не ошибка; сырой payload и лишние
+  поля сохраняются. Закрытый `StrEnum` — ошибка LarStore.
+- **Манифесты летописи** — JSON, а не легаси-TOML; `log.jsonl` —
+  `O_APPEND`+`fsync`, не перезапись.
