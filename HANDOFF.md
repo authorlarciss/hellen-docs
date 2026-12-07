@@ -11,6 +11,7 @@
 | `hellen-alphabet` | четыре типа, реестры и резолвер адресов, зелёный | `c62a3c0` |
 | `hellen-axis` | контракт 9: модель, порты, Core, memory/json/sqlite | `b9c166a` |
 | `hellen-ledger` | открытый kind, append-only лог, lease, миграции | `5883e69` |
+| `hellen-bridge` | проекция летописи в модель и read-only IProvider | `c15f3e4` |
 
 `hellen-omicron` умеет:
 
@@ -33,9 +34,10 @@ hellen --version
 
 ## Чего ещё нет
 
-- `hellen-bridge` — `to_entities()` v1 и `IProvider` поверх летописи
-  (следующий шаг).
-- `hellen-agora`, `hellen-agent`, клиенты, UI.
+- `hellen-agora` (шлюз и хостинг модулей), `hellen-agent`, клиенты, UI.
+- `hellen-bridge`: привязки (`attachment`) и выжимки диапазона
+  (`Summary`), инкрементальный индекс; сейчас `get`/`query` сканируют
+  логи.
 - `hellen-axis`: `plan_sync`/`apply_plan`/`merge_entity`, явная
   `tombstone_entity` с проверкой входящих ссылок, `collect_dangling`.
 - `hellen-ledger`: сборка контекста и `frame_id`, склад выжимок диапазона
@@ -47,12 +49,13 @@ hellen --version
 
 ## Ближайшие шаги
 
-1. `hellen new ../hellen-bridge --domain=bridge --role=delta`:
-   `to_entities()` v1 (сессии, турны, пины, выжимки → объекты модели) и
-   `IProvider` поверх летописи. Один адаптер, `readonly` в возможностях.
+1. `hellen new ../hellen-agora --domain=agora --role=psi`: шлюз и хостинг
+   модулей, реестр плагинов, HTTP `/api/v1`, `/schema`, `readonly`;
+   срез S1 — сессия и архив в UI, поиск по двум осям, правка запрещена.
 2. `hellen-axis`: sync/deletion — `plan_sync`/`apply_plan`/`merge_entity`,
    `tombstone_entity` с проверкой входящих ссылок, `collect_dangling`.
-3. `hellen-agora`/`hellen-agent` и срез S1 (шаг 5 устава).
+3. `hellen-ledger`: сборка контекста/`frame_id`, выжимки диапазона,
+   привязки, `verify`-индекс; затем `hellen-agent`/клиенты.
 
 ## Открытые вопросы (нужна воля Пользователя)
 
@@ -67,11 +70,11 @@ hellen --version
 
 > Прочитай по порядку `~/Projects/Hellenic/hellen-docs/AGENTS.md`,
 > `HANDOFF.md`, `BACKGROUND.md` (§6 — что ещё не перенесено). Проверь, что
-> репозитории чистые. Продолжай с шага 4 устава: `hellen new
-> ../hellen-bridge --domain=bridge --role=delta`, затем `to_entities()` v1
-> (сессии, турны, пины, выжимки → объекты модели) и `IProvider` поверх
-> летописи, с `readonly`. Перед «готово» — `hellen check .` и генерация
-> probe-проекта для `--role=alpha` и `--role=gamma`.
+> репозитории чистые. Продолжай с шага 5 устава: `hellen new
+> ../hellen-agora --domain=agora --role=psi`, затем реестр плагинов, HTTP
+> `/api/v1`, `/schema` и `readonly`; собери срез S1 (сессия и архив в UI,
+> поиск по двум осям, правка запрещена). Перед «готово» — `hellen check .`
+> и генерация probe-проекта для `--role=alpha` и `--role=gamma`.
 
 Что агент должен знать до первого действия:
 
@@ -89,10 +92,12 @@ cd ~/Projects/Hellenic/hellen-omicron && git log --oneline -3
 cd ~/Projects/Hellenic/hellen-alphabet && git log --oneline -3
 cd ~/Projects/Hellenic/hellen-axis && git log --oneline -3
 cd ~/Projects/Hellenic/hellen-ledger && git log --oneline -3
+cd ~/Projects/Hellenic/hellen-bridge && git log --oneline -3
 cd ~/Projects/Hellenic/hellen-omicron && .venv/bin/hellen check .
 cd ~/Projects/Hellenic/hellen-alphabet && PATH="$HOME/Projects/Hellenic/hellen-omicron/.venv/bin:$PATH" hellen check .
 cd ~/Projects/Hellenic/hellen-axis && PATH="$PWD/.venv/bin:$HOME/Projects/Hellenic/hellen-omicron/.venv/bin:$PATH" hellen check .
 cd ~/Projects/Hellenic/hellen-ledger && PATH="$PWD/.venv/bin:$HOME/Projects/Hellenic/hellen-omicron/.venv/bin:$PATH" hellen check .
+cd ~/Projects/Hellenic/hellen-bridge && PATH="$PWD/.venv/bin:$HOME/Projects/Hellenic/hellen-omicron/.venv/bin:$PATH" hellen check .
 ```
 
 Если `.venv` нет: `uv sync --extra dev` (в каждом проекте).
@@ -105,7 +110,8 @@ cd ~/Projects/Hellenic/hellen-ledger && PATH="$PWD/.venv/bin:$HOME/Projects/Hell
 `BINDING_LOST`. В `hellen-axis` уже есть ревизии и владельцы фасетов; sync
 и deletion ещё не перенесены. В `hellen-ledger` есть лог, lease, турны,
 пины, выжимки турна и verify, но нет сборки контекста, выжимок диапазона,
-привязок и индекса.
+привязок и индекса. В `hellen-bridge` есть проекция и read-only провайдер,
+но нет привязок/выжимок диапазона и инкрементального индекса.
 
 ## Грабли, на которые уже наступали
 
@@ -134,3 +140,7 @@ cd ~/Projects/Hellenic/hellen-ledger && PATH="$PWD/.venv/bin:$HOME/Projects/Hell
   поля сохраняются. Закрытый `StrEnum` — ошибка LarStore.
 - **Манифесты летописи** — JSON, а не легаси-TOML; `log.jsonl` —
   `O_APPEND`+`fsync`, не перезапись.
+- **Проекция в bridge** — `to_entities()` не кладётся в летопись; bridge
+  зависит от ledger+axis, обратных импортов нет. Объекты только
+  `readonly`; `query` использует `MemoryStorage` как временный вычислитель,
+  а не durable-копию.
