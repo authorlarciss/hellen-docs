@@ -9,9 +9,10 @@
 | `hellen-docs` | устав, правила агентов, этот файл | — (первый) |
 | `hellen-omicron` | генератор проектов, зелёный | `f3af06c` |
 | `hellen-alphabet` | четыре типа, реестры и резолвер адресов, зелёный | `c62a3c0` |
-| `hellen-axis` | контракт 9: модель, порты, Core, memory/json/sqlite | `b9c166a` |
+| `hellen-axis` | контракт 9: модель, порты, Core, memory/json/sqlite | `b9792ca` |
 | `hellen-ledger` | открытый kind, append-only лог, lease, миграции | `5883e69` |
 | `hellen-bridge` | проекция летописи в модель и read-only IProvider | `c15f3e4` |
+| `hellen-agora` | реестр плагинов, HTTP API v1, readonly | `57ab660` |
 
 `hellen-omicron` умеет:
 
@@ -34,7 +35,11 @@ hellen --version
 
 ## Чего ещё нет
 
-- `hellen-agora` (шлюз и хостинг модулей), `hellen-agent`, клиенты, UI.
+- `hellen-ui` — визуальный S1: архив/сессия, поиск по `kind`/`text`,
+  `readonly`; API v1 уже готов.
+- `hellen-agent`, `hellen-tg`, `hellen-desk`, клиенты.
+- `hellen-agora`: auth/token/cookie/CSRF, проекты, sync, артефакты,
+  журнал/undo, `hellen.storage`-плагины.
 - `hellen-bridge`: привязки (`attachment`) и выжимки диапазона
   (`Summary`), инкрементальный индекс; сейчас `get`/`query` сканируют
   логи.
@@ -49,9 +54,9 @@ hellen --version
 
 ## Ближайшие шаги
 
-1. `hellen new ../hellen-agora --domain=agora --role=psi`: шлюз и хостинг
-   модулей, реестр плагинов, HTTP `/api/v1`, `/schema`, `readonly`;
-   срез S1 — сессия и архив в UI, поиск по двум осям, правка запрещена.
+1. `hellen new ../hellen-ui --domain=ui --role=gamma`: статический бандл
+   S1 — архив и сессия, поиск по `kind`/`text`, правка запрещена; только
+   HTTP-контракт `/api/v1`, без домена в UI.
 2. `hellen-axis`: sync/deletion — `plan_sync`/`apply_plan`/`merge_entity`,
    `tombstone_entity` с проверкой входящих ссылок, `collect_dangling`.
 3. `hellen-ledger`: сборка контекста/`frame_id`, выжимки диапазона,
@@ -70,11 +75,11 @@ hellen --version
 
 > Прочитай по порядку `~/Projects/Hellenic/hellen-docs/AGENTS.md`,
 > `HANDOFF.md`, `BACKGROUND.md` (§6 — что ещё не перенесено). Проверь, что
-> репозитории чистые. Продолжай с шага 5 устава: `hellen new
-> ../hellen-agora --domain=agora --role=psi`, затем реестр плагинов, HTTP
-> `/api/v1`, `/schema` и `readonly`; собери срез S1 (сессия и архив в UI,
-> поиск по двум осям, правка запрещена). Перед «готово» — `hellen check .`
-> и генерация probe-проекта для `--role=alpha` и `--role=gamma`.
+> репозитории чистые. Продолжай с шага 5 устава: `hellen new ../hellen-ui
+> --domain=ui --role=gamma`, затем статический бандл S1 — архив и сессия,
+> поиск по `kind`/`text`, `readonly`; только HTTP-контракт `/api/v1`, без
+> домена в UI. Перед «готово» — `hellen check .` и генерация probe-проекта
+> для `--role=alpha` и `--role=gamma`.
 
 Что агент должен знать до первого действия:
 
@@ -93,11 +98,13 @@ cd ~/Projects/Hellenic/hellen-alphabet && git log --oneline -3
 cd ~/Projects/Hellenic/hellen-axis && git log --oneline -3
 cd ~/Projects/Hellenic/hellen-ledger && git log --oneline -3
 cd ~/Projects/Hellenic/hellen-bridge && git log --oneline -3
+cd ~/Projects/Hellenic/hellen-agora && git log --oneline -3
 cd ~/Projects/Hellenic/hellen-omicron && .venv/bin/hellen check .
 cd ~/Projects/Hellenic/hellen-alphabet && PATH="$HOME/Projects/Hellenic/hellen-omicron/.venv/bin:$PATH" hellen check .
 cd ~/Projects/Hellenic/hellen-axis && PATH="$PWD/.venv/bin:$HOME/Projects/Hellenic/hellen-omicron/.venv/bin:$PATH" hellen check .
 cd ~/Projects/Hellenic/hellen-ledger && PATH="$PWD/.venv/bin:$HOME/Projects/Hellenic/hellen-omicron/.venv/bin:$PATH" hellen check .
 cd ~/Projects/Hellenic/hellen-bridge && PATH="$PWD/.venv/bin:$HOME/Projects/Hellenic/hellen-omicron/.venv/bin:$PATH" hellen check .
+cd ~/Projects/Hellenic/hellen-agora && PATH="$PWD/.venv/bin:$HOME/Projects/Hellenic/hellen-omicron/.venv/bin:$PATH" hellen check .
 ```
 
 Если `.venv` нет: `uv sync --extra dev` (в каждом проекте).
@@ -111,7 +118,9 @@ cd ~/Projects/Hellenic/hellen-bridge && PATH="$PWD/.venv/bin:$HOME/Projects/Hell
 и deletion ещё не перенесены. В `hellen-ledger` есть лог, lease, турны,
 пины, выжимки турна и verify, но нет сборки контекста, выжимок диапазона,
 привязок и индекса. В `hellen-bridge` есть проекция и read-only провайдер,
-но нет привязок/выжимок диапазона и инкрементального индекса.
+но нет привязок/выжимок диапазона и инкрементального индекса. В
+`hellen-agora` есть реестр, API v1 и readonly, но нет auth, проектов,
+sync, артефактов и журнала/undo.
 
 ## Грабли, на которые уже наступали
 
@@ -131,8 +140,15 @@ cd ~/Projects/Hellenic/hellen-bridge && PATH="$PWD/.venv/bin:$HOME/Projects/Hell
   снимок целиком; семантика наследуется от `MemoryStorage`, а не выводится
   из SQL (ADR-0013).
 - **PEP 660 editable и mypy** — mypy не видит editable-пакет алфавита;
-  `mypy_path` в `hellen-axis` и `hellen-ledger` указывает на
-  `../hellen-alphabet`.
+  `mypy_path` в `hellen-axis`, `hellen-ledger`, `hellen-bridge` и
+  `hellen-agora` указывает на соседние проекты.
+- **API-маршруты** — `ENDPOINTS` и `IMPLEMENTED` сверяются тестом; новый
+  маршрут без записи в контракт валит проверку.
+- **Реестр плагинов** — без `requires_contract` плагин отклоняется
+  (fail-closed), причина видна в `/api/v1/providers`.
+- **Агора не знает домен** — никаких `/sessions` и `if kind == "session"`;
+  только `/entities?kind=...` и generic-карточки. Правка запрещена на
+  сервере (`405 readonly`).
 - **Летопись и модель** — не импортируют друг друга; `to_entities()` живёт
   только в `hellen-bridge` (ADR-0002). Не «упрощать», положив проекцию в
   ledger.
