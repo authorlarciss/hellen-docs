@@ -9,6 +9,7 @@
 | `hellen-docs` | устав, правила агентов, этот файл | — (первый) |
 | `hellen-omicron` | генератор проектов, зелёный | `f3af06c` |
 | `hellen-alphabet` | четыре типа, реестры и резолвер адресов, зелёный | `c62a3c0` |
+| `hellen-axis` | контракт 9: модель, порты, Core, memory/json/sqlite | `b9c166a` |
 
 `hellen-omicron` умеет:
 
@@ -31,21 +32,26 @@ hellen --version
 
 ## Чего ещё нет
 
-- `hellen-axis` — модель и контракт 9 (следующий шаг).
-- `hellen-ledger`, `hellen-bridge`, клиенты.
+- `hellen-ledger` — летопись (следующий шаг).
+- `hellen-bridge`, клиенты.
+- `hellen-axis`: `plan_sync`/`apply_plan`/`merge_entity`, явная
+  `tombstone_entity` с проверкой входящих ссылок, `collect_dangling`;
+  `IProvider` объявлен, но реализации в этом репозитории нет.
+- Генератор белых списков import-linter: контракт нового модуля пока
+  требует ручной правки `pyproject.toml` (см. «Грабли»).
 - Сборка колеса внутри `hellen check` (пока отдельно: `make wheel`;
   скрипт колеса исправлен и проверен на probe-проекте).
 
 ## Ближайшие шаги
 
-1. `hellen new ../hellen-axis --domain=axis --role=beta`, затем контракт 9:
-   провенанс объекта из алфавита, `kind` как категориальная ось, схема как
-   данные с версией и миграциями, полный `Core` (`fetch_many`,
-   `bulk_upsert`, `references_to`, `similar_to`), порт `IProvider`,
-   контрактные наборы `run_*_contract`.
-2. `hellen-ledger`: открытый `kind`, честный forward-compat, URI, миграции,
-   проекция `to_entities()` v1.
-3. Стык `hellen-bridge` + `readonly` (шаг 4 устава).
+1. `hellen new ../hellen-ledger --domain=ledger --role=beta`: открытый
+   `kind`, честный forward-compat (сырая строка сохраняется), URI
+   `hellen://ledger/…`, версия схемы и миграции, проекция
+   `to_entities()` v1.
+2. `hellen-axis`: sync/deletion — `plan_sync`/`apply_plan`/`merge_entity`
+   (ADR-0016/0018), `tombstone_entity` с проверкой входящих ссылок
+   (ADR-0025), `collect_dangling`. Это долг модели, закрыть до стыка.
+3. `hellen-bridge` + `readonly` (шаг 4 устава).
 
 ## Открытые вопросы (нужна воля Пользователя)
 
@@ -60,11 +66,10 @@ hellen --version
 
 > Прочитай по порядку `~/Projects/Hellenic/hellen-docs/AGENTS.md`,
 > `HANDOFF.md`, `BACKGROUND.md` (§6 — что ещё не перенесено). Проверь, что
-> репозитории чистые. Продолжай с шага 2 устава: `hellen new ../hellen-axis
-> --domain=axis --role=beta`, затем контракт 9 (провенанс объекта из
-> алфавита, `kind`-ось, схема как данные, полный `Core`) и контрактные
-> наборы. Перед «готово» — `hellen check .` и генерация probe-проекта для
-> `--role=alpha` и `--role=gamma`.
+> репозитории чистые. Продолжай с шага 3 устава: `hellen new ../hellen-ledger
+> --domain=ledger --role=beta`, затем открытый `kind`, forward-compat, URI,
+> миграции и `to_entities()` v1. Перед «готово» — `hellen check .` и
+> генерация probe-проекта для `--role=alpha` и `--role=gamma`.
 
 Что агент должен знать до первого действия:
 
@@ -80,8 +85,10 @@ hellen --version
 cd ~/Projects/Hellenic/hellen-docs && git log --oneline -3
 cd ~/Projects/Hellenic/hellen-omicron && git log --oneline -3
 cd ~/Projects/Hellenic/hellen-alphabet && git log --oneline -3
+cd ~/Projects/Hellenic/hellen-axis && git log --oneline -3
 cd ~/Projects/Hellenic/hellen-omicron && .venv/bin/hellen check .
 cd ~/Projects/Hellenic/hellen-alphabet && PATH="$HOME/Projects/Hellenic/hellen-omicron/.venv/bin:$PATH" hellen check .
+cd ~/Projects/Hellenic/hellen-axis && PATH="$PWD/.venv/bin:$HOME/Projects/Hellenic/hellen-omicron/.venv/bin:$PATH" hellen check .
 ```
 
 Если `.venv` нет: `uv sync --extra dev` (в каждом проекте).
@@ -91,7 +98,8 @@ cd ~/Projects/Hellenic/hellen-alphabet && PATH="$HOME/Projects/Hellenic/hellen-o
 Полный список — `BACKGROUND.md §6` (18 пунктов). Ближайшие по важности:
 владелец фасета и слияние, ревизии/`ETag`/undo, `frame_id`, привязки
 (`attach`/`detach`), идемпотентность записи, `context_mode` и ротация,
-`BINDING_LOST`.
+`BINDING_LOST`. В `hellen-axis` уже есть ревизии и владельцы фасетов; sync
+и deletion ещё не перенесены.
 
 ## Грабли, на которые уже наступали
 
@@ -104,3 +112,11 @@ cd ~/Projects/Hellenic/hellen-alphabet && PATH="$HOME/Projects/Hellenic/hellen-o
   становятся `skip`, а не `fail`.
 - **Колесо без `__version__`** — `omega/check-wheel.sh` импортирует
   `<пакет>.__version__`; корень пакета обязан реэкспортировать версию.
+- **Контракт нового модуля** — import-linter требует ручной правки:
+  `psi.contracts.<module>` в ignore, resolver → `_internal` в ignore,
+  `iota` исключается из «Модули независимы». Генератор белых списков — долг.
+- **Durable-бэкенды v1** — `JsonStorage`/`SqliteStorage` переписывают
+  снимок целиком; семантика наследуется от `MemoryStorage`, а не выводится
+  из SQL (ADR-0013).
+- **PEP 660 editable и mypy** — mypy не видит editable-пакет алфавита;
+  `mypy_path` в `hellen-axis` указывает на `../hellen-alphabet`.
