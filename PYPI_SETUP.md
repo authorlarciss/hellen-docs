@@ -43,6 +43,17 @@ workflow лежит в каждом репозитории как `.github/workf
 Pending publisher **не резервирует имя** до первой публикации. Если имя
 займут раньше — pending станет недействительным. Проверить имена заранее.
 
+## Первый пакет проверен
+
+`hellen-alphabet 0.1.0` опубликован:
+
+- TestPyPI: https://test.pypi.org/project/hellen-alphabet/
+- PyPI: https://pypi.org/project/hellen-alphabet/
+- Теги: `v0.1.0-rc1` (TestPyPI), `v0.1.0` (PyPI).
+- Установка из PyPI в чистый venv проверена.
+
+Для остальных пакетов pending publishers ещё не созданы.
+
 ## Первый релиз
 
 Порядок:

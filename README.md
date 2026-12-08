@@ -39,14 +39,14 @@
 
 | Домен | Роль | Состояние |
 |---|---|---|
-| **hellen-omicron** | генератор проектов | работает, `888bf0a` |
-| **hellen-alphabet** | адрес, провенанс, вид, возможность | работает, `e4766fd` |
-| **hellen-axis** | модель объектов, контракт 9 | работает, `6f73c4f` |
-| **hellen-ledger** | летопись: лог, lease, турны, пины, role_rev | работает, `921381b` |
-| **hellen-agora** | реестр плагинов, API v1, readonly | работает, `92f1262` |
-| **hellen-ui** | S1: архив + Panel, сессия, чат, approval, токен, SSE, usage | работает, `4366cb6` |
-| **hellen-agent** | роли/политики, approvals, usage, выжимки/режимы, tip/edit/regenerate, range summaries, responder, auth, SSE | работает, `44c1d3c` |
-| **hellen-bridge** | стык летописи и модели | работает, `6745cba` |
+| **hellen-omicron** | генератор проектов | работает, `166cb66` |
+| **hellen-alphabet** | адрес, провенанс, вид, возможность | работает, `ecb5255` |
+| **hellen-axis** | модель объектов, контракт 9 | работает, `b85275e` |
+| **hellen-ledger** | летопись: лог, lease, турны, пины, role_rev | работает, `9733d5c` |
+| **hellen-agora** | реестр плагинов, API v1, readonly | работает, `00cfd57` |
+| **hellen-ui** | S1: архив + Panel, сессия, чат, approval, токен, SSE, usage | работает, `6836b3c` |
+| **hellen-agent** | роли/политики, approvals, usage, выжимки/режимы, tip/edit/regenerate, range summaries, responder, auth, SSE | работает, `729f814` |
+| **hellen-bridge** | стык летописи и модели | работает, `42e9612` |
 | **hellen-desk / hellen-tg** | клиенты | не начаты (UI S1 и рантайм готовы) |
 
 Кольца (зависимость между **пакетами**): `0` алфавит → `1` подписи →

@@ -12,6 +12,7 @@ axis_contract = "9"
 [packages.hellen-alphabet]
 version = "0.1.0"
 contract = "1"
+published = "0.1.0"
 
 [packages.hellen-axis]
 version = "0.1.0"
