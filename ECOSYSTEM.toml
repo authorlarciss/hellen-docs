@@ -34,11 +34,13 @@ ledger_contract = "1"
 
 [packages.hellen-agora]
 version = "0.1.0"
+published = "0.1.0"
 contract = "1"
 axis_contract = "9"
 
 [packages.hellen-agent]
 version = "0.1.0"
+published = "0.1.0"
 contract = "1"
 axis_contract = "9"
 ledger_contract = "1"

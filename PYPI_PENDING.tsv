@@ -1,5 +1,1 @@
 project	owner	repository	workflow	environment
-hellen-agora	authorlarciss	hellen-agora	release.yml	pypi
-hellen-agent	authorlarciss	hellen-agent	release.yml	pypi
-hellen-ui	authorlarciss	hellen-ui	release.yml	pypi
-hellen-omicron	authorlarciss	hellen-omicron	release.yml	pypi

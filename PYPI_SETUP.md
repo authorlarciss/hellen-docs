@@ -21,9 +21,8 @@ workflow лежит в каждом репозитории как `.github/workf
 
 ## Сколько форм нужно
 
-Для **stable**-релизов достаточно pending publisher только на **PyPI**.
-`hellen-alphabet` уже опубликован; `axis`, `ledger`, `bridge` настроены;
-осталось 4 формы: `agora`, `agent`, `ui`, `omicron`.
+Все pending publishers отработали: 8 пакетов опубликованы на PyPI.
+Дополнительные формы не нужны.
 
 TestPyPI — опционален и нужен только для `-rc` тегов; без него stable-тег
 идёт сразу на PyPI. Готовый список — `PYPI_PENDING.tsv`.
@@ -52,29 +51,29 @@ TestPyPI — опционален и нужен только для `-rc` тег
 Pending publisher **не резервирует имя** до первой публикации. Если имя
 займут раньше — pending станет недействительным. Проверить имена заранее.
 
-## Первый пакет проверен
+## Все 8 пакетов опубликованы
 
-`hellen-alphabet 0.1.0` опубликован:
+`0.1.0` на PyPI:
 
-- TestPyPI: https://test.pypi.org/project/hellen-alphabet/
-- PyPI: https://pypi.org/project/hellen-alphabet/
-- PyPI: https://pypi.org/project/hellen-axis/, https://pypi.org/project/hellen-ledger/, https://pypi.org/project/hellen-bridge/
-- Теги: `v0.1.0-rc1` (TestPyPI), `v0.1.0` (PyPI).
-- Установка из PyPI в чистый venv проверена.
+- https://pypi.org/project/hellen-alphabet/
+- https://pypi.org/project/hellen-axis/
+- https://pypi.org/project/hellen-ledger/
+- https://pypi.org/project/hellen-bridge/
+- https://pypi.org/project/hellen-agora/
+- https://pypi.org/project/hellen-agent/
+- https://pypi.org/project/hellen-ui/
+- https://pypi.org/project/hellen-omicron/
 
-Опубликованы: `alphabet`, `axis`, `ledger`, `bridge` (все `0.1.0`).
-Pending publishers уже созданы для `axis`, `ledger`, `bridge`; осталось
-`agora`, `agent`, `ui`, `omicron` (4 формы на PyPI).
+Установка всех восьми в чистый venv проверена; `hellen --help` работает.
+`hellen-alphabet` дополнительно лежит на TestPyPI (`v0.1.0-rc1`); его можно
+оставить.
 
 ### TestPyPI и `hellen-alphabet`
 
-TestPyPI-проект **можно оставить**: он не влияет на PyPI и на stable-релизы
-(workflow stable-тега идёт сразу на PyPI). Удалять не нужно.
-
-Если очень хочется чистоты — удалять только **TestPyPI**-проект через
-Manage → Settings → Delete project. Удаление необратимо и освобождает имя;
-повторная загрузка того же имени может упереться в резервирование/похожесть.
-PyPI-проект не удалять.
+TestPyPI-проект **можно оставить**: он не влияет на PyPI и на stable-релизы.
+Удалять не нужно. Если очень хочется чистоты — удалять только
+**TestPyPI**-проект через Manage → Settings → Delete project. Удаление
+необратимо; PyPI-проект не удалять.
 
 ## Первый релиз
 

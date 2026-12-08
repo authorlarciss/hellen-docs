@@ -91,11 +91,10 @@ UI-переключателя sibling/выбора диапазона, threshold
 - Сборка колеса внутри `hellen check` (пока отдельно: `make wheel`;
   скрипт колеса исправлен и проверен на probe-проекте).
 - Публикация: MIT/LICENSE, `release.yml` (OIDC; stable → PyPI, rc →
-  TestPyPI) и `PYPI_SETUP.md` готовы. **`alphabet`, `axis`, `ledger`,
-  `bridge` 0.1.0 опубликованы на PyPI**; установка `bridge` из PyPI
-  подтянула axis/ledger/alphabet. Pending publishers осталось для
-  `agora`, `agent`, `ui`, `omicron`. TestPyPI-проект alphabet можно
-  оставить — на PyPI он не влияет.
+  TestPyPI) и `PYPI_SETUP.md` готовы. **Все 8 пакетов `0.1.0`
+  опубликованы на PyPI**; установка всех в чистый venv и `hellen --help`
+  проверены. `alphabet` дополнительно на TestPyPI (`v0.1.0-rc1`), его
+  можно оставить.
 
 ## Ближайшие шаги
 
@@ -103,9 +102,8 @@ UI-переключателя sibling/выбора диапазона, threshold
    уведомление о пороге контекста; список approvals/редактор ролей.
 2. **Рантайм:** автосуммаризатор (per-pair), ACP, pre-count токенов,
    scopes/TLS.
-3. **Публикация:** добавить pending publishers для остальных 7 пакетов
-   (см. `PYPI_SETUP.md`) и пройти поезд `axis → … → ui`; alphabet уже
-   опубликован.
+3. **Публикация:** поезд `0.1.0` завершён; дальше — `0.1.1`/`0.2.0`
+   по мере изменений, без новых pending publishers.
 4. **Ядро:** axis sync/deletion; ledger range summaries/index; bridge index.
 2. **UI:** список approvals/редактор ролей и политик; `views`/`mirrors`;
    `hellen-desk`.
