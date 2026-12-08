@@ -59,6 +59,11 @@
 - Пакеты на PyPI — для SDK, плагинов и CI.
 - `hellen plugin add` — расширения, не замена ядра.
 
+## Статус
+
+Каркас уже есть: `hellen-runtime` (sidecar) и `hellen-desk` (Electron).
+Следующее — bundle sidecar, установщик и первый запуск без терминала.
+
 ## Этапы
 
 1. **MVP-продукт:** `hellen-desk` с bundled runtime, первый запуск,

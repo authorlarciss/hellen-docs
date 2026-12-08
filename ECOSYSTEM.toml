@@ -68,10 +68,11 @@ telegram = "hellen-tg"
 
 
 [product.hellen-desk]
-status = "planned"
-version = "0.0.0"
+status = "scaffold"
+version = "0.1.0"
 shell = "electron"
 runtime = "hellen-runtime"
+runtime_version = "0.1.0"
 install = "per-user"
 bundles = [
   "hellen-alphabet",

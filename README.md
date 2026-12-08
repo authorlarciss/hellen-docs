@@ -52,7 +52,9 @@
 | **hellen-ui** | S1: архив, чат, approval, SSE, линия/ветки, range summary, порог | работает, `2548d53` |
 | **hellen-agent** | роли/политики, approvals, usage, выжимки/режимы, tip/edit/regenerate, range summaries, responder, auth, SSE | работает, `0dd07eb` |
 | **hellen-bridge** | стык летописи и модели | работает, `28c0dab` |
-| **hellen-desk / hellen-tg** | клиенты | не начаты (UI S1 и рантайм готовы) |
+| **hellen-runtime** | sidecar продукта: agent + Agora + UI | каркас, `6eb4b47` |
+| **hellen-desk** | Electron-оболочка продукта | каркас, `3c8fa14` |
+| **hellen-tg** | клиент | не начат |
 
 Кольца (зависимость между **пакетами**): `0` алфавит → `1` подписи →
 `2` логика → `3` реализации → `4` поверхности → `5` сборка.
@@ -69,5 +71,7 @@
 7. ~~`hellen-ui` S1 (архив, Panel, readonly)~~ — сделано.
 8. ~~`hellen-agent` (роли, политики, lease, echo-чат, HTTP)~~ — сделано.
 9. ~~`hellen-ui` создание сессии, approval и токен через runtime~~ — сделано; SSE и usage есть, дальше редактор ролей, ACP и полный контекст.
+10. **Продукт:** `hellen-runtime` + `hellen-desk` — каркас; дальше установщик,
+    bundle sidecar, keychain и автообновление.
 
 Подробно — `CHARTER.md §5`, текущее состояние — `HANDOFF.md`.
