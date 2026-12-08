@@ -229,33 +229,37 @@ function saveDraft() {
   }
 }
 
+function setupField(selector) {
+  return setupPanel.querySelector(selector);
+}
+
 function syncPending() {
   state.pending = {
-    title: $("#new-title").value,
-    role: $("#new-role").value,
-    cwd: $("#new-cwd").value,
-    depth: $("#new-depth").value,
-    context: $("#new-context").value,
+    title: setupField("#new-title").value,
+    role: setupField("#new-role").value,
+    cwd: setupField("#new-cwd").value,
+    depth: setupField("#new-depth").value,
+    context: setupField("#new-context").value,
     draft: $("#input").value,
   };
 }
 
 function fillPending() {
-  $("#new-title").value = state.pending.title;
-  $("#new-role").value = state.pending.role;
-  $("#new-cwd").value = state.pending.cwd;
-  $("#new-depth").value = state.pending.depth;
-  $("#new-context").value = state.pending.context;
+  setupField("#new-title").value = state.pending.title;
+  setupField("#new-role").value = state.pending.role;
+  setupField("#new-cwd").value = state.pending.cwd;
+  setupField("#new-depth").value = state.pending.depth;
+  setupField("#new-context").value = state.pending.context;
 }
 
 function openSetup() {
   saveDraft();
   state.setup = true;
   setMode("agent");
-  fillPending();
-  $("#input").value = state.pending.draft || "";
   $("#thread").hidden = false;
   renderThread();
+  fillPending();
+  $("#input").value = state.pending.draft || "";
   $("#memory-toolbar").hidden = true;
   $("#memory-btn").classList.remove("active");
   $("#memory-btn").textContent = "Память";
@@ -597,13 +601,13 @@ function openInspector(entity) {
 async function pickDirectory() {
   if (window.hellen?.pickDirectory) {
     const chosen = await window.hellen.pickDirectory();
-    if (chosen) $("#new-cwd").value = chosen;
+    if (chosen) setupField("#new-cwd").value = chosen;
     return;
   }
   if (window.showDirectoryPicker) {
     try {
       const handle = await window.showDirectoryPicker();
-      $("#new-cwd").value = handle.name;
+      setupField("#new-cwd").value = handle.name;
       toast("В приложении здесь будет полный путь к папке");
       return;
     } catch {
@@ -670,10 +674,10 @@ function bind() {
     });
   }
   for (const selector of ["#new-title", "#new-role", "#new-cwd", "#new-depth", "#new-context"]) {
-    $(selector).addEventListener("input", syncPending);
-    $(selector).addEventListener("change", syncPending);
+    setupField(selector).addEventListener("input", syncPending);
+    setupField(selector).addEventListener("change", syncPending);
   }
-  $("#pick-dir").addEventListener("click", () => void pickDirectory());
+  setupField("#pick-dir").addEventListener("click", () => void pickDirectory());
 }
 
 bind();
