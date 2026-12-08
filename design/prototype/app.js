@@ -499,6 +499,21 @@ function bind() {
   $("#archive-kind").addEventListener("change", renderArchive);
 }
 
+for (const button of document.querySelectorAll("[data-window-action]")) {
+  button.addEventListener("click", () => {
+    const action = button.dataset.windowAction;
+    if (window.hellen?.windowControl) {
+      window.hellen.windowControl(action);
+      return;
+    }
+    toast(
+      action === "close"
+        ? "В приложении Hellen эта кнопка закроет окно"
+        : "Управление окном доступно в приложении Hellen",
+    );
+  });
+}
+
 bind();
 renderChatList();
 const preview = new URLSearchParams(window.location.search).get("screen");
