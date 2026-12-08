@@ -8,9 +8,10 @@
 
 1. продуктовая проекция (`product/projection.md`);
 2. сценарии (`product/scenarios.md`);
-3. экраны (`product/screens.md`);
-4. потоки (`flows/*.mmd`);
-5. low-fi Penpot/HTML;
-6. high-fi только после утверждения потоков.
+3. режимы (`product/modes.md`);
+4. экраны (`product/screens.md`);
+5. потоки (`flows/*.mmd`);
+6. low-fi Penpot/HTML;
+7. high-fi только после утверждения потоков.
 
 `UI.md` — текущая реализация; `design/` — целевая модель.
