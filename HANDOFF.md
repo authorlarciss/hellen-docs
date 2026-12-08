@@ -13,7 +13,7 @@
 | `hellen-ledger` | открытый kind, append-only лог, lease, миграции, role_rev | `43d4ef5` |
 | `hellen-bridge` | проекция летописи в модель, role/role_rev, read-only IProvider | `28c0dab` |
 | `hellen-agora` | реестр плагинов, HTTP API v1, readonly | `2a927c1` |
-| `hellen-ui` | S1: архив, Panel, сессия, чат, approval, токен, SSE, usage | `3040b00` |
+| `hellen-ui` | S1: архив, Panel, сессия, чат, approval, токен, SSE, usage | `2548d53` |
 | `hellen-agent` | роли/политики, approvals, usage, per-turn выжимки, prompt+пины/эффекты, command/HTTP responder, auth, SSE | `3d1e518` |
 
 `hellen-omicron` умеет:
@@ -75,8 +75,8 @@ UI-переключателя sibling/выбора диапазона, threshold
   runtime); `hellen-desk` — десктопная оболочка.
 - `hellen-agent`: автоматический суммаризатор; ACP responder; точный
   pre-count токенов; scopes/TLS; `hellen-tg`.
-- `hellen-ui`: переключатель sibling/линии, выбор диапазона для выжимки,
-  уведомление о пороге контекста.
+- `hellen-ui`: drag-выбор диапазона, кнопки edit/regenerate, точный
+  token-порог; текущая линия, sibling-ветки, range summary и порог уже есть.
 - `hellen-agora`: auth/token/cookie/CSRF, проекты, sync, артефакты,
   журнал/undo, `hellen.storage`-плагины.
 - `hellen-bridge`: привязки (`attachment`) и выжимки диапазона
@@ -98,12 +98,12 @@ UI-переключателя sibling/выбора диапазона, threshold
 
 ## Ближайшие шаги
 
-1. **UI:** переключатель sibling/линии, выбор диапазона для range summary,
-   уведомление о пороге контекста; список approvals/редактор ролей.
+1. **UI:** drag-выбор диапазона, кнопки edit/regenerate, точный
+   token-порог; список approvals/редактор ролей.
 2. **Рантайм:** автосуммаризатор (per-pair), ACP, pre-count токенов,
    scopes/TLS.
-3. **Публикация:** поезд `0.1.0` завершён; дальше — `0.1.1`/`0.2.0`
-   по мере изменений, без новых pending publishers.
+3. **Публикация:** `0.1.0` + `hellen-ui 0.1.1`; дальше — patch/minor по
+   мере изменений.
 4. **Ядро:** axis sync/deletion; ledger range summaries/index; bridge index.
 2. **UI:** список approvals/редактор ролей и политик; `views`/`mirrors`;
    `hellen-desk`.

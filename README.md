@@ -45,7 +45,7 @@
 | **hellen-axis** | модель объектов, контракт 9 | работает, `5365d4d` |
 | **hellen-ledger** | летопись: лог, lease, турны, пины, role_rev | работает, `43d4ef5` |
 | **hellen-agora** | реестр плагинов, API v1, readonly | работает, `2a927c1` |
-| **hellen-ui** | S1: архив + Panel, сессия, чат, approval, токен, SSE, usage | работает, `3040b00` |
+| **hellen-ui** | S1: архив, чат, approval, SSE, линия/ветки, range summary, порог | работает, `2548d53` |
 | **hellen-agent** | роли/политики, approvals, usage, выжимки/режимы, tip/edit/regenerate, range summaries, responder, auth, SSE | работает, `0dd07eb` |
 | **hellen-bridge** | стык летописи и модели | работает, `28c0dab` |
 | **hellen-desk / hellen-tg** | клиенты | не начаты (UI S1 и рантайм готовы) |
