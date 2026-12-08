@@ -21,9 +21,9 @@ workflow лежит в каждом репозитории как `.github/workf
 
 ## Сколько форм нужно
 
-Для **stable**-релизов достаточно pending publisher только на **PyPI**:
-7 форм (`hellen-axis`, `ledger`, `bridge`, `agora`, `agent`, `ui`,
-`omicron`). `hellen-alphabet` уже опубликован.
+Для **stable**-релизов достаточно pending publisher только на **PyPI**.
+`hellen-alphabet` уже опубликован; `axis`, `ledger`, `bridge` настроены;
+осталось 4 формы: `agora`, `agent`, `ui`, `omicron`.
 
 TestPyPI — опционален и нужен только для `-rc` тегов; без него stable-тег
 идёт сразу на PyPI. Готовый список — `PYPI_PENDING.tsv`.
@@ -61,7 +61,18 @@ Pending publisher **не резервирует имя** до первой пу�
 - Теги: `v0.1.0-rc1` (TestPyPI), `v0.1.0` (PyPI).
 - Установка из PyPI в чистый venv проверена.
 
-Для остальных пакетов pending publishers ещё не созданы.
+Pending publishers уже созданы для `axis`, `ledger`, `bridge`. Осталось:
+`agora`, `agent`, `ui`, `omicron` (4 формы на PyPI).
+
+### TestPyPI и `hellen-alphabet`
+
+TestPyPI-проект **можно оставить**: он не влияет на PyPI и на stable-релизы
+(workflow stable-тега идёт сразу на PyPI). Удалять не нужно.
+
+Если очень хочется чистоты — удалять только **TestPyPI**-проект через
+Manage → Settings → Delete project. Удаление необратимо и освобождает имя;
+повторная загрузка того же имени может упереться в резервирование/похожесть.
+PyPI-проект не удалять.
 
 ## Первый релиз
 
