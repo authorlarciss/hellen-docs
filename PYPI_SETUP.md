@@ -61,7 +61,7 @@ Pending publisher **не резервирует имя** до первой пу�
 - https://pypi.org/project/hellen-bridge/
 - https://pypi.org/project/hellen-agora/
 - https://pypi.org/project/hellen-agent/
-- https://pypi.org/project/hellen-ui/ (`0.1.1`)
+- https://pypi.org/project/hellen-ui/ (`0.1.3`)
 - https://pypi.org/project/hellen-omicron/
 
 Установка всех восьми в чистый venv проверена; `hellen --help` работает.

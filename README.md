@@ -50,11 +50,11 @@
 | **hellen-axis** | модель объектов, контракт 9 | работает, `5365d4d` |
 | **hellen-ledger** | летопись: лог, lease, турны, пины, role_rev | работает, `43d4ef5` |
 | **hellen-agora** | реестр плагинов, API v1, readonly | работает, `2a927c1` |
-| **hellen-ui** | S1: архив, чат, approval, SSE, линия/ветки, range summary, авто-сессия | работает, `0cb5b5d` |
+| **hellen-ui** | S1: архив, чат, approval, SSE, линия/ветки, range summary, авто-сессия | работает, `a9a0c1c` |
 | **hellen-agent** | роли/политики, approvals, usage, выжимки/режимы, tip/edit/regenerate, range summaries, responder, auth, SSE | работает, `0dd07eb` |
 | **hellen-bridge** | стык летописи и модели | работает, `28c0dab` |
-| **hellen-runtime** | sidecar продукта: agent + Agora + UI | MVP-бинарник, `c522026` |
-| **hellen-desk** | Electron-оболочка продукта | AppImage+трей, `9131ea1` |
+| **hellen-runtime** | sidecar продукта: agent + Agora + UI | MVP-бинарник, `599fd80` |
+| **hellen-desk** | Electron-оболочка продукта | AppImage+трей, `58d8bab` |
 | **hellen-tg** | клиент | не начат |
 
 Кольца (зависимость между **пакетами**): `0` алфавит → `1` подписи →

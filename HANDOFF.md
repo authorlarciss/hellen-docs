@@ -13,9 +13,9 @@
 | `hellen-ledger` | открытый kind, append-only лог, lease, миграции, role_rev | `43d4ef5` |
 | `hellen-bridge` | проекция летописи в модель, role/role_rev, read-only IProvider | `28c0dab` |
 | `hellen-agora` | реестр плагинов, HTTP API v1, readonly | `2a927c1` |
-| `hellen-runtime` | product sidecar: agent + Agora + UI, дефолтная сессия; PyInstaller | `c522026` |
-| `hellen-desk` | Electron shell: окно, трей, AppImage | `9131ea1` |
-| `hellen-ui` | S1: архив, чат, approval, SSE, линия/ветки, range summary, авто-сессия | `0cb5b5d` |
+| `hellen-runtime` | product sidecar: agent + Agora + UI, дефолтная сессия; PyInstaller | `599fd80` |
+| `hellen-desk` | Electron shell: окно, трей, AppImage | `58d8bab` |
+| `hellen-ui` | S1: архив, чат, approval, SSE, линия/ветки, range summary, авто-сессия | `a9a0c1c` |
 | `hellen-agent` | роли/политики, approvals, usage, выжимки/режимы, tip/edit/regenerate, range summaries, responder, auth, SSE | `0dd07eb` |
 
 `hellen-omicron` умеет:
@@ -107,9 +107,10 @@ UI-переключателя sibling/выбора диапазона, threshold
   скрипт колеса исправлен и проверен на probe-проекте).
 - Публикация: MIT/LICENSE, `release.yml` (OIDC; stable → PyPI, rc →
   TestPyPI) и `PYPI_SETUP.md` готовы. **Все 8 пакетов `0.1.0`
-  опубликованы на PyPI**; установка всех в чистый venv и `hellen --help`
-  проверены. `alphabet` дополнительно на TestPyPI (`v0.1.0-rc1`), его
-  можно оставить.
+  опубликованы на PyPI**; `hellen-ui` обновлён до `0.1.3`. Pre-release
+  продукта `v0.1.1-mvp` с AppImage 125M, sha256 `dfc94ff3…`; install
+  всех модулей и `hellen --help` проверены. `alphabet` дополнительно на
+  TestPyPI (`v0.1.0-rc1`), его можно оставить.
 
 ## Ближайшие шаги
 

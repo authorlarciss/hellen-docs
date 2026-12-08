@@ -79,16 +79,16 @@ UI проксирует `/api/v1` в Агору и `/runtime/api/v1` в аген
 ## Продукт (AppImage)
 
 MVP pre-release:
-https://github.com/authorlarciss/hellen-desk/releases/tag/v0.1.0-mvp
+https://github.com/authorlarciss/hellen-desk/releases/tag/v0.1.1-mvp
 
 ```bash
-curl -L -o Hellen-0.1.0.AppImage \
-  https://github.com/authorlarciss/hellen-desk/releases/download/v0.1.0-mvp/Hellen-0.1.0.AppImage
-chmod +x Hellen-0.1.0.AppImage
-./Hellen-0.1.0.AppImage
+curl -L -o Hellen-0.1.1.AppImage \
+  https://github.com/authorlarciss/hellen-desk/releases/download/v0.1.1-mvp/Hellen-0.1.1.AppImage
+chmod +x Hellen-0.1.1.AppImage
+./Hellen-0.1.1.AppImage
 ```
 
-sha256: `a1950d3eae511e1a7848d6521a00bcb9831a90037f50b386f76e439df4408a89`.
+sha256: `dfc94ff344b8b1260a5a5d67a544c9aa503ee8a0de08c25e502d9b3c127f639e`.
 
 Это per-user AppImage: sidecar уже внутри, Python не нужен. Пока это MVP;
 первый мастер и keychain — следующие шаги.
