@@ -17,6 +17,7 @@
 | [`RUNNING.md`](RUNNING.md) | как поднять агент, Агору и UI |
 | [`UX.md`](UX.md) | продукт vs пакеты, desktop-first |
 | [`PLUGINS.md`](PLUGINS.md) | инструменты/провайдеры/клиенты, tool plugins |
+| [`RUNTIME.md`](RUNTIME.md) | продуктовый sidecar: данные, порты, упаковка |
 | [`adr/`](adr/) | решения уровня экосистемы |
 
 ## Что строим

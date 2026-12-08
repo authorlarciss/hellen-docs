@@ -70,6 +70,9 @@ telegram = "hellen-tg"
 [product.hellen-desk]
 status = "planned"
 version = "0.0.0"
+shell = "electron"
+runtime = "hellen-runtime"
+install = "per-user"
 bundles = [
   "hellen-alphabet",
   "hellen-axis",
