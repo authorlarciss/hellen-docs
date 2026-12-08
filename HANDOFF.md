@@ -14,7 +14,7 @@
 | `hellen-bridge` | проекция летописи в модель, role/role_rev, read-only IProvider | `7aab3de` |
 | `hellen-agora` | реестр плагинов, HTTP API v1, readonly | `84143ba` |
 | `hellen-ui` | S1: архив, Panel, сессия, чат, approval, токен, SSE, usage | `f5dd326` |
-| `hellen-agent` | роли/политики, approvals, usage/бюджет, prompt/frame, command/HTTP responder, auth, SSE | `a948010` |
+| `hellen-agent` | роли/политики, approvals, usage, prompt+пины/эффекты, command/HTTP responder, auth, SSE | `a8b6f5b` |
 
 `hellen-omicron` умеет:
 
@@ -54,7 +54,8 @@ echo или внешняя команда (`--responder-command`), prompt/`frame
 по роли/истории/турну. Responder — echo, внешняя команда или
 OpenAI-совместимый HTTP. Чат стримится через SSE (`user`/`delta`/`done`),
 HttpResponder читает SSE модели; command пока один кусок. usage пишется в
-`kind=usage`, бюджет токенов проверяется по сумме; ACP — следующий.
+`kind=usage`, бюджет токенов проверяется по сумме; prompt включает активные
+пины и эффекты. ACP и голова/окно — следующие.
 
 ## Что генерируется
 
@@ -67,9 +68,9 @@ HttpResponder читает SSE модели; command пока один кусо�
 
 - `hellen-ui`: редактор ролей/политик, `views`/`mirrors`, правка (через
   runtime); `hellen-desk` — десктопная оболочка.
-- `hellen-agent`: ACP responder, точный pre-count токенов и полная сборка
-  контекста/`frame_id`, approval на опасные send; scopes/TLS/ротация
-  токена; `hellen-tg`, клиенты.
+- `hellen-agent`: ACP responder, голова/окно/сжатие контекста, точный
+  pre-count токенов, approval на опасные send; scopes/TLS/ротация токена;
+  `hellen-tg`, клиенты.
 - `hellen-agora`: auth/token/cookie/CSRF, проекты, sync, артефакты,
   журнал/undo, `hellen.storage`-плагины.
 - `hellen-bridge`: привязки (`attachment`) и выжимки диапазона
@@ -86,7 +87,7 @@ HttpResponder читает SSE модели; command пока один кусо�
 
 ## Ближайшие шаги
 
-1. **Рантайм:** ACP responder; контекст/`frame_id` из ledger, точный
+1. **Рантайм:** ACP responder; голова/окно/сжатие контекста, точный
    pre-count токенов, approval на опасные send; scopes/TLS.
 2. **UI:** список approvals/редактор ролей и политик; `views`/`mirrors`;
    `hellen-desk`.
@@ -116,9 +117,9 @@ HttpResponder читает SSE модели; command пока один кусо�
 
 > Прочитай по порядку `~/Projects/Hellenic/hellen-docs/AGENTS.md`,
 > `HANDOFF.md`, `BACKGROUND.md` (§6 — что ещё не перенесено). Проверь, что
-> репозитории чистые. Продолжай с `hellen-agent`: ACP responder, полный
-> контекст/`frame_id` из ledger и точный pre-count токенов; HTTP SSE, usage/
-> бюджет, prompt, auth/rate-limit, approvals и UI-чат уже работают. Перед
+> репозитории чистые. Продолжай с `hellen-agent`: ACP responder и
+> голова/окно/сжатие контекста; HTTP SSE, usage/бюджет, prompt с пинами/
+> эффектами, auth/rate-limit, approvals и UI-чат уже работают. Перед
 > «готово» — `hellen check .` и probe-проекты для `--role=alpha` и
 > `--role=gamma`.
 
