@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hellen — prototype</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="rail">
+      <div class="brand">Hellen</div>
+      <button id="new-chat" class="new-chat" type="button">＋ Новый чат</button>
+      <div class="rail-label">Разговоры</div>
+      <div id="chat-list" class="chat-list"></div>
+      <div class="rail-footer">
+        <button id="archive-link" type="button">Архив</button>
+        <button id="settings-link" type="button">Настройки</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div id="crumb" class="crumb">Hellen</div>
+        <div class="top-actions">
+          <span id="context-pill" class="pill">контекст · 0</span>
+          <button id="archive-top" class="ghost" type="button">Архив</button>
+        </div>
+      </header>
+
+      <section id="welcome" class="screen welcome">
+        <div class="welcome-card">
+          <div class="logo">H</div>
+          <h1>Hellen</h1>
+          <p class="muted">Локальный агент на твоём компьютере</p>
+          <label>Модель
+            <select id="setup-model">
+              <option>echo · локальная проверка</option>
+              <option>OpenAI-совместимая</option>
+              <option>локальная модель</option>
+            </select>
+          </label>
+          <label>Роль
+            <select id="setup-role">
+              <option>assistant</option>
+              <option>developer</option>
+            </select>
+          </label>
+          <label>Рабочий каталог
+            <input id="setup-cwd" value="~/Projects">
+          </label>
+          <button id="start" class="primary" type="button">Начать</button>
+          <p class="hint">Без терминала, портов и токенов</p>
+        </div>
+      </section>
+
+      <section id="chat-screen" class="screen chat-screen" hidden>
+        <div class="chat-head">
+          <div>
+            <h2 id="chat-title">Новый разговор</h2>
+            <div id="chat-subtitle" class="muted">role-assistant · echo</div>
+          </div>
+          <div class="head-actions">
+            <button id="branch-btn" class="chip" type="button" disabled>Ветка 1</button>
+            <button id="memory-btn" class="chip" type="button">Память</button>
+          </div>
+        </div>
+
+        <div id="thread" class="thread"></div>
+
+        <div id="memory-toolbar" class="memory-toolbar" hidden>
+          <div class="memory-line">
+            <strong>Память</strong>
+            <span id="selection-label" class="muted">Выбери непрерывный диапазон</span>
+          </div>
+          <label class="ratio">Сжатие
+            <input id="ratio" type="range" min="10" max="90" value="30">
+            <span id="ratio-value">30%</span>
+          </label>
+          <div class="toolbar-actions">
+            <button id="cancel-memory" class="ghost" type="button">Отмена</button>
+            <button id="make-memory" class="primary" type="button" disabled>Создать память</button>
+          </div>
+        </div>
+
+        <div class="composer">
+          <textarea id="input" rows="2" placeholder="Сообщение агенту…"></textarea>
+          <button id="send" class="send" type="button" aria-label="Отправить">→</button>
+        </div>
+      </section>
+
+      <section id="archive-screen" class="screen archive-screen" hidden>
+        <div class="archive-head">
+          <div>
+            <h2>Архив</h2>
+            <p class="muted">Найди разговор, сообщение или артефакт</p>
+          </div>
+          <div class="archive-filters">
+            <input id="archive-search" type="search" placeholder="Поиск по тексту…">
+            <select id="archive-kind">
+              <option value="">всё</option>
+              <option value="session">разговоры</option>
+              <option value="turn">сообщения</option>
+              <option value="artifact">артефакты</option>
+            </select>
+          </div>
+        </div>
+        <div class="archive-body">
+          <div id="archive-list" class="archive-list"></div>
+          <aside id="inspector" class="inspector" hidden>
+            <button id="close-inspector" class="icon" type="button">×</button>
+            <h3 id="inspector-title">Детали</h3>
+            <div id="inspector-body"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="settings-screen" class="screen settings-screen" hidden>
+        <h2>Настройки</h2>
+        <p class="muted">Прототип: здесь будут модель, данные и доступы.</p>
+        <div class="setting-card">
+          <strong>Модель</strong>
+          <div class="muted">echo · локальная проверка</div>
+        </div>
+        <div class="setting-card">
+          <strong>Данные</strong>
+          <div class="muted">~/.local/share/hellen</div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast" hidden></div>
+  <script src="./app.js"></script>
+</body>
+</html>
