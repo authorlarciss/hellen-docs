@@ -42,7 +42,7 @@
 | **hellen-ledger** | летопись: лог, lease, турны, пины, role_rev | работает, `42d8f41` |
 | **hellen-agora** | реестр плагинов, API v1, readonly | работает, `84143ba` |
 | **hellen-ui** | S1: архив + Panel, сессия, чат, approval, токен, SSE, usage | работает, `f5dd326` |
-| **hellen-agent** | роли/политики, approvals, usage, prompt+пины/эффекты, command/HTTP responder, auth, SSE | работает, `cefe2b6` |
+| **hellen-agent** | роли/политики, approvals, usage, per-turn выжимки, пины/эффекты, command/HTTP responder, auth, SSE | работает, `f3b5f21` |
 | **hellen-bridge** | стык летописи и модели | работает, `7aab3de` |
 | **hellen-desk / hellen-tg** | клиенты | не начаты (UI S1 и рантайм готовы) |
 
