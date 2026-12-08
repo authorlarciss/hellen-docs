@@ -13,6 +13,7 @@
 | `hellen-ledger` | открытый kind, append-only лог, lease, миграции, role_rev | `42d8f41` |
 | `hellen-bridge` | проекция летописи в модель, role/role_rev, read-only IProvider | `7aab3de` |
 | `hellen-agora` | реестр плагинов, HTTP API v1, readonly | `84143ba` |
+| `hellen-ui` | браузерный S1: архив, поиск kind/text, Panel, readonly | `7c62977` |
 
 `hellen-omicron` умеет:
 
@@ -36,6 +37,11 @@ Agora обновлены.
 и `role_rev` measurable. Редактор ролей и enforcement политики — в
 `hellen-agent`/UI.
 
+**UI S1:** `hellen-ui` — браузерный shell, архив с фильтрами `kind`/`text`,
+карточка с фасетами, `readonly`; панель агентов за контрактом `Panel`, чат
+отключён до `hellen-agent`. Same-origin прокси `/api/v1`, без CORS; E2E с
+реальной Агорой проверен.
+
 ## Что генерируется
 
 Пакет в корне, карта греческая: `tau/` (тесты), `lambda/` (документы и ADR),
@@ -45,10 +51,10 @@ Agora обновлены.
 
 ## Чего ещё нет
 
-- `hellen-ui` — визуальный S1: архив/сессия, поиск по `kind`/`text`,
-  `readonly`; API v1 уже готов.
+- `hellen-ui`: сохранённые `views`/`mirrors`, правка (через runtime),
+  чат в `AgentPanel`; `hellen-desk` — десктопная оболочка.
 - `hellen-agent` — рантайм, редактор ролей и enforcement политики;
-  `hellen-tg`, `hellen-desk`, клиенты.
+  `hellen-tg`, клиенты.
 - `hellen-agora`: auth/token/cookie/CSRF, проекты, sync, артефакты,
   журнал/undo, `hellen.storage`-плагины.
 - `hellen-bridge`: привязки (`attachment`) и выжимки диапазона
@@ -65,13 +71,14 @@ Agora обновлены.
 
 ## Ближайшие шаги
 
-1. **`hellen-ui` S1:** shell + архив (браузер), поиск `kind`/`text`,
-   `readonly`, панель агентов за контрактом `Panel`; роли — по `ROLES.md`.
-2. **`hellen-agent`:** рантайм, редактор ролей/политик, enforcement
-   бюджета/approvals; затем подключить панель агентов к реальному чату.
-3. **Долги:** `hellen-axis` sync/deletion; `hellen-ledger`
+1. **`hellen-agent`:** `hellen new ../hellen-agent --domain=agent
+   --role=psi`; рантайм сессий, роли/политики по `ROLES.md`, чат/approvals;
+   затем подключить `AgentPanel` к реальному рантайму.
+2. **UI-долги:** сохранённые `views` и `mirrors`, правка через runtime,
+   `hellen-desk` на том же frontend.
+3. **Ядро:** `hellen-axis` sync/deletion; `hellen-ledger`
    context/`frame_id`, выжимки диапазона, привязки, `verify`-индекс;
-   `hellen-desk` после появления записи/approvals.
+   `hellen-bridge` attachment/range/index.
 
 ## Решения Пользователя (зафиксировано)
 
@@ -95,12 +102,11 @@ Agora обновлены.
 
 > Прочитай по порядку `~/Projects/Hellenic/hellen-docs/AGENTS.md`,
 > `HANDOFF.md`, `BACKGROUND.md` (§6 — что ещё не перенесено). Проверь, что
-> репозитории чистые. Продолжай с `hellen-ui`: shell + архив S1 (браузер),
-> поиск `kind`/`text`, `readonly`, панель агентов за контрактом `Panel`;
-> роли — по `ROLES.md` (plumbing `role`/`role_rev` уже в ledger/bridge).
-> Затем `hellen-agent`: рантайм, редактор ролей/политик, enforcement. Перед
-> «готово» — `hellen check .` и probe-проекты для `--role=alpha` и
-> `--role=gamma`.
+> репозитории чистые. Продолжай с `hellen-agent`: `hellen new
+> ../hellen-agent --domain=agent --role=psi`; рантайм сессий, роли/политики
+> по `ROLES.md`, чат/approvals. Затем подключи `AgentPanel` в `hellen-ui` к
+> реальному рантайму. Перед «готово» — `hellen check .` и probe-проекты для
+> `--role=alpha` и `--role=gamma`.
 
 Что агент должен знать до первого действия:
 
