@@ -61,9 +61,9 @@
 
 ## Статус
 
-Каркас уже есть: `hellen-runtime` (sidecar-бинарник) и `hellen-desk`
-(AppImage с sidecar). Следующее — первый запуск без терминала, keychain,
-автообновление и подпись.
+Каркас уже есть: `hellen-runtime` (sidecar-бинарник, дефолтная сессия) и
+`hellen-desk` (AppImage с sidecar и треем). Следующее — первый мастер,
+keychain, автообновление и подпись.
 
 ## Этапы
 

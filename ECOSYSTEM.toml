@@ -46,8 +46,8 @@ axis_contract = "9"
 ledger_contract = "1"
 
 [packages.hellen-ui]
-version = "0.1.1"
-published = "0.1.1"
+version = "0.1.2"
+published = "0.1.2"
 api = "1"
 
 [packages.hellen-omicron]
