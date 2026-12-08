@@ -8,178 +8,177 @@
 </head>
 <body>
   <div class="app">
-    <header class="app-header">
-      <div class="brand">Hellen</div>
-      <nav class="mode-nav" aria-label="Режимы">
-        <button type="button" data-mode="agent" class="active">Агенты</button>
-        <button type="button" data-mode="archive">Архив</button>
-        <button type="button" data-mode="editor">Редактор</button>
-      </nav>
-      <div class="header-right">
-        <span id="context-pill" class="pill">контекст · 0</span>
-      </div>
+    <div class="brandcell">
+      <div class="logo-small">H</div>
+      <span>Hellen</span>
+    </div>
+    <header class="mode-header" aria-label="Режимы">
+      <button type="button" data-mode="agent" class="active">Агенты</button>
+      <button type="button" data-mode="archive">Архив</button>
+      <button type="button" data-mode="editor">Редактор</button>
     </header>
 
-    <div class="body">
-      <aside class="rail">
+    <aside class="rail">
+      <div id="rail-agent" class="rail-section">
         <button id="new-chat" class="new-chat" type="button">＋ Новый разговор</button>
         <div class="rail-label">Разговоры</div>
         <div id="chat-list" class="chat-list"></div>
-        <div class="rail-footer">
-          <button id="settings-link" type="button">Настройки</button>
-        </div>
-      </aside>
+      </div>
+      <div id="rail-archive" class="rail-section" hidden>
+        <label class="rail-label">Поиск
+          <input id="archive-search" type="search" placeholder="по тексту…">
+        </label>
+        <label class="rail-label">Тип
+          <select id="archive-kind">
+            <option value="">всё</option>
+            <option value="session">разговоры</option>
+            <option value="turn">сообщения</option>
+            <option value="artifact">артефакты</option>
+          </select>
+        </label>
+        <div class="rail-label">Коллекции</div>
+        <div class="rail-note">Пока базовый срез: коллекции появятся здесь.</div>
+      </div>
+      <div id="rail-editor" class="rail-section" hidden>
+        <div class="rail-label">Workspace</div>
+        <div class="rail-note">Файлы появятся после выбора рабочей директории.</div>
+        <div class="rail-label">Notebook</div>
+        <div class="rail-note">Заметки коллекций — следующий этап.</div>
+      </div>
+      <div class="rail-footer">
+        <button id="settings-link" type="button">Настройки</button>
+      </div>
+    </aside>
 
-      <main class="main">
-        <section id="welcome" class="screen welcome">
-          <div class="welcome-card">
-            <div class="logo">H</div>
-            <h1>Hellen</h1>
-            <p class="muted">Локальный агент на твоём компьютере</p>
-            <p class="hint">Первый запуск: создай разговор, выбрав роль, каталог и контекст.</p>
-            <button id="start" class="primary" type="button">Создать первый разговор</button>
+    <main class="main">
+      <section id="chat-screen" class="screen chat-screen">
+        <div class="chat-head">
+          <div>
+            <h2 id="chat-title">Разговор 1</h2>
+            <div id="chat-subtitle" class="muted">role-assistant · глубина 1 · динамика</div>
           </div>
-        </section>
-
-        <section id="chat-screen" class="screen chat-screen" hidden>
-          <div class="chat-head">
-            <div>
-              <h2 id="chat-title">Новый разговор</h2>
-              <div id="chat-subtitle" class="muted">role-assistant · echo</div>
-            </div>
-            <div class="head-actions">
-              <label class="inline-select">Контекст
-                <select id="chat-context">
-                  <option value="dynamic">динамика</option>
-                  <option value="static">статика</option>
-                </select>
-              </label>
-              <button id="branch-btn" class="chip" type="button" disabled>Ветка 1</button>
-              <button id="memory-btn" class="chip" type="button">Память</button>
-            </div>
-          </div>
-
-          <div id="thread" class="thread"></div>
-
-          <div id="memory-toolbar" class="memory-toolbar" hidden>
-            <div class="memory-line">
-              <strong>Память</strong>
-              <span id="selection-label" class="muted">Выбери непрерывный диапазон</span>
-            </div>
-            <label class="ratio">Сжатие
-              <input id="ratio" type="range" min="10" max="90" value="30">
-              <span id="ratio-value">30%</span>
-            </label>
-            <div class="toolbar-actions">
-              <button id="cancel-memory" class="ghost" type="button">Отмена</button>
-              <button id="make-memory" class="primary" type="button" disabled>Создать память</button>
-            </div>
-          </div>
-
-          <div class="composer">
-            <textarea id="input" rows="2" placeholder="Сообщение агенту…"></textarea>
-            <button id="send" class="send" type="button" aria-label="Отправить">→</button>
-          </div>
-        </section>
-
-        <section id="archive-screen" class="screen archive-screen" hidden>
-          <div class="archive-head">
-            <div>
-              <h2>Архив</h2>
-              <p class="muted">Коллекции, разговоры и артефакты. Пока — базовый срез.</p>
-            </div>
-            <div class="archive-filters">
-              <input id="archive-search" type="search" placeholder="Поиск по тексту…">
-              <select id="archive-kind">
-                <option value="">всё</option>
-                <option value="session">разговоры</option>
-                <option value="turn">сообщения</option>
-                <option value="artifact">артефакты</option>
+          <div class="head-actions">
+            <span id="context-pill" class="pill">контекст · 0</span>
+            <label id="chat-context-wrap" class="inline-select">Контекст
+              <select id="chat-context">
+                <option value="dynamic">динамика</option>
+                <option value="static">статика</option>
               </select>
-            </div>
+            </label>
+            <button id="branch-btn" class="chip" type="button" disabled>Ветка 1</button>
+            <button id="memory-btn" class="chip" type="button">Память</button>
           </div>
-          <div class="archive-body">
-            <div id="archive-list" class="archive-list"></div>
-            <aside id="inspector" class="inspector" hidden>
-              <button id="close-inspector" class="icon" type="button">×</button>
-              <h3 id="inspector-title">Детали</h3>
-              <div id="inspector-body"></div>
-            </aside>
-          </div>
-        </section>
-
-        <section id="editor-screen" class="screen editor-screen" hidden>
-          <div class="editor-placeholder">
-            <h2>Редактор</h2>
-            <p class="muted">Следующий этап: файлы workspace и заметки коллекций.</p>
-            <div class="editor-tabs">
-              <span class="chip active">Workspace file</span>
-              <span class="chip">Collection note</span>
-            </div>
-            <p class="hint">Пока это заглушка, чтобы зафиксировать место режима в продукте.</p>
-          </div>
-        </section>
-
-        <section id="settings-screen" class="screen settings-screen" hidden>
-          <h2>Настройки</h2>
-          <p class="muted">Прототип: здесь будут модель, данные и доступы.</p>
-          <div class="setting-card">
-            <strong>Модель</strong>
-            <div class="muted">echo · локальная проверка</div>
-          </div>
-          <div class="setting-card">
-            <strong>Данные</strong>
-            <div class="muted">~/.local/share/hellen</div>
-          </div>
-        </section>
-      </main>
-    </div>
-  </div>
-
-  <div id="new-chat-modal" class="modal" hidden>
-    <form id="new-chat-form" class="modal-card">
-      <div class="modal-head">
-        <h2>Новый разговор</h2>
-        <button id="cancel-new-chat" class="icon" type="button">×</button>
-      </div>
-      <label>Название
-        <input id="new-title" placeholder="Например, разбор релиза">
-      </label>
-      <label>Роль
-        <select id="new-role">
-          <option value="assistant">assistant</option>
-          <option value="developer">developer</option>
-          <option value="researcher">researcher</option>
-        </select>
-      </label>
-      <label>Рабочая директория
-        <div class="dir-row">
-          <input id="new-cwd" value="~/Projects">
-          <button id="pick-dir" class="ghost" type="button">Выбрать…</button>
         </div>
-      </label>
-      <label>Глубина субагентов
-        <select id="new-depth">
-          <option value="0">0 — без субагентов</option>
-          <option value="1">1</option>
-          <option value="2">2</option>
-          <option value="3">3</option>
-        </select>
-      </label>
-      <label>Тип контекста
-        <select id="new-context">
-          <option value="dynamic">динамика — выжимки</option>
-          <option value="static">статика — как есть</option>
-        </select>
-      </label>
-      <p class="hint">Субагенты доступны и агенту без инструментов.</p>
-      <div class="modal-actions">
-        <button id="cancel-new-chat-2" class="ghost" type="button">Отмена</button>
-        <button class="primary" type="submit">Создать</button>
-      </div>
-    </form>
-  </div>
 
+        <section id="setup-panel" class="setup-panel" hidden>
+          <div class="setup-title">
+            <div>
+              <h3>Параметры разговора</h3>
+              <p class="muted">Сохраняются, пока не отправишь первое сообщение.</p>
+            </div>
+            <span class="chip">новый</span>
+          </div>
+          <label>Название
+            <input id="new-title" placeholder="Например, разбор релиза">
+          </label>
+          <div class="setup-grid">
+            <label>Роль
+              <select id="new-role">
+                <option value="assistant">assistant</option>
+                <option value="developer">developer</option>
+                <option value="researcher">researcher</option>
+              </select>
+            </label>
+            <label>Глубина субагентов
+              <select id="new-depth">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+              </select>
+            </label>
+          </div>
+          <label>Рабочая директория
+            <div class="dir-row">
+              <input id="new-cwd" value="~/Projects">
+              <button id="pick-dir" class="ghost" type="button">Выбрать…</button>
+            </div>
+          </label>
+          <label>Тип контекста
+            <select id="new-context">
+              <option value="dynamic">динамика — выжимки</option>
+              <option value="static">статика — как есть</option>
+            </select>
+          </label>
+          <p class="hint">Субагенты доступны и агенту без инструментов.</p>
+        </section>
+
+        <div id="thread" class="thread"></div>
+
+        <div id="memory-toolbar" class="memory-toolbar" hidden>
+          <div class="memory-line">
+            <strong>Память</strong>
+            <span id="selection-label" class="muted">Выбери непрерывный диапазон</span>
+          </div>
+          <label class="ratio">Сжатие
+            <input id="ratio" type="range" min="10" max="90" value="30">
+            <span id="ratio-value">30%</span>
+          </label>
+          <div class="toolbar-actions">
+            <button id="cancel-memory" class="ghost" type="button">Отмена</button>
+            <button id="make-memory" class="primary" type="button" disabled>Создать память</button>
+          </div>
+        </div>
+
+        <div class="composer">
+          <textarea id="input" rows="2" placeholder="Сообщение агенту…"></textarea>
+          <button id="send" class="send" type="button" aria-label="Отправить">→</button>
+        </div>
+      </section>
+
+      <section id="archive-screen" class="screen archive-screen" hidden>
+        <div class="archive-head">
+          <div>
+            <h2>Архив</h2>
+            <p class="muted">Коллекции, разговоры и артефакты. Пока — базовый срез.</p>
+          </div>
+        </div>
+        <div class="archive-body">
+          <div id="archive-list" class="archive-list"></div>
+          <aside id="inspector" class="inspector" hidden>
+            <button id="close-inspector" class="icon" type="button">×</button>
+            <h3 id="inspector-title">Детали</h3>
+            <div id="inspector-body"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="editor-screen" class="screen editor-screen" hidden>
+        <div class="editor-placeholder">
+          <h2>Редактор</h2>
+          <p class="muted">Следующий этап: файлы workspace и заметки коллекций.</p>
+          <div class="editor-tabs">
+            <span class="chip active">Workspace file</span>
+            <span class="chip">Collection note</span>
+          </div>
+          <p class="hint">Пока это заглушка, чтобы зафиксировать место режима в продукте.</p>
+        </div>
+      </section>
+
+      <section id="settings-screen" class="screen settings-screen" hidden>
+        <h2>Настройки</h2>
+        <p class="muted">Прототип: здесь будут модель, данные и доступы.</p>
+        <div class="setting-card">
+          <strong>Модель</strong>
+          <div class="muted">echo · локальная проверка</div>
+        </div>
+        <div class="setting-card">
+          <strong>Данные</strong>
+          <div class="muted">~/.local/share/hellen</div>
+        </div>
+      </section>
+    </main>
+  </div>
   <div id="toast" class="toast" hidden></div>
   <script src="./app.js"></script>
 </body>

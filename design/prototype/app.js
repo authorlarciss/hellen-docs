@@ -1,19 +1,24 @@
 const $ = (selector, root = document) => root.querySelector(selector);
 
 const DAY = 86400000;
+const DEFAULT_PENDING = {
+  title: "",
+  role: "assistant",
+  cwd: "~/Projects",
+  depth: "0",
+  context: "dynamic",
+  draft: "",
+};
+
 const state = {
+  mode: "agent",
+  setup: false,
   currentId: "c1",
   memoryMode: false,
   selected: new Set(),
   ratio: 0.3,
   typing: false,
-  newChatDraft: {
-    title: "",
-    role: "assistant",
-    cwd: "~/Projects",
-    depth: "0",
-    context: "dynamic",
-  },
+  pending: { ...DEFAULT_PENDING },
   chats: [
     {
       id: "c1",
@@ -152,34 +157,128 @@ function toast(message) {
 }
 
 function timeLabel(createdAt) {
-  const date = new Date(createdAt);
   const now = new Date();
   const start = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
   if (createdAt >= start) return "сегодня";
   if (createdAt >= start - DAY) return "вчера";
-  return date.toLocaleDateString("ru-RU", { day: "numeric", month: "short" });
+  return new Date(createdAt).toLocaleDateString("ru-RU", { day: "numeric", month: "short" });
+}
+
+function setRail(mode) {
+  $("#rail-agent").hidden = mode !== "agent";
+  $("#rail-archive").hidden = mode !== "archive";
+  $("#rail-editor").hidden = mode !== "editor";
 }
 
 function setMode(mode) {
+  state.mode = mode;
   const screens = {
-    agent: currentChat() ? "chat-screen" : "welcome",
+    agent: "chat-screen",
     archive: "archive-screen",
     editor: "editor-screen",
     settings: "settings-screen",
   };
-  for (const name of ["welcome", "chat-screen", "archive-screen", "editor-screen", "settings-screen"]) {
+  for (const name of ["chat-screen", "archive-screen", "editor-screen", "settings-screen"]) {
     const node = document.getElementById(name);
     if (node) node.hidden = name !== screens[mode];
   }
   for (const button of document.querySelectorAll("[data-mode]")) {
     button.classList.toggle("active", button.dataset.mode === mode);
   }
+  setRail(mode);
+  if (mode === "agent") renderChatHead();
+}
+
+function renderChatHead() {
+  if (state.setup) {
+    $("#chat-title").textContent = "Новый разговор";
+    $("#chat-subtitle").textContent = "Параметры старта · ещё не отправлено";
+    $("#chat-context-wrap").hidden = true;
+    $("#branch-btn").hidden = true;
+    $("#memory-btn").hidden = true;
+    $("#context-pill").hidden = true;
+    $("#setup-panel").hidden = false;
+    $("#thread").hidden = true;
+    $("#input").placeholder = "Напиши первое сообщение…";
+    return;
+  }
+  const chat = currentChat();
+  if (!chat) return;
+  $("#chat-title").textContent = chat.title;
+  $("#chat-subtitle").textContent =
+    `${chat.role} · глубина ${chat.depth} · ${chat.contextMode === "dynamic" ? "динамика" : "статика"}`;
+  $("#chat-context").value = chat.contextMode;
+  $("#chat-context-wrap").hidden = false;
+  $("#branch-btn").hidden = false;
+  $("#memory-btn").hidden = false;
+  $("#context-pill").hidden = false;
+  $("#setup-panel").hidden = true;
+  $("#thread").hidden = false;
+  $("#input").placeholder = "Сообщение агенту…";
+  const branchable = chat.messages.find((message) => message.variants);
+  $("#branch-btn").disabled = !branchable;
+  $("#branch-btn").textContent = branchable ? `Ветка ${branchable.branchIndex + 1}` : "Ветка —";
 }
 
 function saveDraft() {
-  const chat = currentChat();
   const input = $("#input");
-  if (chat && input) chat.draft = input.value;
+  if (!input) return;
+  if (state.setup) state.pending.draft = input.value;
+  else {
+    const chat = currentChat();
+    if (chat) chat.draft = input.value;
+  }
+}
+
+function syncPending() {
+  state.pending = {
+    title: $("#new-title").value,
+    role: $("#new-role").value,
+    cwd: $("#new-cwd").value,
+    depth: $("#new-depth").value,
+    context: $("#new-context").value,
+    draft: $("#input").value,
+  };
+}
+
+function fillPending() {
+  $("#new-title").value = state.pending.title;
+  $("#new-role").value = state.pending.role;
+  $("#new-cwd").value = state.pending.cwd;
+  $("#new-depth").value = state.pending.depth;
+  $("#new-context").value = state.pending.context;
+}
+
+function openSetup() {
+  saveDraft();
+  state.setup = true;
+  setMode("agent");
+  fillPending();
+  $("#input").value = state.pending.draft || "";
+  $("#memory-toolbar").hidden = true;
+  $("#memory-btn").classList.remove("active");
+  $("#memory-btn").textContent = "Память";
+  renderChatHead();
+  $("#input").focus();
+}
+
+function openChat(id) {
+  saveDraft();
+  state.setup = false;
+  state.currentId = id;
+  state.memoryMode = false;
+  state.selected.clear();
+  const chat = currentChat();
+  if (!chat) return;
+  renderChatList();
+  renderThread();
+  setMode("agent");
+  renderChatHead();
+  $("#memory-toolbar").hidden = true;
+  $("#memory-btn").classList.remove("active");
+  $("#memory-btn").textContent = "Память";
+  $("#input").value = chat.draft || "";
+  $("#input").focus();
 }
 
 function renderChatList() {
@@ -189,7 +288,7 @@ function renderChatList() {
   for (const chat of chats) {
     const button = document.createElement("button");
     button.type = "button";
-    button.className = `chat-item${chat.id === state.currentId ? " active" : ""}`;
+    button.className = `chat-item${chat.id === state.currentId && !state.setup ? " active" : ""}`;
     const title = document.createElement("strong");
     title.textContent = chat.title;
     const meta = document.createElement("span");
@@ -198,30 +297,6 @@ function renderChatList() {
     button.addEventListener("click", () => openChat(chat.id));
     list.append(button);
   }
-}
-
-function openChat(id) {
-  saveDraft();
-  state.currentId = id;
-  state.memoryMode = false;
-  state.selected.clear();
-  const chat = currentChat();
-  if (!chat) return;
-  renderChatList();
-  renderThread();
-  setMode("agent");
-  $("#chat-title").textContent = chat.title;
-  $("#chat-subtitle").textContent =
-    `${chat.role} · глубина ${chat.depth} · ${chat.contextMode === "dynamic" ? "динамика" : "статика"}`;
-  $("#chat-context").value = chat.contextMode;
-  $("#memory-toolbar").hidden = true;
-  $("#memory-btn").classList.remove("active");
-  $("#memory-btn").textContent = "Память";
-  const branchable = chat.messages.find((message) => message.variants);
-  $("#branch-btn").disabled = !branchable;
-  $("#branch-btn").textContent = branchable ? `Ветка ${branchable.branchIndex + 1}` : "Ветка —";
-  $("#input").value = chat.draft || "";
-  $("#input").focus();
 }
 
 function messageElement(message) {
@@ -237,18 +312,15 @@ function messageElement(message) {
     card.append(title, text, meta);
     return card;
   }
-
   const row = document.createElement("article");
   row.className = `message ${message.author}`;
   if (state.memoryMode && state.selected.has(message.id)) row.classList.add("selected");
   row.dataset.id = message.id;
-
   const meta = document.createElement("div");
   meta.className = "meta";
   const left = document.createElement("span");
   left.textContent = `${message.author === "you" ? "вы" : "agent"} · ${message.time}`;
   meta.append(left);
-
   if (state.memoryMode) {
     const box = document.createElement("input");
     box.type = "checkbox";
@@ -259,12 +331,10 @@ function messageElement(message) {
     left.prepend(box);
   }
   row.append(meta);
-
   const text = document.createElement("div");
   text.className = "text";
   text.textContent = message.variants ? message.variants[message.branchIndex] : message.text;
   row.append(text);
-
   if (message.variants) {
     const branches = document.createElement("div");
     branches.className = "branch-row";
@@ -281,7 +351,6 @@ function messageElement(message) {
     branches.append(chip);
     row.append(branches);
   }
-
   row.addEventListener("click", () => {
     if (!state.memoryMode) return;
     toggleSelection(message.id, !state.selected.has(message.id));
@@ -293,7 +362,7 @@ function renderThread() {
   const chat = currentChat();
   const thread = $("#thread");
   thread.replaceChildren();
-  if (!chat) return;
+  if (!chat || state.setup) return;
   if (chat.messages.length === 0) {
     const empty = document.createElement("div");
     empty.className = "empty";
@@ -364,7 +433,41 @@ function setMemoryMode(enabled) {
   updateSelectionState();
 }
 
+function createFromSetup() {
+  const text = $("#input").value.trim();
+  if (!text) {
+    toast("Напиши первое сообщение, чтобы начать разговор");
+    return;
+  }
+  syncPending();
+  const chat = {
+    id: `c${Date.now()}`,
+    title: state.pending.title.trim() || "Новый разговор",
+    role: state.pending.role,
+    model: "echo",
+    cwd: state.pending.cwd.trim() || "~/Projects",
+    depth: Number(state.pending.depth),
+    contextMode: state.pending.context,
+    createdAt: Date.now(),
+    draft: "",
+    messages: [],
+  };
+  state.chats.push(chat);
+  state.pending = { ...DEFAULT_PENDING };
+  state.setup = false;
+  state.currentId = chat.id;
+  renderChatList();
+  setMode("agent");
+  renderChatHead();
+  $("#input").value = text;
+  sendMessage();
+}
+
 function sendMessage() {
+  if (state.setup) {
+    createFromSetup();
+    return;
+  }
   const input = $("#input");
   const text = input.value.trim();
   if (!text || state.typing) return;
@@ -415,6 +518,7 @@ function summarizeSelection() {
 }
 
 function openArchive() {
+  saveDraft();
   setMode("archive");
   renderArchive();
 }
@@ -483,32 +587,6 @@ function openInspector(entity) {
   }
 }
 
-function syncNewChatDraft() {
-  state.newChatDraft = {
-    title: $("#new-title").value,
-    role: $("#new-role").value,
-    cwd: $("#new-cwd").value,
-    depth: $("#new-depth").value,
-    context: $("#new-context").value,
-  };
-}
-
-function openNewChatModal() {
-  const draft = state.newChatDraft;
-  $("#new-title").value = draft.title;
-  $("#new-role").value = draft.role;
-  $("#new-cwd").value = draft.cwd;
-  $("#new-depth").value = draft.depth;
-  $("#new-context").value = draft.context;
-  $("#new-chat-modal").hidden = false;
-  $("#new-title").focus();
-}
-
-function closeNewChatModal() {
-  syncNewChatDraft();
-  $("#new-chat-modal").hidden = true;
-}
-
 async function pickDirectory() {
   if (window.hellen?.pickDirectory) {
     const chosen = await window.hellen.pickDirectory();
@@ -528,42 +606,12 @@ async function pickDirectory() {
   toast("В приложении откроется нативный выбор папки");
 }
 
-function createChat(event) {
-  event.preventDefault();
-  syncNewChatDraft();
-  const draft = state.newChatDraft;
-  const chat = {
-    id: `c${Date.now()}`,
-    title: draft.title.trim() || "Новый разговор",
-    role: draft.role,
-    model: "echo",
-    cwd: draft.cwd.trim() || "~/Projects",
-    depth: Number(draft.depth),
-    contextMode: draft.context,
-    createdAt: Date.now(),
-    draft: "",
-    messages: [],
-  };
-  state.chats.push(chat);
-  $("#new-chat-modal").hidden = true;
-  renderChatList();
-  openChat(chat.id);
-  toast(`Создан разговор: ${chat.title}`);
-}
-
-function openSettings() {
-  setMode("settings");
-}
-
-function startApp() {
-  if (state.chats.length === 0) openNewChatModal();
-  else openChat(state.chats[0].id);
-}
-
 function bind() {
-  $("#start").addEventListener("click", openNewChatModal);
-  $("#new-chat").addEventListener("click", openNewChatModal);
-  $("#settings-link").addEventListener("click", openSettings);
+  $("#new-chat").addEventListener("click", openSetup);
+  $("#settings-link").addEventListener("click", () => {
+    saveDraft();
+    setMode("settings");
+  });
   $("#close-inspector").addEventListener("click", () => {
     $("#inspector").hidden = true;
   });
@@ -586,8 +634,7 @@ function bind() {
     const chat = currentChat();
     if (!chat) return;
     chat.contextMode = $("#chat-context").value;
-    $("#chat-subtitle").textContent =
-      `${chat.role} · глубина ${chat.depth} · ${chat.contextMode === "dynamic" ? "динамика" : "статика"}`;
+    renderChatHead();
     toast("Настройка контекста сохранена для этого разговора");
   });
   $("#branch-btn").addEventListener("click", () => {
@@ -605,33 +652,29 @@ function bind() {
     button.addEventListener("click", () => {
       const mode = button.dataset.mode;
       if (mode === "archive") openArchive();
-      else if (mode === "editor") setMode("editor");
-      else if (mode === "agent") setMode("agent");
+      else if (mode === "editor") {
+        saveDraft();
+        setMode("editor");
+      } else if (mode === "agent") {
+        setMode("agent");
+        if (state.setup) openSetup();
+        else if (currentChat()) openChat(currentChat().id);
+      }
     });
   }
   for (const selector of ["#new-title", "#new-role", "#new-cwd", "#new-depth", "#new-context"]) {
-    $(selector).addEventListener("input", syncNewChatDraft);
-    $(selector).addEventListener("change", syncNewChatDraft);
+    $(selector).addEventListener("input", syncPending);
+    $(selector).addEventListener("change", syncPending);
   }
-  $("#new-chat-form").addEventListener("submit", createChat);
-  $("#cancel-new-chat").addEventListener("click", closeNewChatModal);
-  $("#cancel-new-chat-2").addEventListener("click", closeNewChatModal);
   $("#pick-dir").addEventListener("click", () => void pickDirectory());
 }
 
 bind();
 renderChatList();
 const preview = new URLSearchParams(window.location.search).get("screen");
-if (preview === "chat") openChat("c1");
+if (preview === "new") openSetup();
 else if (preview === "archive") openArchive();
-else if (preview === "editor") setMode("editor");
-else if (preview === "new") {
-  setMode("agent");
-  $("#welcome").hidden = false;
-  $("#chat-screen").hidden = true;
-  openNewChatModal();
-} else {
-  setMode("agent");
-  $("#welcome").hidden = false;
-  $("#chat-screen").hidden = true;
-}
+else if (preview === "editor") {
+  saveDraft();
+  setMode("editor");
+} else openChat("c1");
