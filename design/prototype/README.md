@@ -6,8 +6,8 @@
 
 ```bash
 cd design/prototype
-python -m http.server 8090
-# http://127.0.0.1:8090/
+python dev_server.py
+# http://127.0.0.1:8090/ (no-cache)
 ```
 
 Или открыть `index.html` напрямую — внешних зависимостей нет.
