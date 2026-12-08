@@ -56,9 +56,11 @@ OpenAI-совместимый HTTP. Чат стримится через SSE (`u
 HttpResponder читает SSE модели; command пока один кусок. usage пишется в
 `kind=usage`, бюджет токенов проверяется по сумме; prompt включает активные
 пины и эффекты, а agent-выжимка турна заменяет его сырой текст (`[summary]`).
-Per-turn слой, окно «сырые+выжимки» и static/dynamic есть; `LineState`/`tip`,
-`edit`/`regenerate` и переключение линии работают. Автоматического
-суммаризатора, range summaries, UI-переключателя sibling и ACP пока нет.
+Per-turn слой, окно «сырые+выжимки», static/dynamic, `LineState`/`tip`,
+`edit`/`regenerate` и range summaries (выбор диапазона в линии, snapshot,
+`[range summary]`) работают. Автоматического суммаризатора,
+UI-переключателя sibling/выбора диапазона, threshold-уведомления и ACP
+пока нет.
 
 ## Что генерируется
 
@@ -71,9 +73,8 @@ Per-turn слой, окно «сырые+выжимки» и static/dynamic ес
 
 - `hellen-ui`: редактор ролей/политик, `views`/`mirrors`, правка (через
   runtime); `hellen-desk` — десктопная оболочка.
-- `hellen-agent`: range summaries с выбором в линии и snapshot; автоматический
-  суммаризатор; ACP responder; точный pre-count токенов; scopes/TLS;
-  `hellen-tg`.
+- `hellen-agent`: автоматический суммаризатор; ACP responder; точный
+  pre-count токенов; scopes/TLS; `hellen-tg`.
 - `hellen-ui`: переключатель sibling/линии, выбор диапазона для выжимки,
   уведомление о пороге контекста.
 - `hellen-agora`: auth/token/cookie/CSRF, проекты, sync, артефакты,
@@ -92,11 +93,11 @@ Per-turn слой, окно «сырые+выжимки» и static/dynamic ес
 
 ## Ближайшие шаги
 
-1. **Range summaries:** хранилище `Summary`, выбор в `line(tip)`, snapshot
-   `tip/line_hash`, отдельный summarizer-вызов, применение в prompt.
-2. **UI:** переключатель sibling/линии, выбор диапазона, уведомление о
-   пороге; затем список approvals/редактор ролей.
-3. **Рантайм:** автосуммаризатор, ACP, pre-count токенов, scopes/TLS.
+1. **UI:** переключатель sibling/линии, выбор диапазона для range summary,
+   уведомление о пороге контекста; список approvals/редактор ролей.
+2. **Рантайм:** автосуммаризатор (per-pair), ACP, pre-count токенов,
+   scopes/TLS.
+3. **Ядро:** axis sync/deletion; ledger range summaries/index; bridge index.
 2. **UI:** список approvals/редактор ролей и политик; `views`/`mirrors`;
    `hellen-desk`.
 3. **Долги:** `hellen-axis` sync/deletion; `hellen-ledger`
@@ -125,11 +126,10 @@ Per-turn слой, окно «сырые+выжимки» и static/dynamic ес
 
 > Прочитай по порядку `~/Projects/Hellenic/hellen-docs/AGENTS.md`,
 > `HANDOFF.md`, `BACKGROUND.md` (§6 — что ещё не перенесено). Проверь, что
-> репозитории чистые. Продолжай с range summaries: хранилище `Summary`,
-> выбор непрерывного диапазона в `line(tip)`, snapshot `tip/line_hash`,
-> отдельный summarizer-вызов без записи turn, применение в prompt и
-> orphaned при смене линии. Затем UI-переключатель sibling/линии и
-> уведомление о пороге. Перед «готово» — `hellen check .` и probe-проекты
+> репозитории чистые. Продолжай с `hellen-ui`: переключатель sibling/линии,
+> выбор непрерывного диапазона для range summary, уведомление о пороге
+> контекста; затем список approvals и редактор ролей. Range summaries на
+> рантайме уже работают. Перед «готово» — `hellen check .` и probe-проекты
 > для `--role=alpha` и `--role=gamma`.
 
 Что агент должен знать до первого действия:
