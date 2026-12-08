@@ -90,6 +90,9 @@ UI-переключателя sibling/выбора диапазона, threshold
   требует ручной правки `pyproject.toml` (см. «Грабли»).
 - Сборка колеса внутри `hellen check` (пока отдельно: `make wheel`;
   скрипт колеса исправлен и проверен на probe-проекте).
+- Публикация: `RELEASING.md`/`ECOSYSTEM.toml` описывают поезд, но CI,
+  TestPyPI/PyPI, контейнеры и подпись артефактов ещё не запущены. Все
+  текущие зависимости — dev-пути, не индекс.
 
 ## Ближайшие шаги
 
@@ -97,7 +100,9 @@ UI-переключателя sibling/выбора диапазона, threshold
    уведомление о пороге контекста; список approvals/редактор ролей.
 2. **Рантайм:** автосуммаризатор (per-pair), ACP, pre-count токенов,
    scopes/TLS.
-3. **Ядро:** axis sync/deletion; ledger range summaries/index; bridge index.
+3. **Публикация:** CI, сборка wheel/sdist, TestPyPI dry-run и установка из
+   индекса; затем PyPI 0.1.0.
+4. **Ядро:** axis sync/deletion; ledger range summaries/index; bridge index.
 2. **UI:** список approvals/редактор ролей и политик; `views`/`mirrors`;
    `hellen-desk`.
 3. **Долги:** `hellen-axis` sync/deletion; `hellen-ledger`
