@@ -56,7 +56,9 @@ OpenAI-совместимый HTTP. Чат стримится через SSE (`u
 HttpResponder читает SSE модели; command пока один кусок. usage пишется в
 `kind=usage`, бюджет токенов проверяется по сумме; prompt включает активные
 пины и эффекты, а agent-выжимка турна заменяет его сырой текст (`[summary]`).
-Per-turn слой есть, автоматического суммаризатора/окна и ACP пока нет.
+Per-turn слой и окно «сырые+выжимки» есть, static/dynamic переключаются;
+автоматического суммаризатора, range summaries и ACP пока нет. Prompt идёт
+по текущей линии, но API `edit`/`regenerate` и закреплённого `tip` ещё нет.
 
 ## Что генерируется
 
@@ -69,9 +71,9 @@ Per-turn слой есть, автоматического суммаризат�
 
 - `hellen-ui`: редактор ролей/политик, `views`/`mirrors`, правка (через
   runtime); `hellen-desk` — десктопная оболочка.
-- `hellen-agent`: ACP responder, автоматический суммаризатор и окно
-  «свежие сырые + старые выжимки», range summaries, точный pre-count
-  токенов, approval на опасные send; scopes/TLS/ротация; `hellen-tg`.
+- `hellen-agent`: API `edit`/`regenerate` и закреплённый `tip`; range
+  summaries с выбором в линии; автоматический суммаризатор; ACP responder;
+  точный pre-count токенов; scopes/TLS; `hellen-tg`.
 - `hellen-agora`: auth/token/cookie/CSRF, проекты, sync, артефакты,
   журнал/undo, `hellen.storage`-плагины.
 - `hellen-bridge`: привязки (`attachment`) и выжимки диапазона
@@ -88,9 +90,10 @@ Per-turn слой есть, автоматического суммаризат�
 
 ## Ближайшие шаги
 
-1. **Рантайм:** ACP responder; автоматический суммаризатор, окно
-   «сырые+выжимки», range summaries, pre-count токенов, approval на опасные
-   send; scopes/TLS.
+1. **Рантайм:** `edit`/`regenerate` + `tip`; range summaries (выбор в
+   линии, snapshot); автоматический суммаризатор; ACP; pre-count токенов.
+2. **Контекст:** бюджет prompt, сжатие диапазона, уведомления о пороге.
+3. **Остальное:** scopes/TLS, UI редактор/список approvals, axis sync.
 2. **UI:** список approvals/редактор ролей и политик; `views`/`mirrors`;
    `hellen-desk`.
 3. **Долги:** `hellen-axis` sync/deletion; `hellen-ledger`
@@ -119,11 +122,12 @@ Per-turn слой есть, автоматического суммаризат�
 
 > Прочитай по порядку `~/Projects/Hellenic/hellen-docs/AGENTS.md`,
 > `HANDOFF.md`, `BACKGROUND.md` (§6 — что ещё не перенесено). Проверь, что
-> репозитории чистые. Продолжай с `hellen-agent`: ACP responder,
-> автоматический суммаризатор и окно «свежие сырые + старые выжимки»;
-> per-turn выжимки, HTTP SSE, usage/бюджет, пины/эффекты, auth/rate-limit,
-> approvals и UI-чат уже работают. Перед «готово» — `hellen check .` и
-> probe-проекты для `--role=alpha` и `--role=gamma`.
+> репозитории чистые. Продолжай с `hellen-agent`: API `edit`/`regenerate` и
+> закреплённый `tip`, затем range summaries с выбором в текущей линии;
+> per-turn выжимки, режимы static/dynamic, окно сырые+выжимки, HTTP SSE,
+> usage/бюджет, auth/rate-limit, approvals и UI-чат уже работают. Перед
+> «готово» — `hellen check .` и probe-проекты для `--role=alpha` и
+> `--role=gamma`.
 
 Что агент должен знать до первого действия:
 
