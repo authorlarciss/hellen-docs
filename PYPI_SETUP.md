@@ -58,10 +58,12 @@ Pending publisher **не резервирует имя** до первой пу�
 
 - TestPyPI: https://test.pypi.org/project/hellen-alphabet/
 - PyPI: https://pypi.org/project/hellen-alphabet/
+- PyPI: https://pypi.org/project/hellen-axis/, https://pypi.org/project/hellen-ledger/, https://pypi.org/project/hellen-bridge/
 - Теги: `v0.1.0-rc1` (TestPyPI), `v0.1.0` (PyPI).
 - Установка из PyPI в чистый venv проверена.
 
-Pending publishers уже созданы для `axis`, `ledger`, `bridge`. Осталось:
+Опубликованы: `alphabet`, `axis`, `ledger`, `bridge` (все `0.1.0`).
+Pending publishers уже созданы для `axis`, `ledger`, `bridge`; осталось
 `agora`, `agent`, `ui`, `omicron` (4 формы на PyPI).
 
 ### TestPyPI и `hellen-alphabet`

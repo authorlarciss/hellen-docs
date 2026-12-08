@@ -91,10 +91,11 @@ UI-переключателя sibling/выбора диапазона, threshold
 - Сборка колеса внутри `hellen check` (пока отдельно: `make wheel`;
   скрипт колеса исправлен и проверен на probe-проекте).
 - Публикация: MIT/LICENSE, `release.yml` (OIDC; stable → PyPI, rc →
-  TestPyPI) и `PYPI_SETUP.md` готовы; **`hellen-alphabet 0.1.0` опубликован
-  на TestPyPI и PyPI**, установка из PyPI проверена. Pending publishers
-  есть для `axis`, `ledger`, `bridge`; осталось `agora`, `agent`, `ui`,
-  `omicron`. TestPyPI-проект alphabet можно оставить — на PyPI он не влияет.
+  TestPyPI) и `PYPI_SETUP.md` готовы. **`alphabet`, `axis`, `ledger`,
+  `bridge` 0.1.0 опубликованы на PyPI**; установка `bridge` из PyPI
+  подтянула axis/ledger/alphabet. Pending publishers осталось для
+  `agora`, `agent`, `ui`, `omicron`. TestPyPI-проект alphabet можно
+  оставить — на PyPI он не влияет.
 
 ## Ближайшие шаги
 
