@@ -41,7 +41,7 @@
 | **hellen-axis** | модель объектов, контракт 9 | работает, `a0934f8` |
 | **hellen-ledger** | летопись: лог, lease, турны, пины | работает, `5883e69` |
 | **hellen-agora** | реестр плагинов, API v1, readonly | работает, `84143ba` |
-| **hellen-ui** | S1: архив + Panel, сессия, чат, approval, токен | работает, `56bb0c7` |
+| **hellen-ui** | S1: архив + Panel, сессия, чат, approval, токен | работает, `50ded0b` |
 | **hellen-agent** | роли/политики, сессия, lease, echo-чат, HTTP | работает, `bfceed5` |
 | **hellen-agent** | рантайм сессий | не начат |
 | **hellen-bridge** | стык летописи и модели | работает, `3a9e55b` |
@@ -61,6 +61,6 @@
 6. ~~`hellen-agora` (реестр, API v1, readonly)~~ — сделано.
 7. ~~`hellen-ui` S1 (архив, Panel, readonly)~~ — сделано.
 8. ~~`hellen-agent` (роли, политики, lease, echo-чат, HTTP)~~ — сделано.
-9. ~~`hellen-ui` создание сессии, approval и токен через runtime~~ — сделано; дальше редактор ролей, HTTP/ACP responder и streaming.
+9. ~~`hellen-ui` создание сессии, approval и токен через runtime~~ — сделано; дальше редактор ролей, ACP responder и streaming.
 
 Подробно — `CHARTER.md §5`, текущее состояние — `HANDOFF.md`.
