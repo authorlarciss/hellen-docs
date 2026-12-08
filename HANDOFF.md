@@ -14,7 +14,7 @@
 | `hellen-bridge` | проекция летописи в модель, role/role_rev, read-only IProvider | `7aab3de` |
 | `hellen-agora` | реестр плагинов, HTTP API v1, readonly | `84143ba` |
 | `hellen-ui` | S1: архив, Panel, сессия, чат, approval, токен, SSE, usage | `f5dd326` |
-| `hellen-agent` | роли/политики, approvals, usage, per-turn выжимки, prompt+пины/эффекты, command/HTTP responder, auth, SSE | `f3b5f21` |
+| `hellen-agent` | роли/политики, approvals, usage, per-turn выжимки, prompt+пины/эффекты, command/HTTP responder, auth, SSE | `3d1e518` |
 
 `hellen-omicron` умеет:
 
