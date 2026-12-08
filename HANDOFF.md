@@ -7,13 +7,13 @@
 | Проект | Состояние | Коммит |
 |---|---|---|
 | `hellen-docs` | устав, правила агентов, этот файл | — (первый) |
-| `hellen-omicron` | генератор проектов, зелёный | `f3af06c` |
-| `hellen-alphabet` | четыре типа, реестры и резолвер адресов, зелёный | `c62a3c0` |
-| `hellen-axis` | контракт 9: модель, порты, Core, memory/json/sqlite | `a0934f8` |
-| `hellen-ledger` | открытый kind, append-only лог, lease, миграции, role_rev | `42d8f41` |
-| `hellen-bridge` | проекция летописи в модель, role/role_rev, read-only IProvider | `7aab3de` |
-| `hellen-agora` | реестр плагинов, HTTP API v1, readonly | `84143ba` |
-| `hellen-ui` | S1: архив, Panel, сессия, чат, approval, токен, SSE, usage | `f5dd326` |
+| `hellen-omicron` | генератор проектов, зелёный | `888bf0a` |
+| `hellen-alphabet` | четыре типа, реестры и резолвер адресов, зелёный | `e4766fd` |
+| `hellen-axis` | контракт 9: модель, порты, Core, memory/json/sqlite | `6f73c4f` |
+| `hellen-ledger` | открытый kind, append-only лог, lease, миграции, role_rev | `921381b` |
+| `hellen-bridge` | проекция летописи в модель, role/role_rev, read-only IProvider | `6745cba` |
+| `hellen-agora` | реестр плагинов, HTTP API v1, readonly | `92f1262` |
+| `hellen-ui` | S1: архив, Panel, сессия, чат, approval, токен, SSE, usage | `4366cb6` |
 | `hellen-agent` | роли/политики, approvals, usage, per-turn выжимки, prompt+пины/эффекты, command/HTTP responder, auth, SSE | `3d1e518` |
 
 `hellen-omicron` умеет:
@@ -90,9 +90,10 @@ UI-переключателя sibling/выбора диапазона, threshold
   требует ручной правки `pyproject.toml` (см. «Грабли»).
 - Сборка колеса внутри `hellen check` (пока отдельно: `make wheel`;
   скрипт колеса исправлен и проверен на probe-проекте).
-- Публикация: `RELEASING.md`/`ECOSYSTEM.toml` описывают поезд, но CI,
-  TestPyPI/PyPI, контейнеры и подпись артефактов ещё не запущены. Все
-  текущие зависимости — dev-пути, не индекс.
+- Публикация: MIT/LICENSE, `release.yml` (OIDC, TestPyPI→PyPI) и
+  `PYPI_SETUP.md` готовы; pending publishers на PyPI/TestPyPI, GitHub
+  remotes, CI и установка из индекса ещё не настроены. Все текущие
+  зависимости — dev-пути, не индекс.
 
 ## Ближайшие шаги
 
@@ -100,8 +101,9 @@ UI-переключателя sibling/выбора диапазона, threshold
    уведомление о пороге контекста; список approvals/редактор ролей.
 2. **Рантайм:** автосуммаризатор (per-pair), ACP, pre-count токенов,
    scopes/TLS.
-3. **Публикация:** CI, сборка wheel/sdist, TestPyPI dry-run и установка из
-   индекса; затем PyPI 0.1.0.
+3. **Публикация:** создать GitHub remotes, pending publishers (см.
+   `PYPI_SETUP.md`), TestPyPI dry-run и установка из индекса; затем PyPI
+   0.1.0.
 4. **Ядро:** axis sync/deletion; ledger range summaries/index; bridge index.
 2. **UI:** список approvals/редактор ролей и политик; `views`/`mirrors`;
    `hellen-desk`.
