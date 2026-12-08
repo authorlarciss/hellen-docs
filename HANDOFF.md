@@ -13,8 +13,8 @@
 | `hellen-ledger` | открытый kind, append-only лог, lease, миграции, role_rev | `42d8f41` |
 | `hellen-bridge` | проекция летописи в модель, role/role_rev, read-only IProvider | `7aab3de` |
 | `hellen-agora` | реестр плагинов, HTTP API v1, readonly | `84143ba` |
-| `hellen-ui` | S1: архив, Panel, создание сессии и чат через /runtime | `37538dd` |
-| `hellen-agent` | роли/политики, сессия, lease, echo-чат, CLI, HTTP | `bfceed5` |
+| `hellen-ui` | S1: архив, Panel, сессия, чат, approval через /runtime | `3f68768` |
+| `hellen-agent` | роли/политики, approvals, сессия, lease, echo-чат, CLI, HTTP | `ebf80ed` |
 
 `hellen-omicron` умеет:
 
@@ -43,11 +43,12 @@ Agora обновлены.
 отключён до `hellen-agent`. Same-origin прокси `/api/v1`, без CORS; E2E с
 реальной Агорой проверен.
 
-**Рантайм (первый срез):** `hellen-agent` — `kind=role`/`kind=policy` в
-модели, `Session.role` + `role_rev`, policy deny/approval/бюджет, сессия с
-lease и два турна, `frame_id`, echo-responder, CLI. HTTP API отдаёт сессии
-(list/create), историю, send и роли; `AgentPanel` создаёт сессию, пишет и
-читает через `/runtime`. Responder всё ещё echo, auth/streaming/approvals —
+**Рантайм (первый срез):** `hellen-agent` — `kind=role`/`kind=policy`/
+`kind=approval` в модели, `Session.role` + `role_rev`, policy deny/бюджет,
+approval-цикл (409 → approve → create → consumed), сессия с lease и два
+турна, `frame_id`, echo-responder, CLI. HTTP API отдаёт сессии (list/create),
+историю, send, роли и approvals; `AgentPanel` создаёт сессию, пишет, читает
+и одобряет через `/runtime`. Responder всё ещё echo, auth/streaming —
 следующие.
 
 ## Что генерируется
@@ -61,9 +62,9 @@ lease и два турна, `frame_id`, echo-responder, CLI. HTTP API отдаё
 
 - `hellen-ui`: редактор ролей/политик, `views`/`mirrors`, правка (через
   runtime); `hellen-desk` — десктопная оболочка.
-- `hellen-agent`: реальный responder (ACP/модель), approvals, auth/
-  rate-limit, стриминг, бюджеты токенов, полная сборка контекста/`frame_id`;
-  `hellen-tg`, клиенты.
+- `hellen-agent`: реальный responder (ACP/модель), auth/rate-limit,
+  стриминг, бюджеты токенов, полная сборка контекста/`frame_id`, approval
+  на опасные send; `hellen-tg`, клиенты.
 - `hellen-agora`: auth/token/cookie/CSRF, проекты, sync, артефакты,
   журнал/undo, `hellen.storage`-плагины.
 - `hellen-bridge`: привязки (`attachment`) и выжимки диапазона
@@ -80,9 +81,10 @@ lease и два турна, `frame_id`, echo-responder, CLI. HTTP API отдаё
 
 ## Ближайшие шаги
 
-1. **Рантайм:** реальный responder (ACP/модель), approvals, auth/rate-limit,
-   стриминг, бюджеты токенов, контекст/`frame_id` из ledger.
-2. **UI:** редактор ролей/политик; `views`/`mirrors`; `hellen-desk`.
+1. **Рантайм:** реальный responder (ACP/модель), auth/rate-limit, стриминг,
+   бюджеты токенов, контекст/`frame_id` из ledger, approval на опасные send.
+2. **UI:** список approvals/редактор ролей и политик; `views`/`mirrors`;
+   `hellen-desk`.
 3. **Долги:** `hellen-axis` sync/deletion; `hellen-ledger`
    context/`frame_id`, выжимки диапазона, привязки, `verify`-индекс;
    `hellen-bridge` attachment/range/index.
@@ -110,10 +112,10 @@ lease и два турна, `frame_id`, echo-responder, CLI. HTTP API отдаё
 > Прочитай по порядку `~/Projects/Hellenic/hellen-docs/AGENTS.md`,
 > `HANDOFF.md`, `BACKGROUND.md` (§6 — что ещё не перенесено). Проверь, что
 > репозитории чистые. Продолжай с `hellen-agent`: реальный responder
-> (ACP/модель), approvals, auth/rate-limit и стриминг; `AgentPanel` уже
-> создаёт сессии и пишет через `/runtime`. Затем редактор ролей/политик в UI.
-> Перед «готово» — `hellen check .` и probe-проекты для `--role=alpha` и
-> `--role=gamma`.
+> (ACP/модель), auth/rate-limit и стриминг; approvals уже работают, панель
+> создаёт сессии, пишет и одобряет через `/runtime`. Затем список approvals
+> и редактор ролей/политик в UI. Перед «готово» — `hellen check .` и
+> probe-проекты для `--role=alpha` и `--role=gamma`.
 
 Что агент должен знать до первого действия:
 

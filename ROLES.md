@@ -62,6 +62,25 @@ git-зеркалом, но не источником истины.
 Политика — данные; **применяет** её gateway/runtime. Модель не становится
 движком авторизации: она хранит факты, а не принимает решения.
 
+## 3a. Объект `kind=approval`
+
+| Ось | Тип | Смысл |
+|---|---|---|
+| `role` | text | адрес/ID роли |
+| `actor` | categorical | кто просит |
+| `cwd` | text | стартовый каталог |
+| `project` | text | проект (опционально) |
+| `context_mode` | categorical | `dynamic`/`static` |
+| `status` | categorical | `pending/approved/denied/consumed` |
+| `requested_at` | text | время запроса |
+| `decided_at` | text | время решения |
+| `decided_by` | text | кто решил |
+| `reason` | text | причина отказа |
+
+Approval — gate создания сессии: `pending` → `approved`/`denied`;
+`approved` расходуется в `consumed`. Решение принимает человек/UI; модель
+не авторизует.
+
 ## 4. Связь сессии с ролью
 
 - `Session.role` — адрес `hellen://axis/entity/<role_id>` или ID роли.
