@@ -47,7 +47,12 @@ ledger_contract = "1"
 
 [packages.hellen-ui]
 version = "0.1.0"
+published = "0.1.0"
 api = "1"
+
+[packages.hellen-omicron]
+version = "0.1.0"
+published = "0.1.0"
 
 [plugins]
 api = "1"
