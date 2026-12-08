@@ -13,8 +13,8 @@
 | `hellen-ledger` | открытый kind, append-only лог, lease, миграции, role_rev | `42d8f41` |
 | `hellen-bridge` | проекция летописи в модель, role/role_rev, read-only IProvider | `7aab3de` |
 | `hellen-agora` | реестр плагинов, HTTP API v1, readonly | `84143ba` |
-| `hellen-ui` | S1: архив, Panel, сессия, чат, approval, токен, SSE | `f9201a2` |
-| `hellen-agent` | роли/политики, approvals, prompt/frame, command/HTTP responder, auth, SSE | `59c98f8` |
+| `hellen-ui` | S1: архив, Panel, сессия, чат, approval, токен, SSE | `af5153f` |
+| `hellen-agent` | роли/политики, approvals, prompt/frame, command/HTTP responder, auth, SSE | `632cacc` |
 
 `hellen-omicron` умеет:
 
@@ -53,7 +53,8 @@ approval-цикл (409 → approve → create → consumed), сессия с lea
 echo или внешняя команда (`--responder-command`), prompt/`frame_id` считаются
 по роли/истории/турну. Responder — echo, внешняя команда или
 OpenAI-совместимый HTTP. Чат стримится через SSE (`user`/`delta`/`done`),
-но command/HTTP отвечают одним куском; usage/настоящий SSE модели — следующие.
+HttpResponder читает SSE модели; command пока один кусок. usage/ACP —
+следующие.
 
 ## Что генерируется
 
@@ -66,9 +67,9 @@ OpenAI-совместимый HTTP. Чат стримится через SSE (`u
 
 - `hellen-ui`: редактор ролей/политик, `views`/`mirrors`, правка (через
   runtime); `hellen-desk` — десктопная оболочка.
-- `hellen-agent`: ACP responder и настоящий SSE от модели; usage/бюджеты
-  токенов, полная сборка контекста/`frame_id`, approval на опасные send;
-  scopes/TLS/ротация токена; `hellen-tg`, клиенты.
+- `hellen-agent`: ACP responder и usage/бюджеты токенов; полная сборка
+  контекста/`frame_id`, approval на опасные send; scopes/TLS/ротация
+  токена; `hellen-tg`, клиенты.
 - `hellen-agora`: auth/token/cookie/CSRF, проекты, sync, артефакты,
   журнал/undo, `hellen.storage`-плагины.
 - `hellen-bridge`: привязки (`attachment`) и выжимки диапазона
@@ -85,9 +86,8 @@ OpenAI-совместимый HTTP. Чат стримится через SSE (`u
 
 ## Ближайшие шаги
 
-1. **Рантайм:** ACP responder и настоящий SSE от модели; usage/бюджеты
-   токенов, контекст/`frame_id` из ledger, approval на опасные send;
-   scopes/TLS.
+1. **Рантайм:** ACP responder и usage/бюджеты токенов; контекст/`frame_id`
+   из ledger, approval на опасные send; scopes/TLS.
 2. **UI:** список approvals/редактор ролей и политик; `views`/`mirrors`;
    `hellen-desk`.
 3. **Долги:** `hellen-axis` sync/deletion; `hellen-ledger`
@@ -116,11 +116,11 @@ OpenAI-совместимый HTTP. Чат стримится через SSE (`u
 
 > Прочитай по порядку `~/Projects/Hellenic/hellen-docs/AGENTS.md`,
 > `HANDOFF.md`, `BACKGROUND.md` (§6 — что ещё не перенесено). Проверь, что
-> репозитории чистые. Продолжай с `hellen-agent`: ACP responder, настоящий
-> SSE от модели и usage/бюджеты токенов; command/HTTP responder, prompt/
-> `frame_id`, auth/rate-limit, approvals, SSE-каркас и UI-чат уже работают.
-> Затем полный контекст из ledger. Перед «готово» — `hellen check .` и
-> probe-проекты для `--role=alpha` и `--role=gamma`.
+> репозитории чистые. Продолжай с `hellen-agent`: ACP responder и usage/
+> бюджеты токенов; HTTP SSE, command/echo, prompt/`frame_id`, auth/rate-limit,
+> approvals и UI-чат уже работают. Затем полный контекст из ledger. Перед
+> «готово» — `hellen check .` и probe-проекты для `--role=alpha` и
+> `--role=gamma`.
 
 Что агент должен знать до первого действия:
 
