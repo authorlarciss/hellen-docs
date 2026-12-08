@@ -1,4 +1,5 @@
 const $ = (selector, root = document) => root.querySelector(selector);
+const setupPanel = $("#setup-panel");
 
 const DAY = 86400000;
 const DEFAULT_PENDING = {
@@ -197,8 +198,7 @@ function renderChatHead() {
     $("#branch-btn").hidden = true;
     $("#memory-btn").hidden = true;
     $("#context-pill").hidden = true;
-    $("#setup-panel").hidden = false;
-    $("#thread").hidden = true;
+    $("#thread").hidden = false;
     $("#input").placeholder = "Напиши первое сообщение…";
     return;
   }
@@ -212,7 +212,6 @@ function renderChatHead() {
   $("#branch-btn").hidden = false;
   $("#memory-btn").hidden = false;
   $("#context-pill").hidden = false;
-  $("#setup-panel").hidden = true;
   $("#thread").hidden = false;
   $("#input").placeholder = "Сообщение агенту…";
   const branchable = chat.messages.find((message) => message.variants);
@@ -255,6 +254,8 @@ function openSetup() {
   setMode("agent");
   fillPending();
   $("#input").value = state.pending.draft || "";
+  $("#thread").hidden = false;
+  renderThread();
   $("#memory-toolbar").hidden = true;
   $("#memory-btn").classList.remove("active");
   $("#memory-btn").textContent = "Память";
@@ -361,8 +362,14 @@ function messageElement(message) {
 function renderThread() {
   const chat = currentChat();
   const thread = $("#thread");
+  if (state.setup) {
+    setupPanel.hidden = false;
+    thread.replaceChildren(setupPanel);
+    return;
+  }
+  setupPanel.hidden = true;
   thread.replaceChildren();
-  if (!chat || state.setup) return;
+  if (!chat) return;
   if (chat.messages.length === 0) {
     const empty = document.createElement("div");
     empty.className = "empty";

@@ -249,15 +249,19 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .thread { padding: 16px 24px; }
 .composer { padding: 10px 24px 18px; }
 .setup-panel {
-  margin: 18px 24px 8px;
-  width: min(720px, calc(100% - 48px));
+  margin: 0;
+  width: 100%;
   background: var(--panel);
   border: 1px solid #31577d;
+  border-left: 3px solid var(--warn);
   border-radius: var(--radius);
-  padding: 18px;
+  padding: 14px 16px;
   display: grid;
   gap: 11px;
 }
+.setup-message { box-shadow: none; }
+.setup-message .setup-title h3 { font-size: 16px; }
+.setup-message .setup-title p { margin: 3px 0 0; }
 .setup-panel[hidden] { display: none !important; }
 .setup-title { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
 .setup-title h3 { margin: 0 0 4px; font-size: 17px; }
