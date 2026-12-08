@@ -44,7 +44,9 @@ Agora обновлены.
 loopback (`port=0`); создаёт `role-assistant` и первую сессию, отдаёт JSON
 shell. PyInstaller-бинарник 14M, `/health` проверен. `hellen-desk` —
 Electron-оболочка с треем; AppImage `Hellen-0.1.0.AppImage` (125M) содержит
-sidecar, иконку и UI 0.1.2; sidecar из AppImage отдаёт 1 сессию. GUI в
+sidecar, иконку и UI 0.1.2; sidecar из AppImage отдаёт 1 сессию.
+Pre-release: `v0.1.0-mvp`, sha256 `a1950d3e…`; GUI на десктопе ещё не
+подтверждён. GUI в
 текущей сессии не запускался: `app.whenReady` не срабатывает в headless-
 окружении (минимальный Electron тоже); это ограничение среды. Установщика/
 подписи/автообновления/первого мастера пока нет.
