@@ -61,8 +61,9 @@
 
 ## Статус
 
-Каркас уже есть: `hellen-runtime` (sidecar) и `hellen-desk` (Electron).
-Следующее — bundle sidecar, установщик и первый запуск без терминала.
+Каркас уже есть: `hellen-runtime` (sidecar-бинарник) и `hellen-desk`
+(AppImage с sidecar). Следующее — первый запуск без терминала, keychain,
+автообновление и подпись.
 
 ## Этапы
 

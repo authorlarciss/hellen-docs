@@ -76,6 +76,16 @@ python -m hellen_ui.main \
 UI проксирует `/api/v1` в Агору и `/runtime/api/v1` в агент; браузер токен
 не видит.
 
+## Продукт (AppImage)
+
+```bash
+cd hellen-desk
+./dist/Hellen-0.1.0.AppImage
+```
+
+Это per-user AppImage: sidecar уже внутри, Python не нужен. Пока это MVP;
+первый мастер и keychain — следующие шаги.
+
 ## Если нужен только агент
 
 Агора нужна для архива. Без неё панель агента работает, но `/api/v1`

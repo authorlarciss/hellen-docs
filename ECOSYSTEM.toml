@@ -68,7 +68,7 @@ telegram = "hellen-tg"
 
 
 [product.hellen-desk]
-status = "scaffold"
+status = "mvp"
 version = "0.1.0"
 shell = "electron"
 runtime = "hellen-runtime"

@@ -13,8 +13,8 @@
 | `hellen-ledger` | открытый kind, append-only лог, lease, миграции, role_rev | `43d4ef5` |
 | `hellen-bridge` | проекция летописи в модель, role/role_rev, read-only IProvider | `28c0dab` |
 | `hellen-agora` | реестр плагинов, HTTP API v1, readonly | `2a927c1` |
-| `hellen-runtime` | product sidecar: agent + Agora + UI, один URL | `6eb4b47` |
-| `hellen-desk` | Electron shell: окно, sidecar, AppImage config | `3c8fa14` |
+| `hellen-runtime` | product sidecar: agent + Agora + UI, один URL; PyInstaller | `9073465` |
+| `hellen-desk` | Electron shell: окно, sidecar, AppImage | `552abd6` |
 | `hellen-ui` | S1: архив, Panel, сессия, чат, approval, токен, SSE, usage | `2548d53` |
 | `hellen-agent` | роли/политики, approvals, usage, выжимки/режимы, tip/edit/regenerate, range summaries, responder, auth, SSE | `0dd07eb` |
 
@@ -41,9 +41,13 @@ Agora обновлены.
 `hellen-agent`/UI.
 
 **Продукт:** `hellen-runtime` — sidecar, поднимающий agent + Agora + UI на
-loopback (`port=0`), дефолтная роль и JSON-ready для shell. `hellen-desk` —
-Electron-оболочка, которая спавнит sidecar и открывает окно. Пока это
-каркас MVP: без установщика/подписи/автообновления.
+loopback (`port=0`), дефолтная роль и JSON-ready для shell. Собран
+PyInstaller-бинарник 14M, `/health` проверен. `hellen-desk` — Electron-
+оболочка; AppImage `Hellen-0.1.0.AppImage` (125M) содержит sidecar и
+иконку, sidecar из AppImage проверен. GUI в текущей сессии не запускался:
+`app.whenReady` не срабатывает в headless-окружении; это ограничение среды,
+не вывод о продукте. Установщика/подписи/автообновления/первого мастера
+пока нет.
 
 **UI S1:** `hellen-ui` — браузерный shell, архив с фильтрами `kind`/`text`,
 карточка с фасетами, `readonly`; панель агентов за контрактом `Panel`, чат
@@ -78,8 +82,8 @@ UI-переключателя sibling/выбора диапазона, threshold
 
 ## Чего ещё нет
 
-- `hellen-desk`: установщик per-user, bundle sidecar, keychain, автообновление,
-  трей; runtime sidecar уже есть.
+- `hellen-desk`: первый мастер, keychain, автообновление, трей, подпись;
+  sidecar/AppImage уже есть.
 - `hellen-ui`: редактор ролей/политик, `views`/`mirrors`, правка (через
   runtime).
 - `hellen-agent`: автоматический суммаризатор; ACP responder; точный

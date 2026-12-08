@@ -52,8 +52,8 @@
 | **hellen-ui** | S1: архив, чат, approval, SSE, линия/ветки, range summary, порог | работает, `2548d53` |
 | **hellen-agent** | роли/политики, approvals, usage, выжимки/режимы, tip/edit/regenerate, range summaries, responder, auth, SSE | работает, `0dd07eb` |
 | **hellen-bridge** | стык летописи и модели | работает, `28c0dab` |
-| **hellen-runtime** | sidecar продукта: agent + Agora + UI | каркас, `6eb4b47` |
-| **hellen-desk** | Electron-оболочка продукта | каркас, `3c8fa14` |
+| **hellen-runtime** | sidecar продукта: agent + Agora + UI | MVP-бинарник, `9073465` |
+| **hellen-desk** | Electron-оболочка продукта | AppImage, `552abd6` |
 | **hellen-tg** | клиент | не начат |
 
 Кольца (зависимость между **пакетами**): `0` алфавит → `1` подписи →

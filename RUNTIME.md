@@ -43,7 +43,9 @@
 
 ## Упаковка
 
-- Python sidecar собирается PyInstaller/Nuitka в один бинарник.
-- Shell (Electron MVP) кладёт его в `resources/`.
-- Установщик per-user; system Python не требуется.
-- Обновление приложения обновляет и sidecar, и pinned-модули.
+- `uv run --extra build pyinstaller ...` — один бинарник (`scripts/build-sidecar.sh`).
+- Shell (Electron MVP) кладёт его в `resources/runtime/`.
+- AppImage: `npm run dist`; sidecar уже внутри, system Python не нужен.
+- Установщик per-user; обновление приложения обновляет и sidecar, и
+  pinned-модули.
+- Проверка: sidecar из AppImage → `/health` 200.
