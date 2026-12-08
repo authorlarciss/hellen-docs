@@ -9,10 +9,10 @@
 | `hellen-docs` | устав, правила агентов, этот файл | — (первый) |
 | `hellen-omicron` | генератор проектов, зелёный | `f3af06c` |
 | `hellen-alphabet` | четыре типа, реестры и резолвер адресов, зелёный | `c62a3c0` |
-| `hellen-axis` | контракт 9: модель, порты, Core, memory/json/sqlite | `b9792ca` |
+| `hellen-axis` | контракт 9: модель, порты, Core, memory/json/sqlite | `a0934f8` |
 | `hellen-ledger` | открытый kind, append-only лог, lease, миграции | `5883e69` |
-| `hellen-bridge` | проекция летописи в модель и read-only IProvider | `c15f3e4` |
-| `hellen-agora` | реестр плагинов, HTTP API v1, readonly | `57ab660` |
+| `hellen-bridge` | проекция летописи в модель и read-only IProvider | `3a9e55b` |
+| `hellen-agora` | реестр плагинов, HTTP API v1, readonly | `84143ba` |
 
 `hellen-omicron` умеет:
 
@@ -25,6 +25,11 @@ hellen --version
 
 Проверено: все семь ролей (`alpha beta gamma delta epsilon iota psi`)
 генерируются и проходят `hellen check`; сам инструмент проходит его же.
+
+**Исправление контракта 9:** скаляры убраны, текст — `AxisKind.TEXT`
+(`TextValue`, `sortable`/`searchable`). `ScalarDefinition`, `Entity.scalars`,
+`scalar_eq` и `scalar_search` удалены (ADR-0003 в `hellen-axis`). Bridge и
+Agora обновлены.
 
 ## Что генерируется
 
@@ -54,20 +59,30 @@ hellen --version
 
 ## Ближайшие шаги
 
-1. `hellen new ../hellen-ui --domain=ui --role=gamma`: статический бандл
-   S1 — архив и сессия, поиск по `kind`/`text`, правка запрещена; только
-   HTTP-контракт `/api/v1`, без домена в UI.
-2. `hellen-axis`: sync/deletion — `plan_sync`/`apply_plan`/`merge_entity`,
-   `tombstone_entity` с проверкой входящих ссылок, `collect_dangling`.
-3. `hellen-ledger`: сборка контекста/`frame_id`, выжимки диапазона,
-   привязки, `verify`-индекс; затем `hellen-agent`/клиенты.
+1. **Роли как данные.** `kind=role` и `kind=policy` в `hellen-axis`
+   (оси `tool`, `model`, `max_depth`, `budget_*`, `persona`); `Session.role`
+   в ledger — адрес + `role_rev`; bridge — reference-фасет; gateway/runtime
+   применяет политику.
+2. **`hellen-ui` S1:** архив + панель агентов, браузер; панель за
+   контрактом `Panel`; только `/api/v1` и runtime-протокол, без домена.
+3. **Долги:** `hellen-axis` sync/deletion; `hellen-ledger`
+   context/`frame_id`, выжимки диапазона, привязки, `verify`-индекс;
+   `hellen-desk` после появления записи/approvals.
 
-## Открытые вопросы (нужна воля Пользователя)
+## Решения Пользователя (зафиксировано)
 
-1. `views/` в легаси-Агоре: доделать как представления или переименовать
-   в `mirrors`? (речь о легаси, но решение влияет на новый продукт)
-2. Политика ролей: объекты модели, файлы летописи или конфиг шлюза?
-3. Локальный клиент: отдельное окно или панель в UI — что первым?
+1. **`views` / `mirrors` — A.** `view` — именованная выборка (данные),
+   `mirror` — сгенерированное дерево симлинков/жункшенов/копий, только
+   чтение. Симлинк-дерево больше не называется представлением.
+2. **Роли — консолидированный центр.** `kind=role` и `kind=policy` — объекты
+   модели; ledger хранит адрес роли (`hellen://axis/entity/...`) и
+   `role_rev`/снимок в манифесте сессии; bridge проецирует ссылку; политику
+   применяет gateway/runtime, а не модель. Файлы — импорт/экспорт, не
+   источник истины.
+3. **UI — браузер первый, деск позже.** `hellen-ui` совмещает архив и панель
+   агентов; панель сначала встроенная, но за контрактом `Panel`; затем
+   `hellen-desk` на том же frontend. `hellen-tg` — только агенты/approvals,
+   без управления архивами.
 
 ## Холодный старт следующего чата
 
@@ -75,11 +90,12 @@ hellen --version
 
 > Прочитай по порядку `~/Projects/Hellenic/hellen-docs/AGENTS.md`,
 > `HANDOFF.md`, `BACKGROUND.md` (§6 — что ещё не перенесено). Проверь, что
-> репозитории чистые. Продолжай с шага 5 устава: `hellen new ../hellen-ui
-> --domain=ui --role=gamma`, затем статический бандл S1 — архив и сессия,
-> поиск по `kind`/`text`, `readonly`; только HTTP-контракт `/api/v1`, без
-> домена в UI. Перед «готово» — `hellen check .` и генерация probe-проекта
-> для `--role=alpha` и `--role=gamma`.
+> репозитории чистые. Продолжай с ролей как данных: `kind=role` и
+> `kind=policy` в `hellen-axis`, `Session.role` — адрес и `role_rev` в
+> ledger, bridge — reference-фасет; политику применяет gateway. Затем
+> `hellen-ui`: архив + панель агентов в браузере, панель за `Panel`, только
+> `/api/v1` и runtime-протокол. Перед «готово» — `hellen check .` и
+> probe-проекты для `--role=alpha` и `--role=gamma`.
 
 Что агент должен знать до первого действия:
 
@@ -149,6 +165,12 @@ sync, артефактов и журнала/undo.
 - **Агора не знает домен** — никаких `/sessions` и `if kind == "session"`;
   только `/entities?kind=...` и generic-карточки. Правка запрещена на
   сервере (`405 readonly`).
+- **Скаляры — легаси** — текст живёт как `AxisKind.TEXT`/`TextValue`, а не
+  `Entity.scalars`; `scalar_eq`/`scalar_search` не возвращать.
+- **Роль — не файл в `~/.dsh`** — `kind=role`/`kind=policy` в модели, ledger
+  хранит адрес+снимок; enforcement — gateway, не модель.
+- **UI** — браузер первый, деск позже; панель агентов встроенная, но за
+  `Panel`; Hermes только агенты, без архивов.
 - **Летопись и модель** — не импортируют друг друга; `to_entities()` живёт
   только в `hellen-bridge` (ADR-0002). Не «упрощать», положив проекцию в
   ledger.
