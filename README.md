@@ -15,6 +15,7 @@
 | [`PYPI_SETUP.md`](PYPI_SETUP.md) | что настроить на PyPI/TestPyPI |
 | [`PYPI_PENDING.tsv`](PYPI_PENDING.tsv) | 7 строк для pending publishers |
 | [`RUNNING.md`](RUNNING.md) | как поднять агент, Агору и UI |
+| [`UX.md`](UX.md) | путь от пакетов до «открыть и работать» |
 | [`adr/`](adr/) | решения уровня экосистемы |
 
 ## Что строим
