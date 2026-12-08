@@ -7,13 +7,13 @@
 | Проект | Состояние | Коммит |
 |---|---|---|
 | `hellen-docs` | устав, правила агентов, этот файл | — (первый) |
-| `hellen-omicron` | генератор проектов, зелёный | `166cb66` |
-| `hellen-alphabet` | четыре типа, реестры и резолвер адресов, зелёный | `ecb5255` |
-| `hellen-axis` | контракт 9: модель, порты, Core, memory/json/sqlite | `b85275e` |
-| `hellen-ledger` | открытый kind, append-only лог, lease, миграции, role_rev | `9733d5c` |
-| `hellen-bridge` | проекция летописи в модель, role/role_rev, read-only IProvider | `42e9612` |
-| `hellen-agora` | реестр плагинов, HTTP API v1, readonly | `00cfd57` |
-| `hellen-ui` | S1: архив, Panel, сессия, чат, approval, токен, SSE, usage | `6836b3c` |
+| `hellen-omicron` | генератор проектов, зелёный | `b63ee38` |
+| `hellen-alphabet` | четыре типа, реестры и резолвер адресов, зелёный | `7384365` |
+| `hellen-axis` | контракт 9: модель, порты, Core, memory/json/sqlite | `5365d4d` |
+| `hellen-ledger` | открытый kind, append-only лог, lease, миграции, role_rev | `43d4ef5` |
+| `hellen-bridge` | проекция летописи в модель, role/role_rev, read-only IProvider | `28c0dab` |
+| `hellen-agora` | реестр плагинов, HTTP API v1, readonly | `2a927c1` |
+| `hellen-ui` | S1: архив, Panel, сессия, чат, approval, токен, SSE, usage | `3040b00` |
 | `hellen-agent` | роли/политики, approvals, usage, per-turn выжимки, prompt+пины/эффекты, command/HTTP responder, auth, SSE | `3d1e518` |
 
 `hellen-omicron` умеет:

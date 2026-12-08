@@ -1,0 +1,8 @@
+project	owner	repository	workflow	environment
+hellen-axis	authorlarciss	hellen-axis	release.yml	pypi
+hellen-ledger	authorlarciss	hellen-ledger	release.yml	pypi
+hellen-bridge	authorlarciss	hellen-bridge	release.yml	pypi
+hellen-agora	authorlarciss	hellen-agora	release.yml	pypi
+hellen-agent	authorlarciss	hellen-agent	release.yml	pypi
+hellen-ui	authorlarciss	hellen-ui	release.yml	pypi
+hellen-omicron	authorlarciss	hellen-omicron	release.yml	pypi

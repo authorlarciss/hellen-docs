@@ -95,9 +95,9 @@ CI (когда появится):
 ## 4a. PyPI: pending publisher
 
 Первый релиз идёт через **pending trusted publisher**, без ручного токена.
-Точные поля и порядок — в [`PYPI_SETUP.md`](PYPI_SETUP.md). Кратко:
-Account → Publishing → Add a pending publisher → GitHub → project/repo/
-`release.yml`/environment `pypi` (и `testpypi`). Pending не резервирует имя
+Точные поля и порядок — в [`PYPI_SETUP.md`](PYPI_SETUP.md), готовый список —
+`PYPI_PENDING.tsv`. Для stable-релизов достаточно 7 форм на PyPI; TestPyPI
+опционален и включается только для `-rc` тегов. Pending не резервирует имя
 до первой публикации.
 
 ## 5. Dev и release — разные режимы

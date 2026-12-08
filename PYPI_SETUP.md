@@ -19,12 +19,21 @@ workflow лежит в каждом репозитории как `.github/workf
 `hellen-docs` и клиенты (`hellen-tg`, `hellen-desk`) — отдельно; UI-бандл
 можно публиковать GitHub Release, не PyPI.
 
-## Один раз на PyPI / TestPyPI
+## Сколько форм нужно
 
-1. Создать аккаунт PyPI и TestPyPI, включить 2FA.
+Для **stable**-релизов достаточно pending publisher только на **PyPI**:
+7 форм (`hellen-axis`, `ledger`, `bridge`, `agora`, `agent`, `ui`,
+`omicron`). `hellen-alphabet` уже опубликован.
+
+TestPyPI — опционален и нужен только для `-rc` тегов; без него stable-тег
+идёт сразу на PyPI. Готовый список — `PYPI_PENDING.tsv`.
+
+## Один раз на PyPI (и опционально TestPyPI)
+
+1. Создать аккаунт PyPI и, если нужен rc-прогон, TestPyPI; включить 2FA.
 2. GitHub-репозитории должны существовать; workflow — в `main`.
-3. На **TestPyPI**: Account → Publishing → Add a pending publisher.
-4. На **PyPI**: то же самое.
+3. На **PyPI**: Account → Publishing → Add a pending publisher.
+4. На **TestPyPI** — только если планируешь `-rc` теги.
 5. Для каждого пакета заполнить одинаково:
 
 | Поле | Значение |
@@ -33,7 +42,7 @@ workflow лежит в каждом репозитории как `.github/workf
 | Owner | GitHub owner |
 | Repository | `hellen-*` |
 | Workflow name | `release.yml` |
-| Environment | `testpypi` (для TestPyPI) / `pypi` (для PyPI) |
+| Environment | `pypi` (TestPyPI — `testpypi`, только для rc) |
 
 6. В GitHub: Settings → Environments → создать `testpypi` и `pypi`.
    Для `pypi` включить required reviewers, если нужен ручной gate.
@@ -63,8 +72,9 @@ alphabet → axis → ledger → bridge → agora → agent → ui
 ```
 
 1. Поставить тег `v0.1.0` в репозитории.
-2. Workflow соберёт wheel/sdist, проверит `twine`, опубликует на TestPyPI.
-3. Установить из TestPyPI в чистый venv:
+2. Workflow соберёт wheel/sdist, проверит `twine`, опубликует на PyPI.
+   Для rc-тега (`v0.1.0-rc1`) — только TestPyPI.
+3. Для rc — установить из TestPyPI в чистый venv:
    ```bash
    uv venv /tmp/hellen-test
    uv pip install --python /tmp/hellen-test/bin/python \

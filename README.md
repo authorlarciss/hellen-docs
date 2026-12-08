@@ -13,6 +13,7 @@
 | [`RELEASING.md`](RELEASING.md) | публикация, плагины, клиенты и совместимость |
 | [`ECOSYSTEM.toml`](ECOSYSTEM.toml) | машинный срез релизного поезда |
 | [`PYPI_SETUP.md`](PYPI_SETUP.md) | что настроить на PyPI/TestPyPI |
+| [`PYPI_PENDING.tsv`](PYPI_PENDING.tsv) | 7 строк для pending publishers |
 | [`adr/`](adr/) | решения уровня экосистемы |
 
 ## Что строим
@@ -39,14 +40,14 @@
 
 | Домен | Роль | Состояние |
 |---|---|---|
-| **hellen-omicron** | генератор проектов | работает, `166cb66` |
-| **hellen-alphabet** | адрес, провенанс, вид, возможность | работает, `ecb5255` |
-| **hellen-axis** | модель объектов, контракт 9 | работает, `b85275e` |
-| **hellen-ledger** | летопись: лог, lease, турны, пины, role_rev | работает, `9733d5c` |
-| **hellen-agora** | реестр плагинов, API v1, readonly | работает, `00cfd57` |
-| **hellen-ui** | S1: архив + Panel, сессия, чат, approval, токен, SSE, usage | работает, `6836b3c` |
-| **hellen-agent** | роли/политики, approvals, usage, выжимки/режимы, tip/edit/regenerate, range summaries, responder, auth, SSE | работает, `729f814` |
-| **hellen-bridge** | стык летописи и модели | работает, `42e9612` |
+| **hellen-omicron** | генератор проектов | работает, `b63ee38` |
+| **hellen-alphabet** | адрес, провенанс, вид, возможность | работает, `7384365` |
+| **hellen-axis** | модель объектов, контракт 9 | работает, `5365d4d` |
+| **hellen-ledger** | летопись: лог, lease, турны, пины, role_rev | работает, `43d4ef5` |
+| **hellen-agora** | реестр плагинов, API v1, readonly | работает, `2a927c1` |
+| **hellen-ui** | S1: архив + Panel, сессия, чат, approval, токен, SSE, usage | работает, `3040b00` |
+| **hellen-agent** | роли/политики, approvals, usage, выжимки/режимы, tip/edit/regenerate, range summaries, responder, auth, SSE | работает, `0dd07eb` |
+| **hellen-bridge** | стык летописи и модели | работает, `28c0dab` |
 | **hellen-desk / hellen-tg** | клиенты | не начаты (UI S1 и рантайм готовы) |
 
 Кольца (зависимость между **пакетами**): `0` алфавит → `1` подписи →
