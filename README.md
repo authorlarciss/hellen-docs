@@ -12,6 +12,7 @@
 | [`ROLES.md`](ROLES.md) | роли и политика как данные модели: оси, сессия, границы |
 | [`RELEASING.md`](RELEASING.md) | публикация, плагины, клиенты и совместимость |
 | [`ECOSYSTEM.toml`](ECOSYSTEM.toml) | машинный срез релизного поезда |
+| [`PYPI_SETUP.md`](PYPI_SETUP.md) | что настроить на PyPI/TestPyPI |
 | [`adr/`](adr/) | решения уровня экосистемы |
 
 ## Что строим

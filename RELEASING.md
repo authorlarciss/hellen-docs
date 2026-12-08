@@ -4,6 +4,13 @@
 проекты получают плагины/клиенты**. Он не заменяет `pyproject.toml` и
 CHANGELOG конкретного проекта, а задаёт общий поезд.
 
+## 0. Лицензия
+
+Код и пакеты — **MIT**; `LICENSE` лежит в каждом репозитории, metadata —
+`license = "MIT"`, `license-files = ["LICENSE"]`. Документация — MIT.
+Плагины могут быть под любой совместимой лицензией; core MIT не заражает
+их. GPL/AGPL в ядро не берём.
+
 ## 1. Что именно публикуется
 
 | Артефакт | Форма | Кто получает |
@@ -84,6 +91,14 @@ CI (когда появится):
 - установка из собранных артефактов в чистый venv;
 - публикация через OIDC trusted publishing, без токенов в репозитории;
 - SBOM/checksums — артефакты релиза.
+
+## 4a. PyPI: pending publisher
+
+Первый релиз идёт через **pending trusted publisher**, без ручного токена.
+Точные поля и порядок — в [`PYPI_SETUP.md`](PYPI_SETUP.md). Кратко:
+Account → Publishing → Add a pending publisher → GitHub → project/repo/
+`release.yml`/environment `pypi` (и `testpypi`). Pending не резервирует имя
+до первой публикации.
 
 ## 5. Dev и release — разные режимы
 

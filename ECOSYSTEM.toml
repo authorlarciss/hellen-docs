@@ -6,6 +6,7 @@ name = "hellen"
 python = ">=3.13"
 release = "0.1.0"
 status = "dev"
+license = "MIT"
 axis_contract = "9"
 
 [packages.hellen-alphabet]
