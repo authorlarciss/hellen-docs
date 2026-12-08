@@ -65,3 +65,18 @@ ui = "hellen-ui"
 transport = ["http", "acp"]
 desktop = "hellen-desk"
 telegram = "hellen-tg"
+
+
+[product.hellen-desk]
+status = "planned"
+version = "0.0.0"
+bundles = [
+  "hellen-alphabet",
+  "hellen-axis",
+  "hellen-ledger",
+  "hellen-bridge",
+  "hellen-agora",
+  "hellen-agent",
+  "hellen-ui",
+]
+pins = "exact"
