@@ -10,9 +10,10 @@
 2. сценарии (`product/scenarios.md`);
 3. режимы (`product/modes.md`);
 4. граница workspace/archive (`product/workspace-vs-archive.md`);
-5. экраны (`product/screens.md`);
-6. потоки (`flows/*.mmd`);
-7. low-fi Penpot/HTML;
-8. high-fi только после утверждения потоков.
+5. настройки сессии (`product/session-settings.md`);
+6. экраны (`product/screens.md`);
+7. потоки (`flows/*.mmd`);
+8. low-fi Penpot/HTML;
+9. high-fi только после утверждения потоков.
 
 `UI.md` — текущая реализация; `design/` — целевая модель.

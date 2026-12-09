@@ -13,6 +13,7 @@
 | 7 | Archive | поиск по истории | да |
 | 8 | Inspector | детали объекта/фасеты | да |
 | 9 | Approval | разрешить действие | next |
+| 9a | Session settings | контекст, права, файлы | да |
 | 10 | Extensions | tools/providers | later |
 | 11 | Settings | модель, данные, доступы | да |
 

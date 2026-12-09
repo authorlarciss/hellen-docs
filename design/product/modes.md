@@ -53,6 +53,12 @@
 Если понадобится IDE — это отдельный продукт/режим позже, не раздуваем
 Editor.
 
+## Session settings
+
+Что можно менять в процессе, а что фиксируется — см.
+`session-settings.md`. Расширение прав (write-root, tool, budget, глубина)
+только через approval.
+
 ## Workspace и Collection
 
 Не используем слово «Project» для обоих. См. `workspace-vs-archive.md`.

@@ -18,13 +18,13 @@ const state = {
   memoryMode: false,
   selected: new Set(),
   ratio: 0.3,
-  typing: false,
+  typingChat: null,
   pending: { ...DEFAULT_PENDING },
   chats: [
     {
       id: "c1",
       title: "Разговор 1",
-      role: "role-assistant",
+      role: "assistant",
       model: "echo",
       cwd: "~/Projects",
       depth: 1,
@@ -57,7 +57,7 @@ const state = {
     {
       id: "c2",
       title: "Разговор 2",
-      role: "role-assistant",
+      role: "assistant",
       model: "echo",
       cwd: "~/Projects/Hellenic",
       depth: 0,
@@ -77,7 +77,7 @@ const state = {
     {
       id: "c3",
       title: "Разговор 3",
-      role: "role-assistant",
+      role: "assistant",
       model: "echo",
       cwd: "~/Projects",
       depth: 2,
@@ -110,7 +110,7 @@ const archiveEntities = [
     text: "runtime продукта, память, ветки",
     meta: "agent · сегодня · 4 сообщения",
     chatId: "c1",
-    role: "role-assistant",
+    role: "assistant",
     created: "сегодня, 12:20",
   },
   {
@@ -138,7 +138,7 @@ const archiveEntities = [
     text: "как устроен архив",
     meta: "agent · вчера · 2 сообщения",
     chatId: "c2",
-    role: "role-assistant",
+    role: "assistant",
     created: "вчера, 18:10",
   },
 ];
@@ -147,14 +147,23 @@ function currentChat() {
   return state.chats.find((chat) => chat.id === state.currentId);
 }
 
-function toast(message) {
+function toast(message, kind = "ok") {
   const node = $("#toast");
   node.textContent = message;
+  node.classList.toggle("bad", kind === "bad");
   node.hidden = false;
   clearTimeout(toast.timer);
   toast.timer = setTimeout(() => {
     node.hidden = true;
   }, 3500);
+}
+
+function messageCount(count) {
+  const mod10 = count % 10;
+  const mod100 = count % 100;
+  if (mod10 === 1 && mod100 !== 11) return `${count} сообщение`;
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return `${count} сообщения`;
+  return `${count} сообщений`;
 }
 
 function timeLabel(createdAt) {
@@ -199,6 +208,7 @@ function renderChatHead() {
     $("#memory-btn").hidden = true;
     $("#context-pill").hidden = true;
     $("#thread").hidden = false;
+    $("#send").disabled = false;
     $("#input").placeholder = "Напиши первое сообщение…";
     return;
   }
@@ -214,9 +224,19 @@ function renderChatHead() {
   $("#context-pill").hidden = false;
   $("#thread").hidden = false;
   $("#input").placeholder = "Сообщение агенту…";
+  $("#send").disabled = state.typingChat === chat.id;
+  syncBranchButton();
+}
+
+function syncBranchButton() {
+  const chat = currentChat();
+  const button = $("#branch-btn");
+  if (!chat) return;
   const branchable = chat.messages.find((message) => message.variants);
-  $("#branch-btn").disabled = !branchable;
-  $("#branch-btn").textContent = branchable ? `Ветка ${branchable.branchIndex + 1}` : "Ветка —";
+  button.disabled = !branchable;
+  button.textContent = branchable
+    ? `Ветка ${branchable.branchIndex + 1}/${branchable.variants.length}`
+    : "Ветка —";
 }
 
 function saveDraft() {
@@ -255,8 +275,11 @@ function fillPending() {
 function openSetup() {
   saveDraft();
   state.setup = true;
+  state.memoryMode = false;
+  state.selected.clear();
   setMode("agent");
   $("#thread").hidden = false;
+  renderChatList();
   renderThread();
   fillPending();
   $("#input").value = state.pending.draft || "";
@@ -309,16 +332,16 @@ function messageElement(message) {
     const card = document.createElement("div");
     card.className = "memory-card";
     const title = document.createElement("strong");
-    title.textContent = `Память · ${message.count} сообщения`;
+    title.textContent = `Память · ${messageCount(message.count)}`;
     const text = document.createElement("p");
     text.textContent = message.text;
     const meta = document.createElement("span");
-    meta.textContent = "сжато отдельно, не сообщение";
+    meta.textContent = `сжато на ${Math.round(message.ratio * 100)}% · не сообщение`;
     card.append(title, text, meta);
     return card;
   }
   const row = document.createElement("article");
-  row.className = `message ${message.author}`;
+  row.className = `message ${message.author === "you" ? "user" : message.author}`;
   if (state.memoryMode && state.selected.has(message.id)) row.classList.add("selected");
   row.dataset.id = message.id;
   const meta = document.createElement("div");
@@ -350,8 +373,10 @@ function messageElement(message) {
     chip.addEventListener("click", (event) => {
       event.stopPropagation();
       message.branchIndex = (message.branchIndex + 1) % message.variants.length;
-      renderThread();
-      toast(`Переключено на ветку ${message.branchIndex + 1}`);
+      renderThread(true);
+      syncBranchButton();
+      revealMessage(message.id);
+      toast(`Переключено на ветку ${message.branchIndex + 1}/${message.variants.length}`);
     });
     branches.append(chip);
     row.append(branches);
@@ -363,12 +388,26 @@ function messageElement(message) {
   return row;
 }
 
-function renderThread() {
+function revealMessage(id) {
+  const row = document.querySelector(`.message[data-id="${id}"]`);
+  if (row) row.scrollIntoView({ block: "nearest" });
+}
+
+function contextSize(chat) {
+  return chat.messages.reduce((sum, message) => {
+    const text = message.variants ? message.variants[message.branchIndex] : message.text;
+    return sum + (text ? text.length : 0);
+  }, 0);
+}
+
+function renderThread(keepScroll = false) {
   const chat = currentChat();
   const thread = $("#thread");
+  const previousScroll = thread.scrollTop;
   if (state.setup) {
     setupPanel.hidden = false;
     thread.replaceChildren(setupPanel);
+    $("#send").disabled = false;
     return;
   }
   setupPanel.hidden = true;
@@ -394,20 +433,30 @@ function renderThread() {
   } else {
     for (const message of chat.messages) thread.append(messageElement(message));
   }
-  if (state.typing) {
+  const typingHere = state.typingChat === chat.id;
+  if (typingHere) {
     const typing = document.createElement("div");
     typing.className = "typing";
     typing.textContent = "agent печатает…";
     thread.append(typing);
   }
-  $("#context-pill").textContent = `контекст · ${Math.ceil(thread.textContent.length / 1000)}k`;
-  thread.scrollTop = thread.scrollHeight;
+  const size = contextSize(chat);
+  const pill = $("#context-pill");
+  pill.textContent = `≈${size >= 1000 ? `${(size / 1000).toFixed(1)}k` : size} симв.`;
+  pill.title = "Оценка объёма контекста разговора";
+  $("#send").disabled = typingHere;
+  thread.scrollTop = keepScroll ? previousScroll : thread.scrollHeight;
 }
 
 function toggleSelection(id, checked) {
   if (checked) state.selected.add(id);
   else state.selected.delete(id);
-  renderThread();
+  const row = document.querySelector(`.message[data-id="${id}"]`);
+  if (row) {
+    row.classList.toggle("selected", checked);
+    const box = row.querySelector(".select-box");
+    if (box) box.checked = checked;
+  }
   updateSelectionState();
 }
 
@@ -440,14 +489,14 @@ function setMemoryMode(enabled) {
   $("#memory-toolbar").hidden = !enabled;
   $("#memory-btn").classList.toggle("active", enabled);
   $("#memory-btn").textContent = enabled ? "Выбор" : "Память";
-  renderThread();
+  renderThread(true);
   updateSelectionState();
 }
 
 function createFromSetup() {
   const text = $("#input").value.trim();
   if (!text) {
-    toast("Напиши первое сообщение, чтобы начать разговор");
+    toast("Напиши первое сообщение, чтобы начать разговор", "bad");
     return;
   }
   syncPending();
@@ -481,12 +530,17 @@ function sendMessage() {
   }
   const input = $("#input");
   const text = input.value.trim();
-  if (!text || state.typing) return;
   const chat = currentChat();
+  if (!chat) return;
+  if (state.typingChat === chat.id) {
+    toast("Agent ещё отвечает — дождись ответа", "bad");
+    return;
+  }
+  if (!text) return;
   chat.messages.push({ id: `m${Date.now()}`, author: "you", text, time: "сейчас" });
   input.value = "";
   chat.draft = "";
-  state.typing = true;
+  state.typingChat = chat.id;
   renderThread();
   setTimeout(() => {
     chat.messages.push({
@@ -495,7 +549,7 @@ function sendMessage() {
       text: "Понял. В прототипе это заглушка ответа — реальный агент подключён в приложении.",
       time: "сейчас",
     });
-    state.typing = false;
+    if (state.typingChat === chat.id) state.typingChat = null;
     renderThread();
   }, 700);
 }
@@ -506,17 +560,19 @@ function summarizeSelection() {
   const start = Math.min(...indices);
   const end = Math.max(...indices);
   if (indices.length !== end - start + 1) {
-    toast("Диапазон должен быть непрерывным");
+    toast("Диапазон должен быть непрерывным", "bad");
     return;
   }
   const chat = currentChat();
   const selected = chat.messages.slice(start, end + 1);
   const joined = selected.map((message) => message.text).join(" ");
+  const limit = Math.max(60, Math.round(320 * (1 - state.ratio)));
   const memory = {
     kind: "memory",
     id: `memory-${Date.now()}`,
     count: selected.length,
-    text: joined.slice(0, 180) + (joined.length > 180 ? "…" : ""),
+    ratio: state.ratio,
+    text: joined.slice(0, limit) + (joined.length > limit ? "…" : ""),
   };
   chat.messages.splice(start, selected.length, memory);
   state.memoryMode = false;
@@ -525,7 +581,7 @@ function summarizeSelection() {
   $("#memory-btn").classList.remove("active");
   $("#memory-btn").textContent = "Память";
   renderThread();
-  toast(`Создана память из ${selected.length} сообщений`);
+  toast(`Память создана: ${messageCount(selected.length)} · сжато на ${Math.round(state.ratio * 100)}%`);
 }
 
 function openArchive() {
@@ -554,6 +610,9 @@ function renderArchive() {
   for (const entity of filtered) {
     const card = document.createElement("article");
     card.className = "archive-card";
+    card.tabIndex = 0;
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-label", `${entity.kind}: ${entity.title}`);
     const kindNode = document.createElement("div");
     kindNode.className = "kind";
     kindNode.textContent = entity.kind;
@@ -564,6 +623,11 @@ function renderArchive() {
     meta.textContent = entity.meta;
     card.append(kindNode, title, meta);
     card.addEventListener("click", () => openInspector(entity));
+    card.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      openInspector(entity);
+    });
     list.append(card);
   }
 }
@@ -608,7 +672,7 @@ async function pickDirectory() {
     try {
       const handle = await window.showDirectoryPicker();
       setupField("#new-cwd").value = handle.name;
-      toast("В приложении здесь будет полный путь к папке");
+      toast("Браузер отдаёт только имя папки; полный путь появится в приложении");
       return;
     } catch {
       return;
@@ -653,9 +717,10 @@ function bind() {
     const branchable = chat.messages.find((message) => message.variants);
     if (!branchable) return;
     branchable.branchIndex = (branchable.branchIndex + 1) % branchable.variants.length;
-    renderThread();
-    toast(`Ветка ${branchable.branchIndex + 1}`);
-    $("#branch-btn").textContent = `Ветка ${branchable.branchIndex + 1}`;
+    renderThread(true);
+    syncBranchButton();
+    revealMessage(branchable.id);
+    toast(`Ветка ${branchable.branchIndex + 1}/${branchable.variants.length}`);
   });
   $("#archive-search").addEventListener("input", renderArchive);
   $("#archive-kind").addEventListener("change", renderArchive);
