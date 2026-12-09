@@ -34,6 +34,7 @@
             <option value="session">разговоры</option>
             <option value="turn">сообщения</option>
             <option value="artifact">артефакты</option>
+            <option value="summary">выжимки</option>
           </select>
         </label>
         <div class="rail-label">Коллекции</div>
@@ -66,11 +67,20 @@
               </select>
             </label>
             <button id="branch-btn" class="chip" type="button" disabled>Ветка 1</button>
-            <button id="memory-btn" class="chip" type="button">Память</button>
+            <button id="memory-btn" class="chip" type="button">Выжимка</button>
+            <button id="session-btn" class="chip" type="button">Сессия</button>
           </div>
         </div>
 
-        <section id="setup-panel" class="setup-panel message setup-message" hidden>
+        <aside id="session-panel" class="session-panel" hidden>
+          <div class="session-head">
+            <h3>Сессия</h3>
+            <button id="close-session" class="icon" type="button" aria-label="Закрыть">×</button>
+          </div>
+          <div id="session-body"></div>
+        </aside>
+
+        <section id="setup-panel" class="setup-panel" hidden>
           <div class="setup-title">
             <div>
               <h3>Параметры разговора</h3>
@@ -117,16 +127,17 @@
 
         <div id="memory-toolbar" class="memory-toolbar" hidden>
           <div class="memory-line">
-            <strong>Память</strong>
+            <strong>Выжимка</strong>
             <span id="selection-label" class="muted">Выбери непрерывный диапазон</span>
           </div>
           <label class="ratio">Сжатие
             <input id="ratio" type="range" min="10" max="90" value="30">
             <span id="ratio-value">30%</span>
           </label>
+          <p class="hint hint-left">Сообщения останутся в ленте, выжимка уйдёт в архив выжимок.</p>
           <div class="toolbar-actions">
             <button id="cancel-memory" class="ghost" type="button">Отмена</button>
-            <button id="make-memory" class="primary" type="button" disabled>Создать память</button>
+            <button id="make-memory" class="primary" type="button" disabled>Сохранить выжимку</button>
           </div>
         </div>
 
