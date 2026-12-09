@@ -6,14 +6,15 @@
   <title>Hellen — prototype</title>
   <link rel="stylesheet" href="./styles.css">
 </head>
-<body>
+<body class="agent-mode">
   <div class="app">
     <div class="brandcell">
       <div class="logo-small">H</div>
       <span>Hellen</span>
     </div>
+
     <header class="mode-header" aria-label="Режимы">
-      <button type="button" data-mode="agent" class="active">Агенты</button>
+      <button type="button" data-mode="agent" class="active"><span id="agent-mode-label">Агент: Разговор 1</span></button>
       <button type="button" data-mode="archive">Архив</button>
       <button type="button" data-mode="editor">Редактор</button>
     </header>
@@ -46,40 +47,10 @@
         <div class="rail-label">Notebook</div>
         <div class="rail-note">Заметки коллекций — следующий этап.</div>
       </div>
-      <div class="rail-footer">
-        <button id="settings-link" type="button">Настройки</button>
-      </div>
     </aside>
 
     <main class="main">
       <section id="chat-screen" class="screen chat-screen">
-        <div class="chat-head">
-          <div>
-            <h2 id="chat-title">Разговор 1</h2>
-            <div id="chat-subtitle" class="muted">assistant · глубина 1 · динамика</div>
-          </div>
-          <div class="head-actions">
-            <span id="context-pill" class="pill">контекст · 0</span>
-            <label id="chat-context-wrap" class="inline-select">Контекст
-              <select id="chat-context">
-                <option value="dynamic">динамика — выжимки</option>
-                <option value="static">статика — как есть</option>
-              </select>
-            </label>
-            <button id="branch-btn" class="chip" type="button" disabled>Ветка 1</button>
-            <button id="memory-btn" class="chip" type="button">Выжимка</button>
-            <button id="session-btn" class="chip" type="button">Сессия</button>
-          </div>
-        </div>
-
-        <aside id="session-panel" class="session-panel" hidden>
-          <div class="session-head">
-            <h3>Сессия</h3>
-            <button id="close-session" class="icon" type="button" aria-label="Закрыть">×</button>
-          </div>
-          <div id="session-body"></div>
-        </aside>
-
         <section id="setup-panel" class="setup-panel" hidden>
           <div class="setup-title">
             <div>
@@ -124,27 +95,6 @@
         </section>
 
         <div id="thread" class="thread"></div>
-
-        <div id="memory-toolbar" class="memory-toolbar" hidden>
-          <div class="memory-line">
-            <strong>Выжимка</strong>
-            <span id="selection-label" class="muted">Выбери непрерывный диапазон</span>
-          </div>
-          <label class="ratio">Сжатие
-            <input id="ratio" type="range" min="10" max="90" value="30">
-            <span id="ratio-value">30%</span>
-          </label>
-          <p class="hint hint-left">Сообщения останутся в ленте, выжимка уйдёт в архив выжимок.</p>
-          <div class="toolbar-actions">
-            <button id="cancel-memory" class="ghost" type="button">Отмена</button>
-            <button id="make-memory" class="primary" type="button" disabled>Сохранить выжимку</button>
-          </div>
-        </div>
-
-        <div class="composer">
-          <textarea id="input" rows="2" placeholder="Сообщение агенту…"></textarea>
-          <button id="send" class="send" type="button" aria-label="Отправить">→</button>
-        </div>
       </section>
 
       <section id="archive-screen" class="screen archive-screen" hidden>
@@ -189,6 +139,50 @@
         </div>
       </section>
     </main>
+
+    <aside id="session-panel" class="session-panel">
+      <div class="session-head">
+        <h3>Параметры</h3>
+      </div>
+      <div id="session-body" class="session-body"></div>
+    </aside>
+
+    <div class="bottom-panel">
+      <div class="settings-cell">
+        <button id="settings-link" type="button">Настройки</button>
+      </div>
+
+      <div class="composer-cell">
+        <div id="memory-toolbar" class="memory-toolbar" hidden>
+          <div class="memory-line">
+            <strong>Выжимка</strong>
+            <span id="selection-label" class="muted">Выбери непрерывный диапазон</span>
+          </div>
+          <label class="ratio">Сжатие
+            <input id="ratio" type="range" min="10" max="90" value="30">
+            <span id="ratio-value">30%</span>
+          </label>
+          <p class="hint hint-left">Сообщения останутся в ленте, выжимка уйдёт в архив выжимок.</p>
+          <div class="toolbar-actions">
+            <button id="cancel-memory" class="ghost" type="button">Отмена</button>
+            <button id="make-memory" class="primary" type="button" disabled>Сохранить выжимку</button>
+          </div>
+        </div>
+
+        <div class="composer">
+          <textarea id="input" rows="2" placeholder="Сообщение агенту…"></textarea>
+          <button id="send" class="send" type="button" aria-label="Отправить">→</button>
+        </div>
+      </div>
+
+      <div class="info-cell">
+        <button id="memory-btn" class="chip" type="button">Выжимка</button>
+        <div class="info-stats">
+          <span id="info-chars">≈0 симв.</span>
+          <span id="info-tokens">≈0 токенов</span>
+        </div>
+      </div>
+    </div>
   </div>
   <div id="toast" class="toast" hidden></div>
   <script src="./app.js"></script>

@@ -5,7 +5,6 @@ const DAY = 86400000;
 // Mock context budget in turns. Compaction is offered at 75% and keeps a raw tail.
 const BUDGET_TURNS = 12;
 const COMPACT_AT = 0.75;
-const COMPACT_TAIL = 4; // default raw tail for seeded chats
 
 const DEFAULT_PENDING = {
   title: "",
@@ -16,6 +15,8 @@ const DEFAULT_PENDING = {
   draft: "",
 };
 
+/* Branches are local: a turn knows its parent and its order among siblings.
+   The line is a projection root → tip; nothing numbers lines globally. */
 const state = {
   mode: "agent",
   setup: false,
@@ -24,10 +25,10 @@ const state = {
   selected: new Set(),
   ratio: 0.3,
   typingChat: null,
-  pending: { ...DEFAULT_PENDING },
   expanded: new Set(),
-  settingsOpen: false,
   approval: null,
+  editing: null,
+  pending: { ...DEFAULT_PENDING },
   summaries: [
     {
       id: "sum_seed",
@@ -35,7 +36,7 @@ const state = {
       text: "Ветка — вариант продолжения с того же места. Старый вариант остаётся в истории, новый становится текущей линией; turn-ы не переписываются.",
       sourceChatId: "c3",
       sourceTitle: "Разговор 3",
-      turns: ["m7", "m8"],
+      turns: ["u1", "a1"],
       ratio: 0.4,
       createdAt: Date.now() - 2 * DAY,
       author: "you",
@@ -58,25 +59,41 @@ const state = {
       roots: [],
       compaction: null,
       consentDismissed: false,
-      messages: [
-        { id: "m1", author: "you", text: "Проверь, как сейчас устроен runtime продукта", time: "12:20" },
+      tipId: "a2",
+      turns: [
+        { id: "u1", parentId: null, branch: 0, childId: "a1", author: "you", text: "Проверь, как сейчас устроен runtime продукта", time: "12:20" },
         {
-          id: "m2",
+          id: "a1",
+          parentId: "u1",
+          branch: 0,
+          childId: "u2",
           author: "agent",
           text: "Сейчас runtime — sidecar, который поднимает agent, Agora и UI на loopback. Пользователь видит одно окно и один разговор.",
           time: "12:20",
-          variants: [
-            "Сейчас runtime — sidecar, который поднимает agent, Agora и UI на loopback. Пользователь видит одно окно и один разговор.",
-            "Runtime — это композиция: agent, Agora и UI живут в одном sidecar-процессе, а shell получает только URL.",
-            "Под капотом — agent + Agora + UI. Для пользователя это просто Hellen и его разговор.",
-          ],
-          branchIndex: 0,
         },
-        { id: "m3", author: "you", text: "Сожми первые сообщения в выжимку", time: "12:22" },
         {
-          id: "m4",
+          id: "a1b",
+          parentId: "u1",
+          branch: 1,
           author: "agent",
-          text: "Выбери непрерывный диапазон и процент сжатия — я сохраню выжимку отдельно, без служебного сообщения.",
+          text: "Runtime — это композиция: agent, Agora и UI живут в одном sidecar-процессе, а shell получает только URL.",
+          time: "12:21",
+        },
+        {
+          id: "a1c",
+          parentId: "u1",
+          branch: 2,
+          author: "agent",
+          text: "Под капотом — agent + Agora + UI. Для пользователя это просто Hellen и его разговор.",
+          time: "12:21",
+        },
+        { id: "u2", parentId: "a1", branch: 0, childId: "a2", author: "you", text: "Сожми первые сообщения в выжимку", time: "12:22" },
+        {
+          id: "a2",
+          parentId: "u2",
+          branch: 0,
+          author: "agent",
+          text: "Выбери непрерывный диапазон и процент сжатия — выжимка уйдёт в архив, сообщения останутся в ленте.",
           time: "12:22",
         },
       ],
@@ -97,10 +114,13 @@ const state = {
       roots: [{ path: "~/Videos/book-notes", mode: "read" }],
       compaction: null,
       consentDismissed: false,
-      messages: [
-        { id: "m5", author: "you", text: "Как устроен архив?", time: "18:10" },
+      tipId: "a1",
+      turns: [
+        { id: "u1", parentId: null, branch: 0, childId: "a1", author: "you", text: "Как устроен архив?", time: "18:10" },
         {
-          id: "m6",
+          id: "a1",
+          parentId: "u1",
+          branch: 0,
           author: "agent",
           text: "Архив — это поиск по прошлым разговорам, сообщениям и артефактам. Разговор можно открыть, остальные объекты смотреть в деталях.",
           time: "18:10",
@@ -123,18 +143,24 @@ const state = {
       roots: [],
       compaction: null,
       consentDismissed: false,
-      messages: [
-        { id: "m7", author: "you", text: "Что такое ветка?", time: "09:00" },
+      tipId: "a1",
+      turns: [
+        { id: "u1", parentId: null, branch: 0, childId: "a1", author: "you", text: "Что такое ветка?", time: "09:00" },
         {
-          id: "m8",
+          id: "a1",
+          parentId: "u1",
+          branch: 0,
           author: "agent",
           text: "Ветка — вариант продолжения с того же места. Старый вариант не исчезает, новый становится текущей линией.",
           time: "09:00",
-          variants: [
-            "Ветка — вариант продолжения с того же места. Старый вариант не исчезает, новый становится текущей линией.",
-            "Ветка позволяет попробовать другой ответ, не теряя предыдущий. Это как версия разговора.",
-          ],
-          branchIndex: 0,
+        },
+        {
+          id: "a2",
+          parentId: "u1",
+          branch: 1,
+          author: "agent",
+          text: "Ветка позволяет попробовать другой ответ, не теряя предыдущий. Это как версия разговора.",
+          time: "09:01",
         },
       ],
     },
@@ -153,7 +179,7 @@ const archiveEntities = [
     created: "сегодня, 12:20",
   },
   {
-    id: "t_m2",
+    id: "t_a1",
     kind: "turn",
     title: "runtime",
     text: "Сейчас runtime — sidecar, который поднимает agent, Agora и UI…",
@@ -217,20 +243,101 @@ function timeLabel(createdAt) {
   return new Date(createdAt).toLocaleDateString("ru-RU", { day: "numeric", month: "short" });
 }
 
-function messageText(message) {
-  return message.variants ? message.variants[message.branchIndex] : message.text;
+/* ---------- line / branches ---------- */
+
+function turnById(chat, id) {
+  return chat.turns.find((turn) => turn.id === id);
 }
 
-function isCovered(chat, message) {
-  return Boolean(chat.compaction && chat.compaction.covered.includes(message.id));
+function lineTurns(chat) {
+  const byId = new Map(chat.turns.map((turn) => [turn.id, turn]));
+  const line = [];
+  let cursor = byId.get(chat.tipId);
+  while (cursor) {
+    line.unshift(cursor);
+    cursor = cursor.parentId ? byId.get(cursor.parentId) : null;
+  }
+  return line;
 }
 
-function tailStart(chat) {
-  return chat.compaction ? chat.compaction.total : 0;
+function subtreeTip(chat, turn) {
+  let current = turn;
+  while (current.childId) {
+    const child = turnById(chat, current.childId);
+    if (!child) break;
+    current = child;
+  }
+  return current;
 }
 
-function branchableMessage(chat) {
-  return chat.messages.find((message) => message.variants && !isCovered(chat, message));
+function setTip(chat, turn) {
+  chat.tipId = turn.id;
+  const parent = turn.parentId ? turnById(chat, turn.parentId) : null;
+  if (parent) parent.childId = turn.id;
+  const invalidated = dropInvalidCompaction(chat);
+  renderThread(true);
+  syncChrome();
+  return invalidated;
+}
+
+function siblings(chat, turn) {
+  return chat.turns.filter((other) => other.parentId === turn.parentId).sort((a, b) => a.branch - b.branch);
+}
+
+function nextBranch(chat, parentId) {
+  const children = chat.turns.filter((turn) => turn.parentId === parentId);
+  return children.length ? Math.max(...children.map((turn) => turn.branch)) + 1 : 0;
+}
+
+function addTurn(chat, { parentId, author, text, time = "сейчас" }) {
+  const turn = {
+    id: `${author[0]}${Date.now()}${Math.floor(Math.random() * 1000)}`,
+    parentId,
+    branch: nextBranch(chat, parentId),
+    author,
+    text,
+    time,
+  };
+  chat.turns.push(turn);
+  const parent = parentId ? turnById(chat, parentId) : null;
+  if (parent) parent.childId = turn.id;
+  return turn;
+}
+
+function dropInvalidCompaction(chat) {
+  if (chat.compaction && !compactionValid(chat)) {
+    chat.compaction = null;
+    state.expanded.delete(chat.id);
+    return true;
+  }
+  return false;
+}
+
+function compactionValid(chat) {
+  if (!chat.compaction) return false;
+  const line = lineTurns(chat);
+  if (line.length < chat.compaction.total) return false;
+  return chat.compaction.covered.every((id, index) => line[index] && line[index].id === id);
+}
+
+function promptSize(chat) {
+  const line = lineTurns(chat);
+  const covered = chat.compaction && compactionValid(chat) ? chat.compaction.total : 0;
+  const compacted = covered ? chat.compaction.text.length : 0;
+  const tail = line.slice(covered).reduce((sum, turn) => sum + turn.text.length, 0);
+  return compacted + tail;
+}
+
+function needsCompaction(chat) {
+  if (chat.compaction && compactionValid(chat)) return false;
+  if (chat.consentDismissed) return false;
+  return lineTurns(chat).length >= Math.ceil(chat.budget * COMPACT_AT);
+}
+
+function digest(turns, ratio) {
+  const joined = turns.map((turn) => turn.text).join(" ");
+  const limit = Math.max(80, Math.round(joined.length * (1 - ratio)));
+  return joined.slice(0, limit) + (joined.length > limit ? "…" : "");
 }
 
 /* ---------- shell: modes, rail, chat head ---------- */
@@ -256,51 +363,34 @@ function setMode(mode) {
   for (const button of document.querySelectorAll("[data-mode]")) {
     button.classList.toggle("active", button.dataset.mode === mode);
   }
-  if (mode !== "agent") closeSession();
+  document.body.classList.toggle("agent-mode", mode === "agent");
   setRail(mode);
-  if (mode === "agent") renderChatHead();
+  if (mode === "agent") {
+    syncChrome();
+    renderSession();
+  }
 }
 
-function renderChatHead() {
+function syncChrome() {
+  const label = $("#agent-mode-label");
+  const chat = currentChat();
   if (state.setup) {
-    $("#chat-title").textContent = "Новый разговор";
-    $("#chat-subtitle").textContent = "Параметры старта · ещё не отправлено";
-    $("#chat-context-wrap").hidden = true;
-    $("#branch-btn").hidden = true;
-    $("#memory-btn").hidden = true;
-    $("#session-btn").hidden = true;
-    $("#context-pill").hidden = true;
-    $("#thread").hidden = false;
+    label.textContent = "Агент: Новый разговор";
+    $("#info-chars").textContent = "≈0 симв.";
+    $("#info-tokens").textContent = "≈0 токенов";
+    $("#memory-btn").disabled = true;
     $("#send").disabled = false;
     $("#input").placeholder = "Напиши первое сообщение…";
     return;
   }
-  const chat = currentChat();
   if (!chat) return;
-  $("#chat-title").textContent = chat.title;
-  $("#chat-subtitle").textContent =
-    `${chat.role} · глубина ${chat.depth} · ${chat.contextMode === "dynamic" ? "динамика" : "статика"}`;
-  $("#chat-context").value = chat.contextMode;
-  $("#chat-context-wrap").hidden = false;
-  $("#branch-btn").hidden = false;
-  $("#memory-btn").hidden = false;
-  $("#session-btn").hidden = false;
-  $("#context-pill").hidden = false;
-  $("#thread").hidden = false;
+  label.textContent = `Агент: ${chat.title}`;
+  const size = promptSize(chat);
+  $("#info-chars").textContent = `≈${size.toLocaleString("ru-RU")} симв.`;
+  $("#info-tokens").textContent = `≈${Math.round(size / 4).toLocaleString("ru-RU")} токенов`;
+  $("#memory-btn").disabled = false;
   $("#input").placeholder = "Сообщение агенту…";
   $("#send").disabled = state.typingChat === chat.id;
-  syncBranchButton();
-}
-
-function syncBranchButton() {
-  const chat = currentChat();
-  const button = $("#branch-btn");
-  if (!chat) return;
-  const branchable = branchableMessage(chat);
-  button.disabled = !branchable || state.summaryMode;
-  button.textContent = branchable
-    ? `Ветка ${branchable.branchIndex + 1}/${branchable.variants.length}`
-    : "Ветка —";
 }
 
 function saveDraft() {
@@ -341,7 +431,7 @@ function openSetup() {
   state.setup = true;
   state.summaryMode = false;
   state.selected.clear();
-  closeSession();
+  state.editing = null;
   setMode("agent");
   $("#thread").hidden = false;
   renderChatList();
@@ -351,7 +441,8 @@ function openSetup() {
   $("#memory-toolbar").hidden = true;
   $("#memory-btn").classList.remove("active");
   $("#memory-btn").textContent = "Выжимка";
-  renderChatHead();
+  syncChrome();
+  renderSession();
   $("#input").focus();
 }
 
@@ -360,18 +451,19 @@ function openChat(id) {
   state.setup = false;
   state.summaryMode = false;
   state.selected.clear();
+  state.editing = null;
   state.currentId = id;
-  closeSession();
   const chat = currentChat();
   if (!chat) return;
   renderChatList();
   renderThread();
   setMode("agent");
-  renderChatHead();
+  syncChrome();
   $("#memory-toolbar").hidden = true;
   $("#memory-btn").classList.remove("active");
   $("#memory-btn").textContent = "Выжимка";
   $("#input").value = chat.draft || "";
+  renderSession();
   $("#input").focus();
 }
 
@@ -395,89 +487,217 @@ function renderChatList() {
 
 /* ---------- thread ---------- */
 
-function contextSize(chat) {
-  const start = tailStart(chat);
-  const tail = chat.messages.slice(start).reduce((sum, message) => sum + messageText(message).length, 0);
-  const compacted = chat.compaction ? chat.compaction.text.length : 0;
-  return compacted + tail;
+function forkControl(chat, turn) {
+  const list = siblings(chat, turn);
+  if (list.length < 2) return null;
+  const index = list.findIndex((item) => item.id === turn.id);
+  const wrapper = document.createElement("span");
+  wrapper.className = "fork";
+  const prev = document.createElement("button");
+  prev.type = "button";
+  prev.className = "icon";
+  prev.textContent = "‹";
+  prev.setAttribute("aria-label", "Предыдущий вариант");
+  prev.disabled = index === 0 || state.summaryMode;
+  prev.addEventListener("click", (event) => {
+    event.stopPropagation();
+    selectSibling(chat, turn, -1);
+  });
+  const count = document.createElement("span");
+  count.className = "fork-count";
+  count.textContent = `${index + 1}/${list.length}`;
+  const next = document.createElement("button");
+  next.type = "button";
+  next.className = "icon";
+  next.textContent = "›";
+  next.setAttribute("aria-label", "Следующий вариант");
+  next.disabled = index === list.length - 1 || state.summaryMode;
+  next.addEventListener("click", (event) => {
+    event.stopPropagation();
+    selectSibling(chat, turn, 1);
+  });
+  wrapper.append(prev, count, next);
+  return wrapper;
 }
 
-function needsCompaction(chat) {
-  if (chat.compaction || chat.consentDismissed) return false;
-  return chat.messages.length >= Math.ceil(chat.budget * COMPACT_AT);
+function selectSibling(chat, turn, delta) {
+  const list = siblings(chat, turn);
+  const index = list.findIndex((item) => item.id === turn.id);
+  const target = list[index + delta];
+  if (!target) return;
+  const parent = target.parentId ? turnById(chat, target.parentId) : null;
+  if (parent) parent.childId = target.id;
+  const tip = subtreeTip(chat, target);
+  const invalidated = setTip(chat, tip);
+  revealTurn(tip.id);
+  toast(
+    invalidated
+      ? "Вариант внутри сжатого префикса — компакция недействительна"
+      : `Вариант ${target.branch + 1}/${list.length}`,
+    invalidated ? "bad" : "ok",
+  );
 }
 
-function digest(messages, ratio) {
-  const joined = messages.map(messageText).join(" ");
-  const limit = Math.max(80, Math.round(joined.length * (1 - ratio)));
-  return joined.slice(0, limit) + (joined.length > limit ? "…" : "");
+function regenerate(chat, turn) {
+  const variants = [
+    "Другой вариант ответа: разложу задачу на шаги и начну с проверки границ.",
+    "Могу пойти иначе: сначала собрать факты, потом предложить минимальное изменение.",
+    "Альтернатива: покажу два подхода и их цену, выберешь направление.",
+  ];
+  const text = variants[turn.branch % variants.length];
+  const sibling = addTurn(chat, { parentId: turn.parentId, author: turn.author, text });
+  chat.tipId = sibling.id;
+  const invalidated = dropInvalidCompaction(chat);
+  renderThread(true);
+  syncChrome();
+  toast(invalidated ? "Компакция недействительна: изменена ветка" : "Создан ещё один вариант", invalidated ? "bad" : "ok");
 }
 
-function messageElement(chat, message, ordinal, options = {}) {
+function startEdit(chat, turn) {
+  state.editing = turn.id;
+  renderThread(true);
+  const editor = document.querySelector(`.message[data-id="${turn.id}"] .inline-edit`);
+  if (editor) {
+    editor.focus();
+    editor.setSelectionRange(editor.value.length, editor.value.length);
+  }
+}
+
+function saveEdit(chat, turn, text) {
+  const trimmed = text.trim();
+  if (!trimmed) {
+    toast("Промпт не может быть пустым", "bad");
+    return;
+  }
+  const sibling = addTurn(chat, { parentId: turn.parentId, author: "you", text: trimmed });
+  chat.tipId = sibling.id;
+  state.editing = null;
+  const invalidated = dropInvalidCompaction(chat);
+  renderThread(true);
+  syncChrome();
+  toast(
+    invalidated
+      ? "Промпт изменён: новый вариант, компакция недействительна"
+      : "Промпт изменён: создан sibling, старые ответы сохранены",
+    invalidated ? "bad" : "ok",
+  );
+}
+
+function revealTurn(id) {
+  const row = document.querySelector(`.message[data-id="${id}"]`);
+  if (row) row.scrollIntoView({ block: "nearest" });
+}
+
+function messageElement(chat, turn, ordinal, options = {}) {
   const { selectable = true, history = false } = options;
   const row = document.createElement("article");
-  row.className = `message ${message.author === "you" ? "user" : message.author}`;
-  if (state.summaryMode && state.selected.has(message.id)) row.classList.add("selected");
+  row.className = `message ${turn.author === "you" ? "user" : turn.author}`;
+  if (state.summaryMode && state.selected.has(turn.id)) row.classList.add("selected");
   if (history) row.classList.add("history");
-  row.dataset.id = message.id;
+  row.dataset.id = turn.id;
+
   const meta = document.createElement("div");
   meta.className = "meta";
   const left = document.createElement("span");
-  left.textContent = `${ordinal} · ${message.author === "you" ? "вы" : "agent"} · ${message.time}`;
+  left.textContent = `${ordinal} · ${turn.author === "you" ? "вы" : "agent"} · ${turn.time}`;
   meta.append(left);
   if (state.summaryMode && selectable) {
     const box = document.createElement("input");
     box.type = "checkbox";
     box.className = "select-box";
-    box.checked = state.selected.has(message.id);
+    box.checked = state.selected.has(turn.id);
     box.addEventListener("click", (event) => event.stopPropagation());
-    box.addEventListener("change", () => toggleSelection(message.id, box.checked));
+    box.addEventListener("change", () => toggleSelection(turn.id, box.checked));
     left.prepend(box);
   }
   row.append(meta);
+
+  if (state.editing === turn.id) {
+    const editor = document.createElement("textarea");
+    editor.className = "inline-edit";
+    editor.value = turn.text;
+    editor.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        saveEdit(chat, turn, editor.value);
+      } else if (event.key === "Escape") {
+        event.preventDefault();
+        state.editing = null;
+        renderThread(true);
+      }
+    });
+    const actions = document.createElement("div");
+    actions.className = "branch-row";
+    const save = document.createElement("button");
+    save.type = "button";
+    save.className = "primary";
+    save.textContent = "Сохранить вариант";
+    save.addEventListener("click", () => saveEdit(chat, turn, editor.value));
+    const cancel = document.createElement("button");
+    cancel.type = "button";
+    cancel.className = "ghost";
+    cancel.textContent = "Отмена";
+    cancel.addEventListener("click", () => {
+      state.editing = null;
+      renderThread(true);
+    });
+    actions.append(save, cancel);
+    row.append(editor, actions);
+    return row;
+  }
+
   const text = document.createElement("div");
   text.className = "text";
-  text.textContent = messageText(message);
+  text.textContent = turn.text;
   row.append(text);
-  if (message.variants) {
-    const branches = document.createElement("div");
-    branches.className = "branch-row";
-    const chip = document.createElement("button");
-    chip.type = "button";
-    chip.className = "chip";
-    chip.textContent = `Ветка ${message.branchIndex + 1}/${message.variants.length} · ещё вариант`;
-    chip.disabled = state.summaryMode;
-    chip.addEventListener("click", (event) => {
-      event.stopPropagation();
-      switchBranch(chat, message);
-    });
-    branches.append(chip);
-    row.append(branches);
+
+  const controls = document.createElement("div");
+  controls.className = "branch-row";
+  const fork = forkControl(chat, turn);
+  if (fork) controls.append(fork);
+  if (!history) {
+    if (!state.summaryMode) {
+      const action = document.createElement("button");
+      action.type = "button";
+      action.className = "chip";
+      if (turn.author === "agent") {
+        action.textContent = "ещё вариант";
+        action.addEventListener("click", (event) => {
+          event.stopPropagation();
+          regenerate(chat, turn);
+        });
+      } else {
+        action.textContent = "изменить";
+        action.addEventListener("click", (event) => {
+          event.stopPropagation();
+          startEdit(chat, turn);
+        });
+      }
+      controls.append(action);
+    }
+    if (turn.id !== chat.tipId && !state.summaryMode) {
+      const tipHere = document.createElement("button");
+      tipHere.type = "button";
+      tipHere.className = "chip tip-action";
+      tipHere.textContent = "конец здесь";
+      tipHere.title = "Сделать этот turn концом линии";
+      tipHere.addEventListener("click", (event) => {
+        event.stopPropagation();
+        const invalidated = setTip(chat, turn);
+        toast(
+          invalidated ? "Конец линии сдвинут — компакция недействительна" : "Конец линии сдвинут",
+          invalidated ? "bad" : "ok",
+        );
+      });
+      controls.append(tipHere);
+    }
   }
+  if (controls.children.length) row.append(controls);
+
   if (state.summaryMode && selectable) {
-    row.addEventListener("click", () => toggleSelection(message.id, !state.selected.has(message.id)));
+    row.addEventListener("click", () => toggleSelection(turn.id, !state.selected.has(turn.id)));
   }
   return row;
-}
-
-function switchBranch(chat, message) {
-  message.branchIndex = (message.branchIndex + 1) % message.variants.length;
-  const invalidates = isCovered(chat, message);
-  if (invalidates) {
-    chat.compaction = null;
-    state.expanded.delete(chat.id);
-    toast("Ветка внутри сжатого префикса — компакция недействительна", "bad");
-  } else {
-    toast(`Ветка ${message.branchIndex + 1}/${message.variants.length}`);
-  }
-  renderThread(true);
-  syncBranchButton();
-  revealMessage(message.id);
-}
-
-function revealMessage(id) {
-  const row = document.querySelector(`.message[data-id="${id}"]`);
-  if (row) row.scrollIntoView({ block: "nearest" });
 }
 
 function compactionElement(chat, expanded) {
@@ -503,7 +723,7 @@ function compactionElement(chat, expanded) {
   const meta = document.createElement("span");
   meta.className = "muted";
   meta.textContent = `в prompt уходит выжимка · покрыто ${messageCount(chat.compaction.total)} · хвост ${messageCount(
-    chat.messages.length - chat.compaction.total,
+    lineTurns(chat).length - chat.compaction.total,
   )} без сжатия`;
   block.append(head, text, meta);
   return block;
@@ -545,8 +765,8 @@ function consentElement(chat) {
   const title = document.createElement("strong");
   title.textContent = "Контекст растёт";
   const text = document.createElement("p");
-  text.textContent = `Занято ${Math.round((chat.messages.length / chat.budget) * 100)}% бюджета (${messageCount(
-    chat.messages.length,
+  text.textContent = `Занято ${Math.round((lineTurns(chat).length / chat.budget) * 100)}% бюджета (${messageCount(
+    lineTurns(chat).length,
   )} из ${chat.budget}). Сжать историю в выжимку и оставить последние ${chat.rawTail} сообщения?`;
   const actions = document.createElement("div");
   actions.className = "consent-actions";
@@ -587,22 +807,28 @@ function renderThread(keepScroll = false) {
     if (summary) thread.append(attachmentElement(chat, summary));
   }
 
-  const covered = tailStart(chat);
+  const line = lineTurns(chat);
+  const compaction = chat.compaction && compactionValid(chat) ? chat.compaction : null;
+  if (chat.compaction && !compaction) {
+    chat.compaction = null;
+    state.expanded.delete(chat.id);
+  }
+  const covered = compaction ? compaction.total : 0;
   const expanded = state.expanded.has(chat.id);
-  if (chat.compaction) {
+  if (compaction) {
     thread.append(compactionElement(chat, expanded));
     if (expanded) {
       for (let index = 0; index < covered; index += 1) {
-        thread.append(messageElement(chat, chat.messages[index], index + 1, { selectable: false, history: true }));
+        thread.append(messageElement(chat, line[index], index + 1, { selectable: false, history: true }));
       }
     }
   }
 
-  for (let index = covered; index < chat.messages.length; index += 1) {
-    thread.append(messageElement(chat, chat.messages[index], index - covered + 1));
+  for (let index = covered; index < line.length; index += 1) {
+    thread.append(messageElement(chat, line[index], index - covered + 1));
   }
 
-  if (chat.messages.length === 0) {
+  if (line.length === 0) {
     const empty = document.createElement("div");
     empty.className = "empty";
     empty.textContent = "С чего начнём? Опиши задачу или выбери подсказку.";
@@ -618,11 +844,7 @@ function renderThread(keepScroll = false) {
     typing.textContent = "agent печатает…";
     thread.append(typing);
   }
-  const size = contextSize(chat);
-  const pill = $("#context-pill");
-  pill.textContent = `≈${size >= 1000 ? `${(size / 1000).toFixed(1)}k` : size} симв.`;
-  pill.title = "Оценка объёма prompt: выжимка + сырой хвост";
-  $("#send").disabled = typingHere;
+  syncChrome();
   thread.scrollTop = keepScroll ? previousScroll : thread.scrollHeight;
 }
 
@@ -641,9 +863,10 @@ function toggleSelection(id, checked) {
 function selectedIndices() {
   const chat = currentChat();
   if (!chat) return [];
-  const start = tailStart(chat);
-  return chat.messages
-    .map((message, index) => (index >= start && state.selected.has(message.id) ? index : -1))
+  const line = lineTurns(chat);
+  const covered = chat.compaction && compactionValid(chat) ? chat.compaction.total : 0;
+  return line
+    .map((turn, index) => (index >= covered && state.selected.has(turn.id) ? index : -1))
     .filter((index) => index >= 0);
 }
 
@@ -666,10 +889,10 @@ function updateSelectionState() {
 function setSummaryMode(enabled) {
   state.summaryMode = enabled;
   state.selected.clear();
+  state.editing = null;
   $("#memory-toolbar").hidden = !enabled;
   $("#memory-btn").classList.toggle("active", enabled);
   $("#memory-btn").textContent = enabled ? "Выбор" : "Выжимка";
-  syncBranchButton();
   renderThread(true);
   updateSelectionState();
 }
@@ -697,7 +920,8 @@ function createFromSetup() {
     roots: [],
     compaction: null,
     consentDismissed: false,
-    messages: [],
+    tipId: null,
+    turns: [],
   };
   state.chats.push(chat);
   state.pending = { ...DEFAULT_PENDING };
@@ -705,7 +929,8 @@ function createFromSetup() {
   state.currentId = chat.id;
   renderChatList();
   setMode("agent");
-  renderChatHead();
+  syncChrome();
+  renderSession();
   $("#input").value = text;
   sendMessage();
 }
@@ -724,28 +949,29 @@ function sendMessage() {
     return;
   }
   if (!text) return;
-  chat.messages.push({ id: `m${Date.now()}`, author: "you", text, time: "сейчас" });
+  const userTurn = addTurn(chat, { parentId: chat.tipId, author: "you", text });
+  chat.tipId = userTurn.id;
   input.value = "";
   chat.draft = "";
   chat.consentDismissed = false;
   state.typingChat = chat.id;
   renderThread();
   setTimeout(() => {
-    chat.messages.push({
-      id: `m${Date.now() + 1}`,
+    const reply = addTurn(chat, {
+      parentId: userTurn.id,
       author: "agent",
       text: "Понял. В прототипе это заглушка ответа — реальный агент подключён в приложении.",
-      time: "сейчас",
     });
+    if (chat.tipId === userTurn.id) chat.tipId = reply.id;
     if (state.typingChat === chat.id) state.typingChat = null;
     renderThread();
   }, 700);
 }
 
 function compactChat(chat) {
-  const total = chat.messages.length;
-  const keep = Math.min(chat.rawTail, Math.max(0, total - 1));
-  const covered = chat.messages.slice(0, total - keep);
+  const line = lineTurns(chat);
+  const keep = Math.min(chat.rawTail, Math.max(0, line.length - 1));
+  const covered = line.slice(0, line.length - keep);
   if (covered.length === 0) {
     toast("Пока нечего сжимать", "bad");
     return;
@@ -754,14 +980,14 @@ function compactChat(chat) {
     id: `comp-${Date.now()}`,
     text: digest(covered, 0.35),
     total: covered.length,
-    covered: covered.map((message) => message.id),
+    covered: covered.map((turn) => turn.id),
     ratio: 0.35,
     createdAt: Date.now(),
   };
   chat.consentDismissed = false;
   state.expanded.delete(chat.id);
   renderThread();
-  renderChatHead();
+  syncChrome();
   toast(`История сжата · 1–${covered.length} · хвост ${messageCount(keep)}`);
 }
 
@@ -775,14 +1001,15 @@ function createSummary() {
     return;
   }
   const chat = currentChat();
-  const selected = chat.messages.slice(start, end + 1);
+  const line = lineTurns(chat);
+  const selected = line.slice(start, end + 1);
   const summary = {
     id: `sum-${Date.now()}`,
     title: `Выжимка ${start + 1}–${end + 1}`,
     text: digest(selected, state.ratio),
     sourceChatId: chat.id,
     sourceTitle: chat.title,
-    turns: selected.map((message) => message.id),
+    turns: selected.map((turn) => turn.id),
     ratio: state.ratio,
     createdAt: Date.now(),
     author: "you",
@@ -793,25 +1020,11 @@ function createSummary() {
   $("#memory-toolbar").hidden = true;
   $("#memory-btn").classList.remove("active");
   $("#memory-btn").textContent = "Выжимка";
-  syncBranchButton();
   renderThread(true);
   toast(`Выжимка сохранена в архив · ${messageCount(selected.length)} · сжато на ${Math.round(state.ratio * 100)}%`);
 }
 
 /* ---------- session settings ---------- */
-
-function openSession() {
-  if (state.setup) return;
-  state.settingsOpen = true;
-  state.approval = null;
-  renderSession();
-}
-
-function closeSession() {
-  state.settingsOpen = false;
-  state.approval = null;
-  $("#session-panel").hidden = true;
-}
 
 function sessionRow(label, value, hint) {
   const row = document.createElement("div");
@@ -862,15 +1075,16 @@ function requestApproval(label, apply) {
 }
 
 function renderSession() {
-  const panel = $("#session-panel");
-  const chat = currentChat();
-  if (!state.settingsOpen || !chat) {
-    panel.hidden = true;
-    return;
-  }
-  panel.hidden = false;
   const body = $("#session-body");
   body.replaceChildren();
+  const chat = currentChat();
+  if (state.setup || !chat) {
+    const note = document.createElement("p");
+    note.className = "session-note";
+    note.textContent = "Параметры появятся после первого сообщения.";
+    body.append(note);
+    return;
+  }
 
   if (state.approval) {
     const approval = document.createElement("div");
@@ -888,7 +1102,7 @@ function renderSession() {
       state.approval = null;
       apply();
       renderSession();
-      renderChatHead();
+      syncChrome();
       toast("Права расширены (mock)");
     });
     const deny = document.createElement("button");
@@ -908,8 +1122,8 @@ function renderSession() {
   titleInput.value = chat.title;
   titleInput.addEventListener("input", () => {
     chat.title = titleInput.value;
-    $("#chat-title").textContent = chat.title;
     renderChatList();
+    syncChrome();
   });
   body.append(sessionField("Название", titleInput, "Меняется свободно, применяется сразу."));
 
@@ -927,7 +1141,7 @@ function renderSession() {
         chat.contextMode,
         (value) => {
           chat.contextMode = value;
-          renderChatHead();
+          syncChrome();
           renderSession();
           toast("Применяется к будущим ходам");
         },
@@ -951,7 +1165,7 @@ function renderSession() {
             return;
           }
           chat.depth = next;
-          renderChatHead();
+          syncChrome();
           renderSession();
         },
       ),
@@ -996,10 +1210,6 @@ function renderSession() {
       "Сколько последних turn-ов не сжимать.",
     ),
   );
-
-  const branchable = branchableMessage(chat);
-  const branchValue = branchable ? `${branchable.branchIndex + 1}/${branchable.variants.length}` : "—";
-  body.append(sessionRow("Ветка (line_tip)", branchValue));
 
   const files = document.createElement("div");
   files.className = "session-files";
@@ -1066,7 +1276,7 @@ function renderSession() {
 
   const hint = document.createElement("p");
   hint.className = "session-note";
-  hint.textContent = "История не переписывается: turn-ы неизменны, ветка — новый вариант, а не правка.";
+  hint.textContent = "История не переписывается: ветка — sibling turn, а не правка turn-а.";
   body.append(hint);
 }
 
@@ -1074,7 +1284,6 @@ function renderSession() {
 
 function openArchive() {
   saveDraft();
-  closeSession();
   setMode("archive");
   renderArchive();
 }
@@ -1216,7 +1425,6 @@ function bind() {
   $("#new-chat").addEventListener("click", openSetup);
   $("#settings-link").addEventListener("click", () => {
     saveDraft();
-    closeSession();
     setMode("settings");
   });
   $("#close-inspector").addEventListener("click", () => {
@@ -1225,11 +1433,6 @@ function bind() {
   $("#memory-btn").addEventListener("click", () => setSummaryMode(!state.summaryMode));
   $("#cancel-memory").addEventListener("click", () => setSummaryMode(false));
   $("#make-memory").addEventListener("click", createSummary);
-  $("#session-btn").addEventListener("click", () => {
-    if (state.settingsOpen) closeSession();
-    else openSession();
-  });
-  $("#close-session").addEventListener("click", closeSession);
   $("#ratio").addEventListener("input", () => {
     state.ratio = Number($("#ratio").value) / 100;
     $("#ratio-value").textContent = `${$("#ratio").value}%`;
@@ -1242,20 +1445,6 @@ function bind() {
       sendMessage();
     }
   });
-  $("#chat-context").addEventListener("change", () => {
-    const chat = currentChat();
-    if (!chat) return;
-    chat.contextMode = $("#chat-context").value;
-    renderChatHead();
-    toast("Настройка контекста сохранена для этого разговора");
-  });
-  $("#branch-btn").addEventListener("click", () => {
-    const chat = currentChat();
-    if (!chat) return;
-    const branchable = branchableMessage(chat);
-    if (!branchable) return;
-    switchBranch(chat, branchable);
-  });
   $("#archive-search").addEventListener("input", renderArchive);
   $("#archive-kind").addEventListener("change", renderArchive);
   for (const button of document.querySelectorAll("[data-mode]")) {
@@ -1264,7 +1453,6 @@ function bind() {
       if (mode === "archive") openArchive();
       else if (mode === "editor") {
         saveDraft();
-        closeSession();
         setMode("editor");
       } else if (mode === "agent") {
         setMode("agent");
@@ -1282,10 +1470,20 @@ function bind() {
 
 bind();
 renderChatList();
-const preview = new URLSearchParams(window.location.search).get("screen");
+const params = new URLSearchParams(window.location.search);
+const preview = params.get("screen");
+const tipParam = params.get("tip");
 if (preview === "new") openSetup();
 else if (preview === "archive") openArchive();
 else if (preview === "editor") {
   saveDraft();
   setMode("editor");
-} else openChat("c1");
+} else {
+  openChat("c1");
+  const chat = currentChat();
+  if (chat && tipParam && turnById(chat, tipParam)) {
+    chat.tipId = tipParam;
+    renderThread();
+    syncChrome();
+  }
+}
