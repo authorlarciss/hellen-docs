@@ -48,6 +48,11 @@
 
 Принцип: **расширение прав — approval, сужение — сразу**.
 
+## Выжимки
+
+Ручные — в Summary archive, не заменяют сообщения. Автоматические —
+CompactionCheckpoint, line-bound projection. См. `context-compaction.md`.
+
 ## История
 
 - `Turn` не редактируется.
