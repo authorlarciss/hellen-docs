@@ -36,6 +36,7 @@
             <option value="turn">сообщения</option>
             <option value="artifact">артефакты</option>
             <option value="summary">выжимки</option>
+            <option value="compaction">компакции</option>
           </select>
         </label>
         <div class="rail-label">Коллекции</div>
@@ -51,50 +52,36 @@
 
     <main class="main">
       <section id="chat-screen" class="screen chat-screen">
-        <section id="setup-panel" class="setup-panel" hidden>
-          <div class="setup-title">
-            <div>
-              <h3>Параметры разговора</h3>
-              <p class="muted">Сохраняются, пока не отправишь первое сообщение.</p>
-            </div>
-            <span class="chip">новый</span>
-          </div>
-          <label>Название
-            <input id="new-title" placeholder="Например, разбор релиза">
-          </label>
-          <div class="setup-grid">
-            <label>Роль
-              <select id="new-role">
-                <option value="assistant">assistant</option>
-                <option value="developer">developer</option>
-                <option value="researcher">researcher</option>
-              </select>
-            </label>
-            <label>Глубина субагентов
-              <select id="new-depth">
-                <option value="0">0</option>
-                <option value="1">1</option>
-                <option value="2">2</option>
-                <option value="3">3</option>
-              </select>
-            </label>
-          </div>
-          <label>Рабочая директория
-            <div class="dir-row">
-              <input id="new-cwd" value="~/Projects">
-              <button id="pick-dir" class="ghost" type="button">Выбрать…</button>
-            </div>
-          </label>
-          <label>Тип контекста
-            <select id="new-context">
-              <option value="dynamic">динамика — выжимки</option>
-              <option value="static">статика — как есть</option>
-            </select>
-          </label>
-          <p class="hint">Субагенты доступны и агенту без инструментов.</p>
-        </section>
-
         <div id="thread" class="thread"></div>
+
+      <div class="composer-cell">
+        <div id="memory-toolbar" class="memory-toolbar" hidden>
+          <div class="memory-line">
+            <strong>Выжимка</strong>
+            <span id="selection-label" class="muted">Выбери непрерывный диапазон</span>
+          </div>
+          <label class="ratio">Сжатие
+            <input id="ratio" type="range" min="10" max="90" value="30">
+            <span id="ratio-value">30%</span>
+          </label>
+          <p class="hint hint-left">Сообщения останутся в ленте, выжимка уйдёт в архив выжимок.</p>
+          <div class="toolbar-actions">
+            <button id="cancel-memory" class="ghost" type="button">Отмена</button>
+            <button id="make-memory" class="primary" type="button" disabled>Сохранить выжимку</button>
+          </div>
+        </div>
+
+        <div class="composer">
+          <div id="composer-attachments" class="composer-attachments" hidden></div>
+          <textarea id="input" rows="2" placeholder="Сообщение агенту…"></textarea>
+          <div class="composer-footer">
+            <button id="attach-btn" class="composer-icon" type="button" aria-label="Прикрепить">+</button>
+            <span id="composer-stats" class="composer-stats">≈0 симв. · ≈0 токенов</span>
+            <button id="send" class="composer-icon send" type="button" aria-label="Отправить">↑</button>
+          </div>
+          <div id="attach-menu" class="attach-menu" hidden></div>
+        </div>
+      </div>
       </section>
 
       <section id="archive-screen" class="screen archive-screen" hidden>
@@ -152,35 +139,8 @@
         <button id="settings-link" type="button">Настройки</button>
       </div>
 
-      <div class="composer-cell">
-        <div id="memory-toolbar" class="memory-toolbar" hidden>
-          <div class="memory-line">
-            <strong>Выжимка</strong>
-            <span id="selection-label" class="muted">Выбери непрерывный диапазон</span>
-          </div>
-          <label class="ratio">Сжатие
-            <input id="ratio" type="range" min="10" max="90" value="30">
-            <span id="ratio-value">30%</span>
-          </label>
-          <p class="hint hint-left">Сообщения останутся в ленте, выжимка уйдёт в архив выжимок.</p>
-          <div class="toolbar-actions">
-            <button id="cancel-memory" class="ghost" type="button">Отмена</button>
-            <button id="make-memory" class="primary" type="button" disabled>Сохранить выжимку</button>
-          </div>
-        </div>
-
-        <div class="composer">
-          <textarea id="input" rows="2" placeholder="Сообщение агенту…"></textarea>
-          <button id="send" class="send" type="button" aria-label="Отправить">→</button>
-        </div>
-      </div>
-
       <div class="info-cell">
         <button id="memory-btn" class="chip" type="button">Выжимка</button>
-        <div class="info-stats">
-          <span id="info-chars">≈0 симв.</span>
-          <span id="info-tokens">≈0 токенов</span>
-        </div>
       </div>
     </div>
   </div>

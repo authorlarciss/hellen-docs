@@ -1,13 +1,18 @@
 const $ = (selector, root = document) => root.querySelector(selector);
-const setupPanel = $("#setup-panel");
 
 const DAY = 86400000;
-// Mock context budget in turns. Compaction is offered at 75% and keeps a raw tail.
-const BUDGET_TURNS = 12;
-const COMPACT_AT = 0.75;
+// Mock token economics. Real numbers come from the model; these are for the
+// prototype. T1 — compaction line (prefix), T2 — trigger for the preview.
+const CONTEXT_LIMIT = 400;
+const T1 = 200;
+const T2 = 300;
+const TOKENS_PER_CHAR = 0.25;
 
 const DEFAULT_PENDING = {
   title: "",
+  draftAttachments: [],
+  titleDraft: "",
+  attachMenu: null,
   role: "assistant",
   cwd: "~/Projects",
   depth: "0",
@@ -28,6 +33,7 @@ const state = {
   expanded: new Set(),
   approval: null,
   editing: null,
+  titleDraft: "",
   pending: { ...DEFAULT_PENDING },
   summaries: [
     {
@@ -50,11 +56,10 @@ const state = {
       model: "echo",
       cwd: "~/Projects",
       depth: 1,
-      budget: 12,
-      rawTail: 4,
       contextMode: "dynamic",
       createdAt: Date.now() - 30 * 60000,
       draft: "",
+      draftAttachments: [],
       attachments: [],
       roots: [],
       compaction: null,
@@ -105,8 +110,6 @@ const state = {
       model: "echo",
       cwd: "~/Projects/Hellenic",
       depth: 0,
-      budget: 6,
-      rawTail: 4,
       contextMode: "static",
       createdAt: Date.now() - DAY,
       draft: "Неотправленный черновик второго разговора",
@@ -134,11 +137,10 @@ const state = {
       model: "echo",
       cwd: "~/Projects",
       depth: 2,
-      budget: 12,
-      rawTail: 4,
       contextMode: "dynamic",
       createdAt: Date.now() - 3 * DAY,
       draft: "",
+      draftAttachments: [],
       attachments: [],
       roots: [],
       compaction: null,
@@ -289,7 +291,7 @@ function nextBranch(chat, parentId) {
   return children.length ? Math.max(...children.map((turn) => turn.branch)) + 1 : 0;
 }
 
-function addTurn(chat, { parentId, author, text, time = "сейчас" }) {
+function addTurn(chat, { parentId, author, text, time = "сейчас", attachments = [] }) {
   const turn = {
     id: `${author[0]}${Date.now()}${Math.floor(Math.random() * 1000)}`,
     parentId,
@@ -297,6 +299,7 @@ function addTurn(chat, { parentId, author, text, time = "сейчас" }) {
     author,
     text,
     time,
+    attachments,
   };
   chat.turns.push(turn);
   const parent = parentId ? turnById(chat, parentId) : null;
@@ -328,10 +331,59 @@ function promptSize(chat) {
   return compacted + tail;
 }
 
+function estimateTokens(text) {
+  return Math.max(1, Math.round(text.length * TOKENS_PER_CHAR));
+}
+
+function promptTokens(chat) {
+  return Math.round(promptSize(chat) * TOKENS_PER_CHAR);
+}
+
+function formatTokens(tokens) {
+  return tokens >= 1000 ? `${(tokens / 1000).toFixed(1)}k` : String(tokens);
+}
+
+function atHardLimit(chat) {
+  return promptTokens(chat) >= CONTEXT_LIMIT;
+}
+
+function compactionPlan(chat) {
+  const line = lineTurns(chat);
+  if (line.length < 2) return null;
+  const previous = chat.compaction && compactionValid(chat) ? chat.compaction : null;
+  const start = previous ? previous.total : 0;
+  let acc = previous ? estimateTokens(previous.text) : 0;
+  let covered = start;
+  for (let index = start; index < line.length - 1; index += 1) {
+    const turnTokens = estimateTokens(line[index].text);
+    if (covered > start && acc + turnTokens > T1) break;
+    acc += turnTokens;
+    covered += 1;
+    if (acc >= T1) break;
+  }
+  if (covered <= start) return null;
+  const prefix = line.slice(0, covered);
+  const tail = line.slice(covered);
+  const tailTokens = tail.reduce((sum, turn) => sum + estimateTokens(turn.text), 0);
+  const source = previous ? [{ text: previous.text }, ...line.slice(start, covered)] : prefix;
+  const text = digest(source, 0.35);
+  return {
+    previous,
+    covered,
+    prefix,
+    tail,
+    coveredTokens: acc,
+    tailTokens,
+    text,
+    afterTokens: estimateTokens(text) + tailTokens,
+    percent: Math.round((promptTokens(chat) / CONTEXT_LIMIT) * 100),
+    forks: prefix.filter((turn) => siblings(chat, turn).length > 1).length,
+  };
+}
+
 function needsCompaction(chat) {
-  if (chat.compaction && compactionValid(chat)) return false;
   if (chat.consentDismissed) return false;
-  return lineTurns(chat).length >= Math.ceil(chat.budget * COMPACT_AT);
+  return promptTokens(chat) >= T2 && Boolean(compactionPlan(chat));
 }
 
 function digest(turns, ratio) {
@@ -375,9 +427,8 @@ function syncChrome() {
   const label = $("#agent-mode-label");
   const chat = currentChat();
   if (state.setup) {
-    label.textContent = "Агент: Новый разговор";
-    $("#info-chars").textContent = "≈0 симв.";
-    $("#info-tokens").textContent = "≈0 токенов";
+    label.textContent = `Агент: ${state.pending.title || "Новый разговор"}`;
+    $("#composer-stats").textContent = "≈0 симв. · ≈0 токенов";
     $("#memory-btn").disabled = true;
     $("#send").disabled = false;
     $("#input").placeholder = "Напиши первое сообщение…";
@@ -386,11 +437,13 @@ function syncChrome() {
   if (!chat) return;
   label.textContent = `Агент: ${chat.title}`;
   const size = promptSize(chat);
-  $("#info-chars").textContent = `≈${size.toLocaleString("ru-RU")} симв.`;
-  $("#info-tokens").textContent = `≈${Math.round(size / 4).toLocaleString("ru-RU")} токенов`;
   $("#memory-btn").disabled = false;
   $("#input").placeholder = "Сообщение агенту…";
-  $("#send").disabled = state.typingChat === chat.id;
+  const tokens = promptTokens(chat);
+  const stats = $("#composer-stats");
+  stats.textContent = `≈${size.toLocaleString("ru-RU")} симв. · ≈${formatTokens(tokens)} токенов`;
+  stats.title = "Оценка prompt: символы и токены (mock)";
+  $("#send").disabled = state.typingChat === chat.id || atHardLimit(chat);
 }
 
 function saveDraft() {
@@ -403,29 +456,6 @@ function saveDraft() {
   }
 }
 
-function setupField(selector) {
-  return setupPanel.querySelector(selector);
-}
-
-function syncPending() {
-  state.pending = {
-    title: setupField("#new-title").value,
-    role: setupField("#new-role").value,
-    cwd: setupField("#new-cwd").value,
-    depth: setupField("#new-depth").value,
-    context: setupField("#new-context").value,
-    draft: $("#input").value,
-  };
-}
-
-function fillPending() {
-  setupField("#new-title").value = state.pending.title;
-  setupField("#new-role").value = state.pending.role;
-  setupField("#new-cwd").value = state.pending.cwd;
-  setupField("#new-depth").value = state.pending.depth;
-  setupField("#new-context").value = state.pending.context;
-}
-
 function openSetup() {
   saveDraft();
   state.setup = true;
@@ -436,8 +466,11 @@ function openSetup() {
   $("#thread").hidden = false;
   renderChatList();
   renderThread();
-  fillPending();
+  state.titleDraft = state.pending.titleDraft || state.pending.title;
   $("#input").value = state.pending.draft || "";
+  autosizeInput();
+  renderComposerAttachments();
+  closeAttachMenu();
   $("#memory-toolbar").hidden = true;
   $("#memory-btn").classList.remove("active");
   $("#memory-btn").textContent = "Выжимка";
@@ -463,6 +496,10 @@ function openChat(id) {
   $("#memory-btn").classList.remove("active");
   $("#memory-btn").textContent = "Выжимка";
   $("#input").value = chat.draft || "";
+  autosizeInput();
+  renderComposerAttachments();
+  closeAttachMenu();
+  state.titleDraft = chat.title;
   renderSession();
   $("#input").focus();
 }
@@ -547,6 +584,7 @@ function regenerate(chat, turn) {
   const text = variants[turn.branch % variants.length];
   const sibling = addTurn(chat, { parentId: turn.parentId, author: turn.author, text });
   chat.tipId = sibling.id;
+  chat.consentDismissed = false;
   const invalidated = dropInvalidCompaction(chat);
   renderThread(true);
   syncChrome();
@@ -571,6 +609,7 @@ function saveEdit(chat, turn, text) {
   }
   const sibling = addTurn(chat, { parentId: turn.parentId, author: "you", text: trimmed });
   chat.tipId = sibling.id;
+  chat.consentDismissed = false;
   state.editing = null;
   const invalidated = dropInvalidCompaction(chat);
   renderThread(true);
@@ -650,6 +689,18 @@ function messageElement(chat, turn, ordinal, options = {}) {
   text.className = "text";
   text.textContent = turn.text;
   row.append(text);
+  if (turn.attachments && turn.attachments.length) {
+    const files = document.createElement("div");
+    files.className = "message-files";
+    for (const item of turn.attachments) {
+      const chip = document.createElement("span");
+      chip.className = "chip";
+      chip.textContent = item.kind === "summary" ? `выжимка · ${item.label}` : item.path;
+      chip.title = item.path || item.label;
+      files.append(chip);
+    }
+    row.append(files);
+  }
 
   const controls = document.createElement("div");
   controls.className = "branch-row";
@@ -722,9 +773,10 @@ function compactionElement(chat, expanded) {
   text.textContent = chat.compaction.text;
   const meta = document.createElement("span");
   meta.className = "muted";
+  const previous = chat.compaction.previous ? " · C2 ← C1" : "";
   meta.textContent = `в prompt уходит выжимка · покрыто ${messageCount(chat.compaction.total)} · хвост ${messageCount(
     lineTurns(chat).length - chat.compaction.total,
-  )} без сжатия`;
+  )} без сжатия${previous}`;
   block.append(head, text, meta);
   return block;
 }
@@ -759,15 +811,52 @@ function attachmentElement(chat, summary) {
   return block;
 }
 
+function chooseBranch(chat, plan) {
+  const fork = plan.prefix.find((turn) => siblings(chat, turn).length > 1);
+  if (!fork) {
+    toast("В сжимаемой части нет развилок");
+    return;
+  }
+  chat.consentDismissed = true;
+  renderThread(true);
+  revealTurn(fork.id);
+  toast("Переключите вариант в развилке — preview пересчитается");
+}
+
 function consentElement(chat) {
+  const plan = compactionPlan(chat);
+  if (!plan) return null;
   const block = document.createElement("section");
   block.className = "consent";
+
   const title = document.createElement("strong");
-  title.textContent = "Контекст растёт";
-  const text = document.createElement("p");
-  text.textContent = `Занято ${Math.round((lineTurns(chat).length / chat.budget) * 100)}% бюджета (${messageCount(
-    lineTurns(chat).length,
-  )} из ${chat.budget}). Сжать историю в выжимку и оставить последние ${chat.rawTail} сообщения?`;
+  title.textContent = `Контекст ${plan.percent}%. Сжать историю?`;
+
+  const details = document.createElement("div");
+  details.className = "consent-details";
+  const rows = [
+    `Будет сжато: сообщения 1–${plan.covered} (≈${formatTokens(plan.coveredTokens)} ток.)`,
+    `Останется: ${plan.covered + 1}–${plan.covered + plan.tail.length} (≈${formatTokens(plan.tailTokens)} ток.)`,
+    `Ожидаемо после: ≈${formatTokens(plan.afterTokens)} ток. (${Math.round((plan.afterTokens / CONTEXT_LIMIT) * 100)}%)`,
+  ];
+  for (const row of rows) {
+    const line = document.createElement("p");
+    line.textContent = row;
+    details.append(line);
+  }
+  if (plan.forks > 0) {
+    const forks = document.createElement("p");
+    forks.className = "muted";
+    const forkWord =
+      plan.forks === 1 ? "есть 1 развилка — она сохранится" : `есть ${plan.forks} развилки — они сохранятся`;
+    forks.textContent = `Внутри 1–${plan.covered} ${forkWord}.`;
+    details.append(forks);
+  }
+  const note = document.createElement("p");
+  note.className = "session-note";
+  note.textContent = "Оценка в токенах — mock; цель задаёт система.";
+  details.append(note);
+
   const actions = document.createElement("div");
   actions.className = "consent-actions";
   const compact = document.createElement("button");
@@ -778,13 +867,82 @@ function consentElement(chat) {
   const later = document.createElement("button");
   later.type = "button";
   later.className = "ghost";
-  later.textContent = "Позже";
+  later.textContent = "Не сейчас";
   later.addEventListener("click", () => {
     chat.consentDismissed = true;
     renderThread(true);
   });
-  actions.append(compact, later);
+  const branch = document.createElement("button");
+  branch.type = "button";
+  branch.className = "ghost";
+  branch.textContent = "Выбрать ветку";
+  branch.addEventListener("click", () => chooseBranch(chat, plan));
+  actions.append(compact, later, branch);
+
+  block.append(title, details, actions);
+  return block;
+}
+
+function limitElement(chat) {
+  const block = document.createElement("section");
+  block.className = "consent limit";
+  const title = document.createElement("strong");
+  title.textContent = "Лимит контекста: отправка заблокирована";
+  const text = document.createElement("p");
+  text.textContent = `≈${formatTokens(promptTokens(chat))} ток. из ${formatTokens(CONTEXT_LIMIT)}. Сожми историю, выбери другую ветку или начни новый чат.`;
+  const actions = document.createElement("div");
+  actions.className = "consent-actions";
+  const compact = document.createElement("button");
+  compact.type = "button";
+  compact.className = "primary";
+  compact.textContent = "Сжать историю";
+  compact.addEventListener("click", () => compactChat(chat));
+  const branch = document.createElement("button");
+  branch.type = "button";
+  branch.className = "ghost";
+  branch.textContent = "Выбрать ветку";
+  branch.addEventListener("click", () => {
+    const plan = compactionPlan(chat);
+    if (plan) chooseBranch(chat, plan);
+    else toast("В сжимаемой части нет развилок");
+  });
+  const fresh = document.createElement("button");
+  fresh.type = "button";
+  fresh.className = "ghost";
+  fresh.textContent = "Новый чат";
+  fresh.addEventListener("click", openSetup);
+  actions.append(compact, branch, fresh);
   block.append(title, text, actions);
+  return block;
+}
+
+function attachmentElement(chat, summary) {
+  const block = document.createElement("section");
+  block.className = "attachment";
+  const head = document.createElement("div");
+  head.className = "attachment-head";
+  const badge = document.createElement("span");
+  badge.className = "badge";
+  badge.textContent = "внешняя выжимка";
+  const title = document.createElement("strong");
+  title.textContent = summary.title;
+  const detach = document.createElement("button");
+  detach.type = "button";
+  detach.className = "icon";
+  detach.textContent = "×";
+  detach.setAttribute("aria-label", "Открепить выжимку");
+  detach.addEventListener("click", () => {
+    chat.attachments = chat.attachments.filter((id) => id !== summary.id);
+    renderThread(true);
+    toast("Выжимка откреплена");
+  });
+  head.append(badge, title, detach);
+  const text = document.createElement("p");
+  text.textContent = summary.text;
+  const meta = document.createElement("span");
+  meta.className = "muted";
+  meta.textContent = `источник: ${summary.sourceTitle} · ${messageCount(summary.turns.length)} · прикреплено явно`;
+  block.append(head, text, meta);
   return block;
 }
 
@@ -793,12 +951,13 @@ function renderThread(keepScroll = false) {
   const thread = $("#thread");
   const previousScroll = thread.scrollTop;
   if (state.setup) {
-    setupPanel.hidden = false;
-    thread.replaceChildren(setupPanel);
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "Параметры нового разговора — справа. Напиши первое сообщение, чтобы начать.";
+    thread.replaceChildren(empty);
     $("#send").disabled = false;
     return;
   }
-  setupPanel.hidden = true;
   thread.replaceChildren();
   if (!chat) return;
 
@@ -835,7 +994,12 @@ function renderThread(keepScroll = false) {
     thread.append(empty);
   }
 
-  if (needsCompaction(chat)) thread.append(consentElement(chat));
+  if (atHardLimit(chat)) {
+    thread.append(limitElement(chat));
+  } else if (needsCompaction(chat)) {
+    const consent = consentElement(chat);
+    if (consent) thread.append(consent);
+  }
 
   const typingHere = state.typingChat === chat.id;
   if (typingHere) {
@@ -903,19 +1067,17 @@ function createFromSetup() {
     toast("Напиши первое сообщение, чтобы начать разговор", "bad");
     return;
   }
-  syncPending();
   const chat = {
     id: `c${Date.now()}`,
-    title: state.pending.title.trim() || "Новый разговор",
+    title: (state.pending.titleDraft || state.pending.title).trim() || "Новый разговор",
     role: state.pending.role,
     model: "echo",
     cwd: state.pending.cwd.trim() || "~/Projects",
     depth: Number(state.pending.depth),
-    budget: 12,
-    rawTail: 4,
     contextMode: state.pending.context,
     createdAt: Date.now(),
     draft: "",
+    draftAttachments: state.pending.draftAttachments.slice(),
     attachments: [],
     roots: [],
     compaction: null,
@@ -929,10 +1091,131 @@ function createFromSetup() {
   state.currentId = chat.id;
   renderChatList();
   setMode("agent");
+  state.titleDraft = chat.title;
   syncChrome();
   renderSession();
   $("#input").value = text;
   sendMessage();
+}
+
+function draftAttachments() {
+  if (state.setup) return state.pending.draftAttachments;
+  const chat = currentChat();
+  if (!chat) return [];
+  if (!chat.draftAttachments) chat.draftAttachments = [];
+  return chat.draftAttachments;
+}
+
+function renderComposerAttachments() {
+  const box = $("#composer-attachments");
+  const items = draftAttachments();
+  box.replaceChildren();
+  box.hidden = items.length === 0;
+  items.forEach((item, index) => {
+    const chip = document.createElement("span");
+    chip.className = "attachment-chip";
+    const label = document.createElement("span");
+    label.textContent = item.kind === "summary" ? `выжимка · ${item.label}` : item.path;
+    label.title = item.path || item.label;
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "icon";
+    remove.textContent = "×";
+    remove.setAttribute("aria-label", "Убрать вложение");
+    remove.addEventListener("click", () => {
+      draftAttachments().splice(index, 1);
+      renderComposerAttachments();
+    });
+    chip.append(label, remove);
+    box.append(chip);
+  });
+}
+
+function autosizeInput() {
+  const input = $("#input");
+  input.style.height = "auto";
+  input.style.height = `${Math.min(input.scrollHeight, 240)}px`;
+}
+
+function closeAttachMenu() {
+  state.attachMenu = null;
+  $("#attach-menu").hidden = true;
+}
+
+function renderAttachMenu() {
+  const menu = $("#attach-menu");
+  if (!state.attachMenu) {
+    menu.hidden = true;
+    return;
+  }
+  menu.replaceChildren();
+  if (state.attachMenu === "root") {
+    const file = document.createElement("button");
+    file.type = "button";
+    file.textContent = "Файл…";
+    file.addEventListener("click", () => void attachFile());
+    const summary = document.createElement("button");
+    summary.type = "button";
+    summary.textContent = "Выжимка…";
+    summary.disabled = state.summaries.length === 0;
+    summary.addEventListener("click", () => {
+      state.attachMenu = "summary";
+      renderAttachMenu();
+    });
+    menu.append(file, summary);
+  } else {
+    const back = document.createElement("button");
+    back.type = "button";
+    back.textContent = "← Назад";
+    back.addEventListener("click", () => {
+      state.attachMenu = "root";
+      renderAttachMenu();
+    });
+    menu.append(back);
+    for (const summary of state.summaries) {
+      const item = document.createElement("button");
+      item.type = "button";
+      item.textContent = summary.title;
+      item.disabled = draftAttachments().some((entry) => entry.kind === "summary" && entry.id === summary.id);
+      item.addEventListener("click", () => {
+        addDraftAttachment({ kind: "summary", id: summary.id, label: summary.title, path: null });
+      });
+      menu.append(item);
+    }
+  }
+  menu.hidden = false;
+}
+
+function addDraftAttachment(item) {
+  const items = draftAttachments();
+  if (item.kind === "summary" && items.some((entry) => entry.kind === "summary" && entry.id === item.id)) {
+    toast("Эта выжимка уже прикреплена", "bad");
+    return;
+  }
+  items.push(item);
+  closeAttachMenu();
+  renderComposerAttachments();
+}
+
+async function attachFile() {
+  closeAttachMenu();
+  if (window.hellen?.pickFile) {
+    const chosen = await window.hellen.pickFile();
+    if (chosen) addDraftAttachment({ kind: "file", label: chosen.split("/").pop(), path: chosen });
+    return;
+  }
+  if (window.showOpenFilePicker) {
+    try {
+      const [handle] = await window.showOpenFilePicker({ multiple: false });
+      addDraftAttachment({ kind: "file", label: handle.name, path: `~/Projects/${handle.name}` });
+      toast("Браузер отдаёт имя файла; путь подставлен как mock");
+      return;
+    } catch {
+      return;
+    }
+  }
+  addDraftAttachment({ kind: "file", label: "example.txt", path: "~/Projects/example.txt" });
+  toast("Демо-файл: в приложении откроется нативный выбор");
 }
 
 function sendMessage() {
@@ -948,10 +1231,19 @@ function sendMessage() {
     toast("Agent ещё отвечает — дождись ответа", "bad");
     return;
   }
+  if (atHardLimit(chat)) {
+    toast("Достигнут лимит контекста — сожми историю или начни новый чат", "bad");
+    renderThread(true);
+    return;
+  }
   if (!text) return;
-  const userTurn = addTurn(chat, { parentId: chat.tipId, author: "you", text });
+  const attachments = draftAttachments().slice();
+  const userTurn = addTurn(chat, { parentId: chat.tipId, author: "you", text, attachments });
   chat.tipId = userTurn.id;
+  draftAttachments().length = 0;
+  renderComposerAttachments();
   input.value = "";
+  autosizeInput();
   chat.draft = "";
   chat.consentDismissed = false;
   state.typingChat = chat.id;
@@ -969,18 +1261,31 @@ function sendMessage() {
 }
 
 function compactChat(chat) {
-  const line = lineTurns(chat);
-  const keep = Math.min(chat.rawTail, Math.max(0, line.length - 1));
-  const covered = line.slice(0, line.length - keep);
-  if (covered.length === 0) {
+  const plan = compactionPlan(chat);
+  if (!plan) {
     toast("Пока нечего сжимать", "bad");
     return;
   }
+  if (plan.previous) {
+    state.summaries.push({
+      id: `cmp-${Date.now()}`,
+      kind: "compaction",
+      title: `Компакция 1–${plan.previous.total}`,
+      text: plan.previous.text,
+      sourceChatId: chat.id,
+      sourceTitle: chat.title,
+      turns: plan.previous.covered.slice(),
+      ratio: plan.previous.ratio,
+      createdAt: plan.previous.createdAt,
+      author: "agent",
+    });
+  }
   chat.compaction = {
     id: `comp-${Date.now()}`,
-    text: digest(covered, 0.35),
-    total: covered.length,
-    covered: covered.map((turn) => turn.id),
+    text: plan.text,
+    total: plan.covered,
+    covered: plan.prefix.map((turn) => turn.id),
+    previous: plan.previous ? plan.previous.id : null,
     ratio: 0.35,
     createdAt: Date.now(),
   };
@@ -988,7 +1293,7 @@ function compactChat(chat) {
   state.expanded.delete(chat.id);
   renderThread();
   syncChrome();
-  toast(`История сжата · 1–${covered.length} · хвост ${messageCount(keep)}`);
+  toast(`История сжата · 1–${plan.covered} · хвост ${messageCount(plan.tail.length)}`);
 }
 
 function createSummary() {
@@ -1026,34 +1331,26 @@ function createSummary() {
 
 /* ---------- session settings ---------- */
 
-function sessionRow(label, value, hint) {
-  const row = document.createElement("div");
-  row.className = "session-row";
-  const name = document.createElement("span");
-  name.textContent = label;
-  const strong = document.createElement("b");
-  strong.textContent = value;
-  row.append(name, strong);
-  if (hint) {
-    const note = document.createElement("span");
-    note.className = "session-note";
-    note.textContent = hint;
-    row.append(note);
-  }
-  return row;
+function sectionHeading(text) {
+  const heading = document.createElement("h4");
+  heading.textContent = text;
+  return heading;
 }
 
-function sessionField(label, control, hint) {
-  const wrapper = document.createElement("label");
-  wrapper.textContent = label;
-  wrapper.append(control);
-  if (hint) {
-    const note = document.createElement("span");
-    note.className = "session-note";
-    note.textContent = hint;
-    wrapper.append(note);
-  }
-  return wrapper;
+function paramRow(label, content, options = {}) {
+  const { readonly = false, hint = "" } = options;
+  const row = document.createElement("div");
+  row.className = "param-row";
+  const name = document.createElement("span");
+  name.className = "param-label";
+  name.textContent = label;
+  if (hint) name.title = hint;
+  const value = document.createElement("div");
+  value.className = readonly ? "param-value" : "param-control";
+  if (typeof content === "string") value.textContent = content;
+  else value.append(content);
+  row.append(name, value);
+  return row;
 }
 
 function selectControl(options, value, onChange) {
@@ -1077,16 +1374,19 @@ function requestApproval(label, apply) {
 function renderSession() {
   const body = $("#session-body");
   body.replaceChildren();
+  const isSetup = state.setup;
   const chat = currentChat();
-  if (state.setup || !chat) {
+  if (!isSetup && !chat) {
     const note = document.createElement("p");
     note.className = "session-note";
     note.textContent = "Параметры появятся после первого сообщения.";
     body.append(note);
     return;
   }
+  const appliedTitle = isSetup ? state.pending.title : chat.title;
+  if (typeof state.titleDraft !== "string") state.titleDraft = appliedTitle;
 
-  if (state.approval) {
+  if (state.approval && !isSetup) {
     const approval = document.createElement("div");
     approval.className = "approval";
     const text = document.createElement("p");
@@ -1118,166 +1418,213 @@ function renderSession() {
     body.append(approval);
   }
 
+  // Название
+  const nameSection = document.createElement("section");
+  nameSection.className = "param-section";
+  nameSection.append(sectionHeading("Название"));
+  const nameRow = document.createElement("div");
+  nameRow.className = "panel-name";
   const titleInput = document.createElement("input");
-  titleInput.value = chat.title;
-  titleInput.addEventListener("input", () => {
-    chat.title = titleInput.value;
-    renderChatList();
-    syncChrome();
-  });
-  body.append(sessionField("Название", titleInput, "Меняется свободно, применяется сразу."));
-
-  body.append(sessionRow("Роль", chat.role, "identity: новый разговор"));
-  body.append(sessionRow("Workspace", chat.cwd, "граница доступа: новый разговор"));
-
-  body.append(
-    sessionField(
-      "Тип контекста",
-      selectControl(
-        [
-          ["dynamic", "динамика — выжимки"],
-          ["static", "статика — как есть"],
-        ],
-        chat.contextMode,
-        (value) => {
-          chat.contextMode = value;
-          syncChrome();
-          renderSession();
-          toast("Применяется к будущим ходам");
-        },
-      ),
-      "Только будущие ходы, не ретроактивно.",
-    ),
-  );
-
-  body.append(
-    sessionField(
-      "Глубина субагентов",
-      selectControl(
-        ["0", "1", "2", "3"].map((value) => [value, value]),
-        String(chat.depth),
-        (value) => {
-          const next = Number(value);
-          if (next > chat.depth) {
-            requestApproval(`глубина ${chat.depth} → ${next}`, () => {
-              chat.depth = next;
-            });
-            return;
-          }
-          chat.depth = next;
-          syncChrome();
-          renderSession();
-        },
-      ),
-      "Вверх — approval, вниз — сразу.",
-    ),
-  );
-
-  body.append(
-    sessionField(
-      "Бюджет ходов",
-      selectControl(
-        ["3", "6", "12", "24"].map((value) => [value, value]),
-        String(chat.budget),
-        (value) => {
-          const next = Number(value);
-          if (next > chat.budget) {
-            requestApproval(`бюджет ${chat.budget} → ${next}`, () => {
-              chat.budget = next;
-            });
-            return;
-          }
-          chat.budget = next;
-          renderSession();
-        },
-      ),
-      "Вверх — approval, вниз — сразу.",
-    ),
-  );
-
-  body.append(
-    sessionField(
-      "Сырой хвост",
-      selectControl(
-        ["2", "4", "6", "8"].map((value) => [value, value]),
-        String(chat.rawTail),
-        (value) => {
-          chat.rawTail = Number(value);
-          renderSession();
-          toast("Применяется к следующей компакции");
-        },
-      ),
-      "Сколько последних turn-ов не сжимать.",
-    ),
-  );
-
-  const files = document.createElement("div");
-  files.className = "session-files";
-  const heading = document.createElement("h4");
-  heading.textContent = "Доступ к файлам";
-  files.append(heading);
-  files.append(sessionRow("Workspace", `${chat.cwd} · read/write`));
-  for (const [index, root] of chat.roots.entries()) {
-    const row = document.createElement("div");
-    row.className = "root-row";
-    const path = document.createElement("span");
-    path.textContent = root.path;
-    const mode = selectControl(
-      [
-        ["read", "read"],
-        ["write", "read/write"],
-      ],
-      root.mode,
-      (value) => {
-        if (value === "write" && root.mode === "read") {
-          requestApproval(`выдать write на ${root.path}`, () => {
-            root.mode = "write";
-          });
-          return;
-        }
-        root.mode = value;
-        renderSession();
-      },
-    );
-    const remove = document.createElement("button");
-    remove.type = "button";
-    remove.className = "icon";
-    remove.textContent = "×";
-    remove.setAttribute("aria-label", `Убрать ${root.path}`);
-    remove.addEventListener("click", () => {
-      chat.roots.splice(index, 1);
-      renderSession();
-      toast("Доступ отозван сразу");
-    });
-    row.append(path, mode, remove);
-    files.append(row);
-  }
-  const addRoot = document.createElement("button");
-  addRoot.type = "button";
-  addRoot.className = "ghost";
-  addRoot.textContent = "+ Добавить папку";
-  addRoot.addEventListener("click", () => {
-    const candidate = "~/Downloads/export";
-    if (chat.roots.some((root) => root.path === candidate)) {
-      toast("Эта папка уже добавлена", "bad");
+  titleInput.id = "session-title";
+  titleInput.placeholder = "Название разговора";
+  titleInput.value = state.titleDraft;
+  const applyButton = document.createElement("button");
+  applyButton.type = "button";
+  applyButton.id = "session-apply";
+  applyButton.className = "chip";
+  applyButton.textContent = "Применить";
+  const syncApply = () => {
+    const value = titleInput.value.trim();
+    applyButton.disabled = value === "" || value === appliedTitle.trim();
+  };
+  const commitTitle = () => {
+    const value = titleInput.value.trim();
+    if (!value) {
+      toast("Название не может быть пустым", "bad");
       return;
     }
-    requestApproval(`добавить root ${candidate} (read/write)`, () => {
-      chat.roots.push({ path: candidate, mode: "write" });
-    });
+    state.titleDraft = value;
+    if (isSetup) {
+      state.pending.title = value;
+      state.pending.titleDraft = value;
+      syncChrome();
+    } else {
+      chat.title = value;
+      renderChatList();
+      syncChrome();
+    }
+    toast("Название применено");
+    renderSession();
+  };
+  titleInput.addEventListener("input", () => {
+    state.titleDraft = titleInput.value;
+    if (isSetup) state.pending.titleDraft = titleInput.value;
+    syncApply();
   });
-  files.append(addRoot);
-  const filesHint = document.createElement("p");
-  filesHint.className = "session-note";
-  filesHint.textContent =
-    "Вне workspace — deny by default. Root действует только в этой сессии; новая сессия его не наследует.";
-  files.append(filesHint);
-  body.append(files);
+  titleInput.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter") return;
+    event.preventDefault();
+    commitTitle();
+  });
+  applyButton.addEventListener("click", commitTitle);
+  syncApply();
+  nameRow.append(titleInput, applyButton);
+  nameSection.append(nameRow);
+  body.append(nameSection);
 
-  const hint = document.createElement("p");
-  hint.className = "session-note";
-  hint.textContent = "История не переписывается: ветка — sibling turn, а не правка turn-а.";
-  body.append(hint);
+  // Неизменяемые параметры
+  const fixedSection = document.createElement("section");
+  fixedSection.className = "param-section";
+  fixedSection.append(sectionHeading("Неизменяемые параметры"));
+  if (isSetup) {
+    const role = selectControl(
+      [
+        ["assistant", "assistant"],
+        ["developer", "developer"],
+        ["researcher", "researcher"],
+      ],
+      state.pending.role,
+      (value) => {
+        state.pending.role = value;
+      },
+    );
+    role.id = "session-role";
+    fixedSection.append(paramRow("Роль", role));
+
+    const cwdRow = document.createElement("div");
+    cwdRow.className = "dir-row";
+    const cwd = document.createElement("input");
+    cwd.id = "session-cwd";
+    cwd.value = state.pending.cwd;
+    cwd.addEventListener("input", () => {
+      state.pending.cwd = cwd.value;
+    });
+    const pick = document.createElement("button");
+    pick.type = "button";
+    pick.id = "session-pick";
+    pick.className = "icon";
+    pick.textContent = "…";
+    pick.title = "Выбрать каталог";
+    pick.addEventListener("click", () => void pickDirectory());
+    cwdRow.append(cwd, pick);
+    fixedSection.append(paramRow("Каталог", cwdRow));
+  } else {
+    fixedSection.append(paramRow("Роль", chat.role, { readonly: true }));
+    fixedSection.append(paramRow("Каталог", chat.cwd, { readonly: true }));
+  }
+  const fixedNote = document.createElement("p");
+  fixedNote.className = "session-note";
+  fixedNote.textContent = "Роль и каталог фиксируются после первого сообщения.";
+  fixedSection.append(fixedNote);
+  body.append(fixedSection);
+
+  // Изменяемые параметры
+  const mutableSection = document.createElement("section");
+  mutableSection.className = "param-section";
+  mutableSection.append(sectionHeading("Изменяемые параметры"));
+  const context = selectControl(
+    [
+      ["dynamic", "динамика — выжимки"],
+      ["static", "статика — как есть"],
+    ],
+    isSetup ? state.pending.context : chat.contextMode,
+    (value) => {
+      if (isSetup) {
+        state.pending.context = value;
+        return;
+      }
+      chat.contextMode = value;
+      syncChrome();
+    },
+  );
+  context.id = "session-context";
+  context.title = "Применяется к будущим ходам";
+  mutableSection.append(paramRow("Контекст", context));
+
+  const depth = selectControl(
+    ["0", "1", "2", "3"].map((value) => [value, value]),
+    String(isSetup ? state.pending.depth : chat.depth),
+    (value) => {
+      if (isSetup) {
+        state.pending.depth = value;
+        return;
+      }
+      const next = Number(value);
+      if (next > chat.depth) {
+        requestApproval(`глубина ${chat.depth} → ${next}`, () => {
+          chat.depth = next;
+        });
+        return;
+      }
+      chat.depth = next;
+      renderSession();
+      syncChrome();
+    },
+  );
+  depth.id = "session-depth";
+  depth.title = isSetup ? "Применяется к новому разговору" : "Вверх — approval, вниз — сразу";
+  mutableSection.append(paramRow("Глубина", depth));
+
+  if (!isSetup) {
+    for (const [index, root] of chat.roots.entries()) {
+      const wrap = document.createElement("div");
+      wrap.className = "root-control";
+      const path = document.createElement("span");
+      path.textContent = root.path;
+      path.title = root.path;
+      const mode = selectControl(
+        [
+          ["read", "read"],
+          ["write", "read/write"],
+        ],
+        root.mode,
+        (value) => {
+          if (value === "write" && root.mode === "read") {
+            requestApproval(`выдать write на ${root.path}`, () => {
+              root.mode = "write";
+            });
+            return;
+          }
+          root.mode = value;
+          renderSession();
+        },
+      );
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "icon";
+      remove.textContent = "×";
+      remove.setAttribute("aria-label", `Убрать ${root.path}`);
+      remove.addEventListener("click", () => {
+        chat.roots.splice(index, 1);
+        renderSession();
+        toast("Доступ отозван сразу");
+      });
+      wrap.append(path, mode, remove);
+      mutableSection.append(paramRow("Root", wrap));
+    }
+
+    const addRoot = document.createElement("button");
+    addRoot.type = "button";
+    addRoot.className = "ghost add-root";
+    addRoot.textContent = "+ Добавить папку";
+    addRoot.addEventListener("click", () => {
+      const candidate = "~/Downloads/export";
+      if (chat.roots.some((root) => root.path === candidate)) {
+        toast("Эта папка уже добавлена", "bad");
+        return;
+      }
+      requestApproval(`добавить root ${candidate} (read/write)`, () => {
+        chat.roots.push({ path: candidate, mode: "write" });
+      });
+    });
+    mutableSection.append(addRoot);
+  }
+
+  const futureNote = document.createElement("p");
+  futureNote.className = "session-note";
+  futureNote.textContent = "Контекст и глубина применяются к будущим ходам; root действует только в этой сессии.";
+  mutableSection.append(futureNote);
+  body.append(mutableSection);
 }
 
 /* ---------- archive ---------- */
@@ -1291,10 +1638,10 @@ function openArchive() {
 function summaryEntities() {
   return state.summaries.map((summary) => ({
     id: summary.id,
-    kind: "summary",
+    kind: summary.kind || "summary",
     title: summary.title,
     text: summary.text,
-    meta: `summary · ${summary.sourceTitle} · ${messageCount(summary.turns.length)}`,
+    meta: `${summary.kind || "summary"} · ${summary.sourceTitle} · ${messageCount(summary.turns.length)}`,
     role: summary.author,
     created: new Date(summary.createdAt).toLocaleDateString("ru-RU", { day: "numeric", month: "short" }),
     summary,
@@ -1357,7 +1704,7 @@ function openInspector(entity) {
     ["id", entity.id],
     ["text", entity.text],
   ];
-  if (entity.kind === "summary") {
+  if (entity.summary) {
     rows.splice(4, 0, ["source", entity.summary.sourceTitle], ["turns", entity.summary.turns.join(", ")]);
   }
   for (const [key, value] of rows) {
@@ -1379,22 +1726,24 @@ function openInspector(entity) {
   }
   if (entity.kind === "summary") {
     const chat = currentChat();
-    const attach = document.createElement("button");
-    attach.type = "button";
-    attach.className = "primary";
-    attach.textContent = chat ? `Прикрепить к «${chat.title}»` : "Прикрепить";
-    attach.disabled = !chat;
-    attach.addEventListener("click", () => {
-      if (!chat) return;
-      if (chat.attachments.includes(entity.summary.id)) {
-        toast("Выжимка уже прикреплена к этому разговору", "bad");
-        return;
-      }
-      chat.attachments.push(entity.summary.id);
-      renderThread(true);
-      toast(`Выжимка прикреплена к «${chat.title}»`);
-    });
-    body.append(attach);
+    if ((entity.summary.kind || "summary") === "summary") {
+      const attach = document.createElement("button");
+      attach.type = "button";
+      attach.className = "primary";
+      attach.textContent = chat ? `Прикрепить к «${chat.title}»` : "Прикрепить";
+      attach.disabled = !chat;
+      attach.addEventListener("click", () => {
+        if (!chat) return;
+        if (chat.attachments.includes(entity.summary.id)) {
+          toast("Выжимка уже прикреплена к этому разговору", "bad");
+          return;
+        }
+        chat.attachments.push(entity.summary.id);
+        renderThread(true);
+        toast(`Выжимка прикреплена к «${chat.title}»`);
+      });
+      body.append(attach);
+    }
   }
 }
 
@@ -1403,13 +1752,17 @@ function openInspector(entity) {
 async function pickDirectory() {
   if (window.hellen?.pickDirectory) {
     const chosen = await window.hellen.pickDirectory();
-    if (chosen) setupField("#new-cwd").value = chosen;
+    if (chosen) {
+      state.pending.cwd = chosen;
+      renderSession();
+    }
     return;
   }
   if (window.showDirectoryPicker) {
     try {
       const handle = await window.showDirectoryPicker();
-      setupField("#new-cwd").value = handle.name;
+      state.pending.cwd = handle.name;
+      renderSession();
       toast("Браузер отдаёт только имя папки; полный путь появится в приложении");
       return;
     } catch {
@@ -1430,6 +1783,24 @@ function bind() {
   $("#close-inspector").addEventListener("click", () => {
     $("#inspector").hidden = true;
   });
+  $("#attach-btn").addEventListener("click", (event) => {
+    event.stopPropagation();
+    if (state.attachMenu) {
+      closeAttachMenu();
+      return;
+    }
+    state.attachMenu = "root";
+    renderAttachMenu();
+  });
+  document.addEventListener("click", (event) => {
+    if (!state.attachMenu) return;
+    const path = event.composedPath();
+    const inside = path.some(
+      (node) => node instanceof Element && (node.id === "attach-menu" || node.id === "attach-btn"),
+    );
+    if (inside) return;
+    closeAttachMenu();
+  });
   $("#memory-btn").addEventListener("click", () => setSummaryMode(!state.summaryMode));
   $("#cancel-memory").addEventListener("click", () => setSummaryMode(false));
   $("#make-memory").addEventListener("click", createSummary);
@@ -1438,7 +1809,10 @@ function bind() {
     $("#ratio-value").textContent = `${$("#ratio").value}%`;
   });
   $("#send").addEventListener("click", sendMessage);
-  $("#input").addEventListener("input", saveDraft);
+  $("#input").addEventListener("input", () => {
+    saveDraft();
+    autosizeInput();
+  });
   $("#input").addEventListener("keydown", (event) => {
     if (event.key === "Enter" && !event.shiftKey) {
       event.preventDefault();
@@ -1461,11 +1835,6 @@ function bind() {
       }
     });
   }
-  for (const selector of ["#new-title", "#new-role", "#new-cwd", "#new-depth", "#new-context"]) {
-    setupField(selector).addEventListener("input", syncPending);
-    setupField(selector).addEventListener("change", syncPending);
-  }
-  setupField("#pick-dir").addEventListener("click", () => void pickDirectory());
 }
 
 bind();
