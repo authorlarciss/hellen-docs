@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Hellen · module map",
+    "title": "Hellen · карта модулей",
     "version": 1,
     "updated": "2026-12-13",
     "canvas": {
@@ -38,7 +38,7 @@
       "x": 80,
       "y": 80,
       "status": "scaffold",
-      "summary": "Electron shell: native window, tray, updater. Starts runtime sidecar; no core imports."
+      "summary": "Electron-оболочка: нативное окно, трей, updater. Запускает runtime sidecar; не импортирует ядро."
     },
     {
       "id": "runtime",
@@ -47,7 +47,7 @@
       "x": 360,
       "y": 80,
       "status": "mvp",
-      "summary": "One sidecar: starts agent, Agora and UI on 127.0.0.1:0; owns data dir; prints ready JSON."
+      "summary": "Один sidecar: запускает agent, Agora и UI на 127.0.0.1:0; владеет data dir; печатает ready JSON."
     },
     {
       "id": "ui",
@@ -56,7 +56,7 @@
       "x": 650,
       "y": 80,
       "status": "mvp",
-      "summary": "HTML surface; proxies /api/v1 and /runtime/api/v1; no core imports."
+      "summary": "HTML-поверхность; проксирует /api/v1 и /runtime/api/v1; не импортирует ядро."
     },
     {
       "id": "alphabet",
@@ -65,7 +65,7 @@
       "x": 80,
       "y": 330,
       "status": "released",
-      "summary": "Address, Provenance, open Kind, Capability. Base vocabulary."
+      "summary": "Address, Provenance, открытый Kind, Capability. Базовый словарь."
     },
     {
       "id": "axis",
@@ -74,7 +74,7 @@
       "x": 310,
       "y": 330,
       "status": "released",
-      "summary": "Axes, facets, entities, queries. Text is a facet, not a scalar."
+      "summary": "Оси, фасеты, сущности, запросы. Текст — фасет, не скаляр."
     },
     {
       "id": "ledger",
@@ -83,7 +83,7 @@
       "x": 540,
       "y": 330,
       "status": "released",
-      "summary": "Append-only log: sessions, turns, branches, pins, summaries, lease."
+      "summary": "Append-only лог: сессии, turn-ы, ветки, пины, выжимки, lease."
     },
     {
       "id": "bridge",
@@ -92,7 +92,7 @@
       "x": 770,
       "y": 330,
       "status": "released",
-      "summary": "Only place that projects ledger turns into axis entities."
+      "summary": "Единственное место, где turn-ы ledger проецируются в сущности axis."
     },
     {
       "id": "agora",
@@ -101,7 +101,7 @@
       "x": 1000,
       "y": 330,
       "status": "released",
-      "summary": "Plugin registry, API v1, archive projection; readonly surface."
+      "summary": "Реестр плагинов, API v1, проекция архива; readonly-поверхность."
     },
     {
       "id": "agent",
@@ -110,7 +110,7 @@
       "x": 1230,
       "y": 330,
       "status": "released",
-      "summary": "Roles, policies, sessions, line/branches, context, summaries, approvals, tools."
+      "summary": "Роли, политики, сессии, линия/ветки, контекст, выжимки, approvals, tools."
     },
     {
       "id": "ledger_log",
@@ -119,7 +119,7 @@
       "x": 80,
       "y": 600,
       "status": "mvp",
-      "summary": "Durable JSONL: sessions, turns, pins, summaries, lease. Replayed into line(tip)."
+      "summary": "Durable JSONL: сессии, turn-ы, пины, выжимки, lease. Воспроизводится в line(tip)."
     },
     {
       "id": "model_store",
@@ -128,7 +128,7 @@
       "x": 310,
       "y": 600,
       "status": "mvp",
-      "summary": "Roles, policies, context settings, approvals, summaries, usage."
+      "summary": "Роли, политики, настройки контекста, approvals, выжимки, usage."
     },
     {
       "id": "summary_archive",
@@ -137,7 +137,7 @@
       "x": 540,
       "y": 600,
       "status": "planned",
-      "summary": "Manual SummaryArtifact: attachable to any dialog; never replaces messages."
+      "summary": "Ручной SummaryArtifact: прикрепляется к любому диалогу; никогда не заменяет сообщения."
     },
     {
       "id": "workspace",
@@ -146,7 +146,7 @@
       "x": 770,
       "y": 600,
       "status": "concept",
-      "summary": "External code directory. Not imported; tool access via permissions and write-roots."
+      "summary": "Внешний каталог кода. Не импортируется; доступ инструментов через permissions и write-roots."
     },
     {
       "id": "tools",
@@ -155,7 +155,7 @@
       "x": 1000,
       "y": 600,
       "status": "planned",
-      "summary": "hellen.tool ABI + MCP adapter. Approval, scopes, audit; built-ins share ABI."
+      "summary": "ABI hellen.tool + MCP-адаптер. Approval, scopes, audit; встроенные tools используют тот же ABI."
     },
     {
       "id": "model",
@@ -164,7 +164,7 @@
       "x": 1230,
       "y": 600,
       "status": "mvp",
-      "summary": "OpenAI-compatible or DeepSeek endpoint via HttpResponder. safety_check is provider-specific."
+      "summary": "OpenAI-совместимый или DeepSeek endpoint через HttpResponder. safety_check — провайдер-специфичное поле."
     },
     {
       "id": "plugins",
@@ -173,7 +173,7 @@
       "x": 1460,
       "y": 600,
       "status": "mvp",
-      "summary": "provider/storage/source/analyzer entry points; requires_contract; fail-closed."
+      "summary": "Entry points provider/storage/source/analyzer; requires_contract; fail-closed."
     },
     {
       "id": "omicron",
@@ -182,7 +182,7 @@
       "x": 80,
       "y": 830,
       "status": "dev",
-      "summary": "Generator/check for new projects. Not part of the runtime product."
+      "summary": "Генератор/check для новых проектов. Не часть runtime-продукта."
     }
   ],
   "edges": [
@@ -191,8 +191,8 @@
       "from": "desk",
       "to": "runtime",
       "kind": "spawn",
-      "label": "spawn / ready URL",
-      "description": "Desk starts runtime as a sidecar and loads the returned loopback URL."
+      "label": "запуск / ready URL",
+      "description": "Desk запускает runtime как sidecar и загружает полученный loopback URL."
     },
     {
       "id": "runtime-agent",
@@ -200,7 +200,7 @@
       "to": "agent",
       "kind": "http",
       "label": "loopback HTTP",
-      "description": "Runtime hosts agent HTTP API, UI, and Agora in one process."
+      "description": "Runtime хостит HTTP API агента, UI и Agora в одном процессе."
     },
     {
       "id": "runtime-agora",
@@ -208,31 +208,31 @@
       "to": "agora",
       "kind": "http",
       "label": "loopback HTTP",
-      "description": "Runtime hosts Agora HTTP API for archive/search."
+      "description": "Runtime хостит HTTP API Agora для архива/поиска."
     },
     {
       "id": "runtime-ui",
       "from": "runtime",
       "to": "ui",
       "kind": "http",
-      "label": "serves UI",
-      "description": "Runtime serves UI assets and wires proxy URLs/token."
+      "label": "отдаёт UI",
+      "description": "Runtime отдаёт статику UI и прокидывает URL/токен."
     },
     {
       "id": "ui-agent",
       "from": "ui",
       "to": "agent",
       "kind": "http",
-      "label": "proxy /runtime",
-      "description": "UI proxies chat/session calls from browser to agent; token never reaches browser."
+      "label": "прокси /runtime",
+      "description": "UI проксирует chat/session-вызовы из браузера в агент; токен не попадает в браузер."
     },
     {
       "id": "ui-agora",
       "from": "ui",
       "to": "agora",
       "kind": "http",
-      "label": "proxy /api/v1",
-      "description": "UI proxies readonly archive/search calls to Agora."
+      "label": "прокси /api/v1",
+      "description": "UI проксирует readonly-архив/поиск в Agora."
     },
     {
       "id": "agent-alphabet",
@@ -240,7 +240,7 @@
       "to": "alphabet",
       "kind": "contract",
       "label": "contracts/alpha",
-      "description": "Agent uses Address, Provenance, Kind, Capability."
+      "description": "Агент использует Address, Provenance, Kind, Capability."
     },
     {
       "id": "agent-axis",
@@ -248,7 +248,7 @@
       "to": "axis",
       "kind": "contract",
       "label": "contracts/alpha",
-      "description": "Agent stores roles/policies/context/summaries as entities."
+      "description": "Агент хранит роли/политики/контекст/выжимки как сущности."
     },
     {
       "id": "agent-ledger",
@@ -256,47 +256,47 @@
       "to": "ledger",
       "kind": "contract",
       "label": "contracts/alpha",
-      "description": "Agent appends turns, pins, dyn summaries; reads line(tip)."
+      "description": "Агент добавляет turn-ы, пины, dyn-выжимки; читает line(tip)."
     },
     {
       "id": "agent-ledger-log",
       "from": "agent",
       "to": "ledger_log",
       "kind": "data",
-      "label": "append / read",
-      "description": "Session turns and summaries are persisted append-only."
+      "label": "запись / чтение",
+      "description": "Turn-ы и выжимки сессии сохраняются append-only."
     },
     {
       "id": "agent-model-store",
       "from": "agent",
       "to": "model_store",
       "kind": "data",
-      "label": "read / write",
-      "description": "Roles, policies, context settings and approvals live in the model store."
+      "label": "чтение / запись",
+      "description": "Роли, политики, настройки контекста и approvals живут в model store."
     },
     {
       "id": "agent-model",
       "from": "agent",
       "to": "model",
       "kind": "external",
-      "label": "responder HTTP",
-      "description": "Chat/summarizer calls go through IResponder to the model endpoint."
+      "label": "HTTP responder",
+      "description": "Chat/summarizer-вызовы идут через IResponder к endpoint модели."
     },
     {
       "id": "agent-tools",
       "from": "agent",
       "to": "tools",
       "kind": "plugin",
-      "label": "tool registry",
-      "description": "Agent discovers hellen.tool plugins/MCP, applies policy and approval, records tool_call."
+      "label": "реестр инструментов",
+      "description": "Агент обнаруживает hellen.tool/MCP, применяет policy и approval, пишет tool_call."
     },
     {
       "id": "agent-workspace",
       "from": "agent",
       "to": "workspace",
       "kind": "external",
-      "label": "fs tools",
-      "description": "Tools read/write workspace only within allowed roots; outside requires per-session grant."
+      "label": "ФС-инструменты",
+      "description": "Инструменты читают/пишут workspace только в разрешённых roots; вне — per-session grant."
     },
     {
       "id": "axis-alphabet",
@@ -304,7 +304,7 @@
       "to": "alphabet",
       "kind": "contract",
       "label": "contracts/alpha",
-      "description": "Axis entities use Address/Provenance/Kind/Capability."
+      "description": "Сущности axis используют Address/Provenance/Kind/Capability."
     },
     {
       "id": "ledger-alphabet",
@@ -312,7 +312,7 @@
       "to": "alphabet",
       "kind": "contract",
       "label": "contracts/alpha",
-      "description": "Turns and sessions carry address/provenance."
+      "description": "Turn-ы и сессии несут address/provenance."
     },
     {
       "id": "bridge-alphabet",
@@ -320,7 +320,7 @@
       "to": "alphabet",
       "kind": "contract",
       "label": "contracts/alpha",
-      "description": "Bridge keeps address/provenance across projection."
+      "description": "Bridge сохраняет address/provenance при проекции."
     },
     {
       "id": "bridge-axis",
@@ -328,7 +328,7 @@
       "to": "axis",
       "kind": "contract",
       "label": "contracts/alpha",
-      "description": "Bridge creates axis entities and facets."
+      "description": "Bridge создаёт сущности axis и фасеты."
     },
     {
       "id": "bridge-ledger",
@@ -336,7 +336,7 @@
       "to": "ledger",
       "kind": "contract",
       "label": "contracts/alpha",
-      "description": "Bridge reads ledger turns; it is the only ledger→axis seam."
+      "description": "Bridge читает turn-ы ledger; единственный шов ledger→axis."
     },
     {
       "id": "agora-axis",
@@ -344,7 +344,7 @@
       "to": "axis",
       "kind": "contract",
       "label": "contracts/alpha",
-      "description": "Agora exposes axis entities through its API."
+      "description": "Agora отдаёт сущности axis через свой API."
     },
     {
       "id": "agora-bridge",
@@ -352,7 +352,7 @@
       "to": "bridge",
       "kind": "contract",
       "label": "contracts/beta",
-      "description": "Built-in ledger provider is assembled through bridge."
+      "description": "Встроенный ledger-провайдер собирается через bridge."
     },
     {
       "id": "agora-plugins",
@@ -360,39 +360,39 @@
       "to": "plugins",
       "kind": "plugin",
       "label": "entry points",
-      "description": "Agora discovers provider/storage/source/analyzer plugins and checks contracts."
+      "description": "Agora обнаруживает provider/storage/source/analyzer-плагины и проверяет контракты."
     },
     {
       "id": "ledger-log",
       "from": "ledger",
       "to": "ledger_log",
       "kind": "data",
-      "label": "persist",
-      "description": "Ledger owns append-only session log and lease."
+      "label": "персистентность",
+      "description": "Ledger владеет append-only логом сессии и lease."
     },
     {
       "id": "summary-agent",
       "from": "summary_archive",
       "to": "agent",
       "kind": "data",
-      "label": "attach / read",
-      "description": "Manual summaries can be attached as external context; they never replace turns."
+      "label": "прикрепление / чтение",
+      "description": "Ручные выжимки прикрепляются как внешний контекст; turn-ы не заменяют."
     },
     {
       "id": "runtime-ledger-log",
       "from": "runtime",
       "to": "ledger_log",
       "kind": "data",
-      "label": "data dir",
-      "description": "Runtime chooses XDG data dir and passes ledger root to agent/Agora."
+      "label": "каталог данных",
+      "description": "Runtime выбирает XDG data dir и передаёт ledger root агенту/Agora."
     },
     {
       "id": "runtime-model-store",
       "from": "runtime",
       "to": "model_store",
       "kind": "data",
-      "label": "data dir",
-      "description": "Runtime chooses XDG data dir and passes model root to agent."
+      "label": "каталог данных",
+      "description": "Runtime выбирает XDG data dir и передаёт model root агенту."
     }
   ]
 }

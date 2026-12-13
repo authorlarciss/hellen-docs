@@ -114,7 +114,7 @@ function nodeElement(node) {
   strong.textContent = node.label;
   const kind = document.createElement("div");
   kind.className = "kind";
-  kind.textContent = node.group;
+  kind.textContent = state.data.groups[node.group]?.label || node.group;
   const summary = document.createElement("div");
   summary.className = "summary";
   summary.textContent = node.summary || "";
@@ -321,7 +321,7 @@ function renderDetails() {
     <div class="details-empty">
       <div class="big">H</div>
       <h2>Карта взаимодействия</h2>
-      <p>Выбери модуль или связь. Это edited-модель: правь <code>map.json</code>, обновляй страницу; layout можно скопировать обратно.</p>
+      <p>Выбери модуль или связь. Это редактируемая модель: правь <code>map.json</code>, обновляй страницу; layout можно скопировать обратно.</p>
     </div>`;
 }
 
