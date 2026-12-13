@@ -19,3 +19,8 @@
 11. high-fi только после утверждения потоков.
 
 `UI.md` — текущая реализация; `design/` — целевая модель.
+
+## Архитектура
+
+- [`architecture/`](architecture/README.md) — интерактивная карта модулей
+  (`map.json` + HTML); запуск `python dev_server.py --port 8093`.

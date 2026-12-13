@@ -1,0 +1,398 @@
+{
+  "meta": {
+    "title": "Hellen · module map",
+    "version": 1,
+    "updated": "2026-12-13",
+    "canvas": {
+      "width": 1700,
+      "height": 1000
+    }
+  },
+  "groups": {
+    "product": {
+      "label": "Продукт",
+      "color": "#74b9ff"
+    },
+    "core": {
+      "label": "Ядро",
+      "color": "#56d364"
+    },
+    "data": {
+      "label": "Данные",
+      "color": "#f2cc60"
+    },
+    "external": {
+      "label": "Внешнее",
+      "color": "#ff9f43"
+    },
+    "dev": {
+      "label": "Dev",
+      "color": "#b794f6"
+    }
+  },
+  "nodes": [
+    {
+      "id": "desk",
+      "label": "hellen-desk",
+      "group": "product",
+      "x": 80,
+      "y": 80,
+      "status": "scaffold",
+      "summary": "Electron shell: native window, tray, updater. Starts runtime sidecar; no core imports."
+    },
+    {
+      "id": "runtime",
+      "label": "hellen-runtime",
+      "group": "product",
+      "x": 360,
+      "y": 80,
+      "status": "mvp",
+      "summary": "One sidecar: starts agent, Agora and UI on 127.0.0.1:0; owns data dir; prints ready JSON."
+    },
+    {
+      "id": "ui",
+      "label": "hellen-ui",
+      "group": "product",
+      "x": 650,
+      "y": 80,
+      "status": "mvp",
+      "summary": "HTML surface; proxies /api/v1 and /runtime/api/v1; no core imports."
+    },
+    {
+      "id": "alphabet",
+      "label": "hellen-alphabet",
+      "group": "core",
+      "x": 80,
+      "y": 330,
+      "status": "released",
+      "summary": "Address, Provenance, open Kind, Capability. Base vocabulary."
+    },
+    {
+      "id": "axis",
+      "label": "hellen-axis",
+      "group": "core",
+      "x": 310,
+      "y": 330,
+      "status": "released",
+      "summary": "Axes, facets, entities, queries. Text is a facet, not a scalar."
+    },
+    {
+      "id": "ledger",
+      "label": "hellen-ledger",
+      "group": "core",
+      "x": 540,
+      "y": 330,
+      "status": "released",
+      "summary": "Append-only log: sessions, turns, branches, pins, summaries, lease."
+    },
+    {
+      "id": "bridge",
+      "label": "hellen-bridge",
+      "group": "core",
+      "x": 770,
+      "y": 330,
+      "status": "released",
+      "summary": "Only place that projects ledger turns into axis entities."
+    },
+    {
+      "id": "agora",
+      "label": "hellen-agora",
+      "group": "core",
+      "x": 1000,
+      "y": 330,
+      "status": "released",
+      "summary": "Plugin registry, API v1, archive projection; readonly surface."
+    },
+    {
+      "id": "agent",
+      "label": "hellen-agent",
+      "group": "core",
+      "x": 1230,
+      "y": 330,
+      "status": "released",
+      "summary": "Roles, policies, sessions, line/branches, context, summaries, approvals, tools."
+    },
+    {
+      "id": "ledger_log",
+      "label": "Ledger log",
+      "group": "data",
+      "x": 80,
+      "y": 600,
+      "status": "mvp",
+      "summary": "Durable JSONL: sessions, turns, pins, summaries, lease. Replayed into line(tip)."
+    },
+    {
+      "id": "model_store",
+      "label": "Model store",
+      "group": "data",
+      "x": 310,
+      "y": 600,
+      "status": "mvp",
+      "summary": "Roles, policies, context settings, approvals, summaries, usage."
+    },
+    {
+      "id": "summary_archive",
+      "label": "Summary archive",
+      "group": "data",
+      "x": 540,
+      "y": 600,
+      "status": "planned",
+      "summary": "Manual SummaryArtifact: attachable to any dialog; never replaces messages."
+    },
+    {
+      "id": "workspace",
+      "label": "Workspace",
+      "group": "external",
+      "x": 770,
+      "y": 600,
+      "status": "concept",
+      "summary": "External code directory. Not imported; tool access via permissions and write-roots."
+    },
+    {
+      "id": "tools",
+      "label": "Tools / MCP",
+      "group": "external",
+      "x": 1000,
+      "y": 600,
+      "status": "planned",
+      "summary": "hellen.tool ABI + MCP adapter. Approval, scopes, audit; built-ins share ABI."
+    },
+    {
+      "id": "model",
+      "label": "Model provider",
+      "group": "external",
+      "x": 1230,
+      "y": 600,
+      "status": "mvp",
+      "summary": "OpenAI-compatible or DeepSeek endpoint via HttpResponder. safety_check is provider-specific."
+    },
+    {
+      "id": "plugins",
+      "label": "Plugins",
+      "group": "external",
+      "x": 1460,
+      "y": 600,
+      "status": "mvp",
+      "summary": "provider/storage/source/analyzer entry points; requires_contract; fail-closed."
+    },
+    {
+      "id": "omicron",
+      "label": "hellen-omicron",
+      "group": "dev",
+      "x": 80,
+      "y": 830,
+      "status": "dev",
+      "summary": "Generator/check for new projects. Not part of the runtime product."
+    }
+  ],
+  "edges": [
+    {
+      "id": "desk-runtime",
+      "from": "desk",
+      "to": "runtime",
+      "kind": "spawn",
+      "label": "spawn / ready URL",
+      "description": "Desk starts runtime as a sidecar and loads the returned loopback URL."
+    },
+    {
+      "id": "runtime-agent",
+      "from": "runtime",
+      "to": "agent",
+      "kind": "http",
+      "label": "loopback HTTP",
+      "description": "Runtime hosts agent HTTP API, UI, and Agora in one process."
+    },
+    {
+      "id": "runtime-agora",
+      "from": "runtime",
+      "to": "agora",
+      "kind": "http",
+      "label": "loopback HTTP",
+      "description": "Runtime hosts Agora HTTP API for archive/search."
+    },
+    {
+      "id": "runtime-ui",
+      "from": "runtime",
+      "to": "ui",
+      "kind": "http",
+      "label": "serves UI",
+      "description": "Runtime serves UI assets and wires proxy URLs/token."
+    },
+    {
+      "id": "ui-agent",
+      "from": "ui",
+      "to": "agent",
+      "kind": "http",
+      "label": "proxy /runtime",
+      "description": "UI proxies chat/session calls from browser to agent; token never reaches browser."
+    },
+    {
+      "id": "ui-agora",
+      "from": "ui",
+      "to": "agora",
+      "kind": "http",
+      "label": "proxy /api/v1",
+      "description": "UI proxies readonly archive/search calls to Agora."
+    },
+    {
+      "id": "agent-alphabet",
+      "from": "agent",
+      "to": "alphabet",
+      "kind": "contract",
+      "label": "contracts/alpha",
+      "description": "Agent uses Address, Provenance, Kind, Capability."
+    },
+    {
+      "id": "agent-axis",
+      "from": "agent",
+      "to": "axis",
+      "kind": "contract",
+      "label": "contracts/alpha",
+      "description": "Agent stores roles/policies/context/summaries as entities."
+    },
+    {
+      "id": "agent-ledger",
+      "from": "agent",
+      "to": "ledger",
+      "kind": "contract",
+      "label": "contracts/alpha",
+      "description": "Agent appends turns, pins, dyn summaries; reads line(tip)."
+    },
+    {
+      "id": "agent-ledger-log",
+      "from": "agent",
+      "to": "ledger_log",
+      "kind": "data",
+      "label": "append / read",
+      "description": "Session turns and summaries are persisted append-only."
+    },
+    {
+      "id": "agent-model-store",
+      "from": "agent",
+      "to": "model_store",
+      "kind": "data",
+      "label": "read / write",
+      "description": "Roles, policies, context settings and approvals live in the model store."
+    },
+    {
+      "id": "agent-model",
+      "from": "agent",
+      "to": "model",
+      "kind": "external",
+      "label": "responder HTTP",
+      "description": "Chat/summarizer calls go through IResponder to the model endpoint."
+    },
+    {
+      "id": "agent-tools",
+      "from": "agent",
+      "to": "tools",
+      "kind": "plugin",
+      "label": "tool registry",
+      "description": "Agent discovers hellen.tool plugins/MCP, applies policy and approval, records tool_call."
+    },
+    {
+      "id": "agent-workspace",
+      "from": "agent",
+      "to": "workspace",
+      "kind": "external",
+      "label": "fs tools",
+      "description": "Tools read/write workspace only within allowed roots; outside requires per-session grant."
+    },
+    {
+      "id": "axis-alphabet",
+      "from": "axis",
+      "to": "alphabet",
+      "kind": "contract",
+      "label": "contracts/alpha",
+      "description": "Axis entities use Address/Provenance/Kind/Capability."
+    },
+    {
+      "id": "ledger-alphabet",
+      "from": "ledger",
+      "to": "alphabet",
+      "kind": "contract",
+      "label": "contracts/alpha",
+      "description": "Turns and sessions carry address/provenance."
+    },
+    {
+      "id": "bridge-alphabet",
+      "from": "bridge",
+      "to": "alphabet",
+      "kind": "contract",
+      "label": "contracts/alpha",
+      "description": "Bridge keeps address/provenance across projection."
+    },
+    {
+      "id": "bridge-axis",
+      "from": "bridge",
+      "to": "axis",
+      "kind": "contract",
+      "label": "contracts/alpha",
+      "description": "Bridge creates axis entities and facets."
+    },
+    {
+      "id": "bridge-ledger",
+      "from": "bridge",
+      "to": "ledger",
+      "kind": "contract",
+      "label": "contracts/alpha",
+      "description": "Bridge reads ledger turns; it is the only ledger→axis seam."
+    },
+    {
+      "id": "agora-axis",
+      "from": "agora",
+      "to": "axis",
+      "kind": "contract",
+      "label": "contracts/alpha",
+      "description": "Agora exposes axis entities through its API."
+    },
+    {
+      "id": "agora-bridge",
+      "from": "agora",
+      "to": "bridge",
+      "kind": "contract",
+      "label": "contracts/beta",
+      "description": "Built-in ledger provider is assembled through bridge."
+    },
+    {
+      "id": "agora-plugins",
+      "from": "agora",
+      "to": "plugins",
+      "kind": "plugin",
+      "label": "entry points",
+      "description": "Agora discovers provider/storage/source/analyzer plugins and checks contracts."
+    },
+    {
+      "id": "ledger-log",
+      "from": "ledger",
+      "to": "ledger_log",
+      "kind": "data",
+      "label": "persist",
+      "description": "Ledger owns append-only session log and lease."
+    },
+    {
+      "id": "summary-agent",
+      "from": "summary_archive",
+      "to": "agent",
+      "kind": "data",
+      "label": "attach / read",
+      "description": "Manual summaries can be attached as external context; they never replace turns."
+    },
+    {
+      "id": "runtime-ledger-log",
+      "from": "runtime",
+      "to": "ledger_log",
+      "kind": "data",
+      "label": "data dir",
+      "description": "Runtime chooses XDG data dir and passes ledger root to agent/Agora."
+    },
+    {
+      "id": "runtime-model-store",
+      "from": "runtime",
+      "to": "model_store",
+      "kind": "data",
+      "label": "data dir",
+      "description": "Runtime chooses XDG data dir and passes model root to agent."
+    }
+  ]
+}
