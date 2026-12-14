@@ -1,145 +1,140 @@
 # Текущие вопросы и решения
 
-Живая заметка по ходу проектирования. Новые решения добавляем в «Решения»,
-открытые вопросы — в «Вопросы». Не переписываем историю, только дополняем.
-
+Живая заметка. Каноническая архитектура — `design/ARCHITECTURE.md`.
 Обновлено: 2026-12-14.
 
 ## Решения
 
-### Клиенты и runtime: один runtime — много клиентов
+### Четыре кластера
 
-- `hellen-runtime` — **headless-сервис** и единый API/источник истины:
-  сессии, история, ветки, права, архив, ledger/model.
-- `hellen-desk` — десктопная оболочка: окно, трей, updater, хостит UI;
-  запускает runtime sidecar.
-- `hellen-ui` — клиентская HTML-поверхность (Агенты/Архив/Редактор);
-  работает только с runtime API, не импортирует ядро.
-- `hellen-tg-*`, mobile, другие OS — отдельные клиенты к тому же runtime.
-- Клиенты тонкие: не держат ledger, не дублируют историю; вся запись через
-  runtime.
+1. **Объекты:** alphabet, axis, storage.
+2. **Архив:** agora (archive engine), archive.type*.
+3. **Агент:** hellen-agent, hellen.model*, hellen.tool*, workspace.
+4. **Клиенты/runtime:** runtime, desk/desk-ui, tg-bot/tg-ui, mobile.
 
-### Desktop/UI
+### Runtime и клиенты
 
-- Целевая схема: runtime headless; UI-бандл у desk; UI → runtime API.
-- Текущая реализация: runtime отдаёт статику UI, desk открывает URL.
-  Это deployment-деталь, не архитектурная зависимость.
-- `desk → ui` (hosts/loads), `ui → runtime` (HTTP+SSE),
-  `desk → runtime` (spawn/ready URL).
+- один runtime + storage на устройство/хост;
+- runtime — независимый корень и единый API;
+- клиент запускает runtime только в native bundle;
+- desktop: `desk ↔ desk-ui ↔ runtime`;
+- Telegram: `tg-bot ↔ tg-ui ↔ runtime`;
+- mobile: отдельный бандл или remote-клиент;
+- `runtime` находит handlers: `agora` — базовый archive handler,
+  `hellen-agent` — опциональный;
+- `runtime` не читает storage напрямую.
 
-### Сессии — archive.type: agent
+### Ядро объектов
 
-- Сессии не отдельный `agent.store`; это тип архива.
-- `archive.type: agent` описывает Session, Exchange, Step, ToolCall,
-  Approval, Pin, Summary, CompactionCheckpoint, связи и инварианты.
-- `archive.type: skills` — Skill, Bonus, Tree; тип архива может содержать
-  несколько object kinds и связей.
-- `hellen-agent` — runtime-обработчик, работает через typed API
-  `archive.type: agent`.
-- `agent.store` как публичный контракт не нужен; только внутренний adapter.
+- `alphabet` — словарь Address/Provenance/Kind/Capability;
+- `axis` — обработка объектов/фасетов/фильтров/сортировок;
+- `storage` — физическое хранилище: объекты, ревизии/CAS/lease,
+  append-only constraints; плагинов не знает;
+- `storage → axis → alphabet`.
 
-### ledger и archive engine
+### Agora = archive engine
 
-- `hellen-ledger` — **generic append-only event journal**: seq/time/id/rev,
-  lease, replay/audit; не знает Session/Turn.
-- `hellen-axis` — текущие queryable-объекты/фасеты.
-- `archive engine` — core-хост archive.type plugins; валидирует объекты/
-  связи, выполняет команды, import/export, пишет события в ledger.
-- `hellen-bridge` — проекция ledger/архива в axis/read model.
-- Payload события интерпретирует archive type; Session/Turn — объекты
-  `archive.type: agent`, а не типы ledger.
+- Agora — archive engine и хост `archive.type` плагинов;
+- принимает команды, валидирует объекты/связи, import/export, scopes;
+- зависит от storage;
+- не знает LLM и не импортирует `hellen-agent`;
+- старого read-only Agora-шлюза больше нет; read-only = scope клиента.
 
-### Core и plugins
+### Ledger и bridge удалены
 
-- **Core-core**: статический контракт через `psi/contracts`, точные версии;
-  замена требует переписывания зависимостей.
-- **Core-plugin**: динамический discovery по entry points; manifest
-  `requires_contract`; общий loader в core.
-- Core: alphabet, axis, archive engine, ledger, bridge, runtime.
-- Plugins: `hellen.archive.type`, `hellen.model`, `hellen.tool`,
-  source/export/storage/analyzer.
-- Плагин не заменяет core-модуль и не импортирует его внутренности.
+- `hellen-ledger` и `hellen-bridge` в целевой модели отсутствуют;
+- append-only — условие типа архива и актора;
+- ревизии/CAS/lease — storage;
+- `Turn` неизменяем;
+- агент: read session + append turn; не меняет настройки/старые turn-ы;
+- agent tool: edit других архивов по scope; в `archive.type.agent` только
+  append dynamic turns;
+- user: меняет название/настройки сессии/model profile; не перезаписывает
+  turn-ы;
+- проверка в archive engine/storage/типе, не в коде агента.
 
-### Отказ от Agora
+### Сессии = archive.type: agent
 
-- Agora не является core/runtime-слоем; не запускается в продукте.
-- Реестр плагинов → host-модули + общий loader.
-- read-only `/api/v1` → runtime API + scope `archive.read`.
-- проекция → bridge/archive engine.
-- внешний шлюз → runtime HTTP/ACP с auth/scopes.
-- `hellen-agora` — legacy-пакет совместимости; не часть bootstrap.
+- Session, Exchange, Turn, Step, ToolCall, Approval, Pin, Summary,
+  CompactionCheckpoint, ModelProfile, ProjectRef;
+- `archive.type` описывает набор object kinds, осей, связей, шаблонов,
+  views/projections; не выбирает физический backend;
+- `archive.type: agent` не импортирует `hellen-agent`;
+- `hellen-agent` зависит от agora и archive.type: agent;
+- один дистрибутив может содержать два entry point; без агента оба не
+  устанавливаются.
 
-### Модель как плагин
+### Модели
 
-- `hellen.model` — отдельный provider plugin: complete/stream/tools/usage/
-  tokenizer/context_window/max_output.
-- Provider-specific options (`safety_check`, reasoningEffort, cache) — в
-  provider, не в core.
-- Серверный `usage` приходит после ответа; для pre-send нужен локальный
-  `count_tokens` (или консервативная оценка + запас).
-- `context_window`/`max_output` берутся из provider metadata.
+- `hellen.model` — плагин поведения: complete/stream/tools/usage/tokenizer/
+  context_window/max_output + UI schema параметров;
+- `ModelProfile` — объект archive.type: agent: provider/model, параметры,
+  capability snapshot, `credential_ref`;
+- секреты — в keychain, не в архиве;
+- пользователь выбирает модель/параметры через runtime → hellen-agent
+  (capabilities/validation) → agora (user actor) → storage;
+- агент читает профиль, но не меняет его;
+- модель недоступна — fail closed.
 
-### Контекст: три зоны, exchange, static
+### Tools и workspace
 
-- окно = X:Y:Z; `b1=X` — жёлтое; `b2=X+Y` — красное; `Z` — резерв
-  последнего ответа;
-- дефолт **70:15:15**;
-- send: `context + prompt <= b2` и `+ max_output <= window`;
-- красное — только предупреждение и блокировка send, не модалка выбора;
-- компакция только пользователем; система сама не сжимает;
-- при сжатии `prefix:tail = X:Y` по текущему контексту; округление по
-  exchange; summary ≤70% prefix (сжатие ≥30%);
-- static: те же пороги, без per-pair dyn, без лимита числа компакций;
-- sealed prefix view-only; старые ветки не продолжаются;
-- `exchange = user message + все steps/tools/approvals + финальный ответ`;
-  UI-шаги считаются в контекст;
-- graceful stop: per-step guard, сигнал «без tools», `tool_choice=none`,
-  `budget_exhausted`, финальный ответ без молчаливой обрезки.
+- `hellen.tool(archive)` → agora API;
+- `hellen.tool(workspace)` → workspace roots;
+- workspace — внешний проект; в archive.type: agent хранится ProjectRef/
+  метаданные, а не копия кода и не `.lar/.dsh`;
+- внутренние заметки — объекты архива.
+
+### Контекст
+
+- окно X:Y:Z, дефолт 70:15:15; b1=X жёлтое, b2=X+Y красное, Z резерв;
+- send: `context + prompt <= b2` и `+max_output <= window`;
+- компакция только пользователем; система не сжимает;
+- `prefix:tail = X:Y` от текущего контекста; округление по exchange;
+- summary ≤70% prefix (сжатие ≥30%);
+- static: пороги работают, per-pair dyn нет, лимита компакций нет;
+- sealed prefix view-only;
+- exchange = user + все steps/tools/approvals + финальный ответ;
+- graceful stop: per-step guard, сигнал «без tools», tool_choice=none,
+  budget_exhausted, финальный ответ без молчаливой обрезки.
 
 ### Редактирование архива
 
-- Ручное редактирование — через runtime write API и доменный
-  `ArchiveService`/archive engine; Agora не участвует.
-- Агент — необязательный путь: tool `archive.update`/`note.update` вызывает
-  тот же сервис с policy/approval/audit.
-- `Turn` не редактируется; правка = ветка.
-- Заметки/метаданные — ревизии (`rev`, `updated_at`).
-- `SummaryArtifact` не мутируется: новая версия с `supersedes`.
-- `CompactionCheckpoint` не редактируется; только orphaned/не применять.
-- Импортированный источник immutable; правятся производные данные.
+- ручное редактирование — runtime write API → agora; Agora не read-only;
+- агент — опциональный путь через tool, тот же сервис/policy/audit;
+- Turn не редактируется; правка = ветка;
+- заметки/метаданные — ревизии;
+- SummaryArtifact не мутируется: новая версия с supersedes;
+- CompactionCheckpoint не редактируется;
+- импортированный источник immutable;
 - scopes `archive.read`/`archive.write`, audit `archive.edit`.
 
 ### Сценарии
 
-10 пользовательских сценариев — в `USE_CASES.md`: импорт книжного архива,
-просмотр/граф, редактор, агент-писатель, бот-персонаж, выжимка, плагин
-типа архива, экспорт datapack, жёлтая/красная границы.
+10 сценариев — в `USE_CASES.md`.
 
-### Медиа-боты
+### DSH
 
-- Фото/видео боты работают с коллекциями/артефактами через runtime/archive
-  API, не через ядро модели напрямую.
-- Редактор/ФС в них не обязательны; всё через scopes.
+- наблюдение: DSH сжал контекст ~750k → 160k (~75%);
+- auto-compaction у DSH есть; точный порог неизвестен.
 
 ## Открытые вопросы
 
-1. Static-рольплей и «помнить всё»: как сохранять события персонажа после
-   сжатия — заметки/память или большой контекст.
-2. Archive type ABI: manifest, schema, templates, importer/exporter, views,
-   metrics, версионирование.
-3. Template safety: без JS, но нужны условия/циклы/валидация.
-4. Skill tree export: формат datapack, статистика баланса, владелец схемы.
+1. static-память персонажа после сжатия.
+2. archive.type ABI: schema/templates/views/projections/versioning.
+3. Template safety без JS.
+4. Skill tree export/datapack.
 5. Права агента-писателя: tools/write-scopes/approvals.
-6. Боты: токены/scopes, identity между ботами, session mapping, remote/relay.
-7. Черновик при красном: локально/в сессии; поведение при смене ветки.
-8. Media storage: файлы/объектное хранилище/коллекции.
+6. Боты: токены/scopes/identity/session mapping/remote relay.
+7. Черновик при красном и смена ветки.
+8. Media/blob storage.
 9. Уведомления: SSE/polling/push.
-10. DSH auto-compaction: порог/механизм; наблюдение 750k→160k.
+10. Audit изменяемых настроек: ревизии storage или отдельная audit-таблица.
+11. Порог auto-compaction DSH.
 
 ## Следующие шаги
 
-- Зафиксировать/синхронизировать canonical docs (см. `design/README.md`).
-- Headless runtime + auth/scopes + session mapping.
-- Archive engine + archive.type: agent/notes.
+- Синхронизировать карту и legacy-доки с `ARCHITECTURE.md`.
+- Storage + archive.type: agent/notes.
+- Headless runtime + auth/scopes.
 - Summary/compaction, editor.
 - Первый бот `hellen-tg-agent`.

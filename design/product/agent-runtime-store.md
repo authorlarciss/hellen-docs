@@ -1,55 +1,47 @@
-# Agent runtime vs archive.type:agent
+# Agent runtime и archive.type: agent
 
-Ранее мы называли `agent.store` отдельным портом. После уточнения:
-**сессии — это тип архива**, а не отдельный store.
+Каноническая схема — `design/ARCHITECTURE.md`.
 
 ## Границы
 
-- **hellen-agent / agent.runtime** — цикл агента: model, tools, context
+- **hellen-agent / agent runtime** — цикл агента: model, tools, context
   assembly, approvals, compaction, wraps.
-- **archive.type: agent** — schema объектов: Session, Exchange, Step,
-  ToolCall, Pin, Summary, CompactionCheckpoint, связи и инварианты.
-- **archive engine** — валидация, команды, импорт/экспорт, работа с
-  объектами и связями.
-- **hellen-axis** — текущие объекты и фасеты.
-- **hellen-ledger** — generic append-only event journal.
-- **hellen.model** — LLM provider.
-- **hellen-agora** — legacy-пакет, не участвует в runtime.
+- **archive.type: agent** — schema объектов: Session, Exchange, Turn, Step,
+  Pin, Summary, CompactionCheckpoint, ModelProfile, ProjectRef; связи и
+  инварианты.
+- **agora** — archive engine: типы, команды, scopes.
+- **storage** — физическое хранилище; ревизии/CAS/lease/append-only.
+- **hellen.model** — LLM provider plugin.
+- **runtime** — единый API и менеджер обработчиков.
 
 ```text
 agent.runtime
   ├─ archive.type: agent   (typed session/turn API)
-  ├─ hellen.model
-  └─ tools
+  ├─ hellen.model          (plugin)
+  └─ hellen.tool           (plugin)
 
-archive engine
-  ├─ axis
-  ├─ ledger
-  └─ archive.type plugins
+agora → storage → axis → alphabet
 ```
 
-Runtime не пишет в ledger/axis напрямую: он вызывает archive API.
-Ledger не знает про Session/Turn; он пишет события, которые формирует
-archive engine/type.
+Runtime не пишет в storage напрямую: он вызывает archive API.
+`hellen-agent` не импортирует `archive.type.agent` как обратную
+зависимость: тип не знает про агент.
 
 ## `agent.store`?
 
-Если оставить это имя, то только как **внутренний адаптер** к
-`archive.type: agent`, а не как отдельный плагин/порт хранилища.
-Публичного контракта `hellen.agent.store` может не быть.
+Отдельного публичного контракта `hellen.agent.store` нет. Сессии — это
+объекты `archive.type: agent`. Если имя остаётся, только как внутренний
+adapter.
 
-## Роль ledger
+## Append-only
 
-Ledger — журнал событий всех archive types, а не хранилище сессий:
-
-- seq/time/id/rev;
-- append-only, lease, replay/audit;
-- payload события интерпретирует archive type;
-- Session/Turn — объекты типа `agent`, а не типы ledger.
+`ledger` отсутствует. `Turn` неизменяем; append-only обеспечивается
+типом/актором/storage. `hellen-agent` может только читать сессию и
+добавлять turn-ы.
 
 ## Плагины
 
-- `hellen.archive.type` — типы архива: agent, notes, video, skills;
+- `hellen.archive.type` — agent, notes, video, skills;
 - `hellen.model` — LLM provider;
 - `hellen.tool` — tools;
-- `hellen.provider` — legacy-группа Agora (не runtime).
+- `hellen.handler` — обработчики, которые находит runtime.

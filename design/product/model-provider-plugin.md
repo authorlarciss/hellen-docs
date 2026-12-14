@@ -19,8 +19,7 @@ runtime
 - `model` — вызов LLM, streaming, tools, usage, tokenizer, context metadata.
 - `http`-провайдер — только одна реализация `model`; `command`/echo —
   тестовые реализации.
-- `hellen.provider` (legacy Agora) — про архивные provider/storage, не про LLM;
-  не смешивать entry groups.
+- `hellen.provider` — legacy entry group старого Agora; не LLM и не runtime.
 
 ## Контракт `hellen.model`
 

@@ -1,16 +1,16 @@
 {
   "meta": {
-    "title": "Hellen · карта модулей",
-    "version": 2,
-    "updated": "2026-12-13",
+    "title": "Hellen · итоговая архитектура",
+    "version": 3,
+    "updated": "2026-12-14",
     "canvas": {
       "width": 1900,
-      "height": 1200
+      "height": 1100
     }
   },
   "groups": {
     "product": {
-      "label": "Продукт",
+      "label": "Клиенты и runtime",
       "color": "#74b9ff"
     },
     "core": {
@@ -21,21 +21,9 @@
       "label": "Плагины",
       "color": "#ff9f43"
     },
-    "data": {
-      "label": "Данные",
-      "color": "#f2cc60"
-    },
     "external": {
       "label": "Внешнее",
       "color": "#ff7b72"
-    },
-    "legacy": {
-      "label": "Legacy",
-      "color": "#7f8c9a"
-    },
-    "dev": {
-      "label": "Dev",
-      "color": "#b794f6"
     }
   },
   "nodes": [
@@ -44,263 +32,235 @@
       "label": "hellen-desk",
       "group": "product",
       "x": 80,
-      "y": 70,
+      "y": 60,
       "status": "scaffold",
-      "summary": "Electron-оболочка: нативное окно, трей, updater. Запускает runtime sidecar и хостит UI; не импортирует ядро."
+      "summary": "Нативный shell: окно/трей/updater; хостит desk-ui; запускает runtime только в native bundle."
+    },
+    {
+      "id": "desk_ui",
+      "label": "desk-ui",
+      "group": "product",
+      "x": 80,
+      "y": 210,
+      "status": "mvp",
+      "summary": "Desktop UI: Агенты/Архив/Редактор; говорит только с runtime API."
     },
     {
       "id": "runtime",
       "label": "hellen-runtime",
       "group": "product",
       "x": 380,
-      "y": 70,
+      "y": 60,
       "status": "mvp",
-      "summary": "Composition root: запускает agent runtime и archive engine; headless API для desktop/ботов/клиентов; выбирает data dir."
+      "summary": "Composition root и единый API: находит handlers (agora base, hellen-agent optional), auth/scopes, отдаёт capabilities клиентам."
     },
     {
-      "id": "ui",
-      "label": "hellen-ui",
+      "id": "tg_bot",
+      "label": "tg-bot",
       "group": "product",
-      "x": 80,
-      "y": 200,
-      "status": "mvp",
-      "summary": "Клиентская HTML-поверхность: Агенты/Архив/Редактор. Хостится desk; говорит только с runtime API; не импортирует ядро."
-    },
-    {
-      "id": "tg_bots",
-      "label": "hellen-tg-*",
-      "group": "product",
-      "x": 700,
-      "y": 70,
+      "x": 720,
+      "y": 60,
       "status": "planned",
-      "summary": "Отдельные боты по доменам; каждый подключается к одному runtime по HTTP/ACP со своими scopes."
+      "summary": "Telegram-транспорт: токен, команды, routing, session mapping."
+    },
+    {
+      "id": "tg_ui",
+      "label": "tg-ui",
+      "group": "product",
+      "x": 720,
+      "y": 210,
+      "status": "planned",
+      "summary": "Telegram UI-адаптер: capabilities, сообщения/кнопки/файлы; один runtime path."
+    },
+    {
+      "id": "mobile",
+      "label": "mobile-app",
+      "group": "product",
+      "x": 1040,
+      "y": 60,
+      "status": "planned",
+      "summary": "Mobile клиент: отдельный runtime+storage bundle или remote-клиент."
     },
     {
       "id": "alphabet",
       "label": "hellen-alphabet",
       "group": "core",
       "x": 80,
-      "y": 360,
+      "y": 420,
       "status": "released",
-      "summary": "Address, Provenance, открытый Kind, Capability. Базовый словарь."
+      "summary": "Address, Provenance, Kind, Capability; общий словарь storage/axis."
     },
     {
       "id": "axis",
       "label": "hellen-axis",
       "group": "core",
       "x": 310,
-      "y": 360,
+      "y": 420,
       "status": "released",
-      "summary": "Оси, фасеты, сущности, запросы. Текущая queryable-модель."
+      "summary": "Оси/фасеты/объекты, фильтры/сортировки. Не знает, как и где хранить."
     },
     {
-      "id": "ledger",
-      "label": "hellen-ledger",
+      "id": "storage",
+      "label": "hellen-storage",
       "group": "core",
       "x": 540,
-      "y": 360,
-      "status": "refactor",
-      "summary": "Generic append-only event journal: seq/lease/replay/audit. Не знает Session/Turn; payload от archive type."
-    },
-    {
-      "id": "bridge",
-      "label": "hellen-bridge",
-      "group": "core",
-      "x": 780,
-      "y": 470,
-      "status": "released",
-      "summary": "Проекция ledger/архива в axis/read model для query и внешних surface."
-    },
-    {
-      "id": "archive_engine",
-      "label": "archive engine",
-      "group": "core",
-      "x": 1000,
-      "y": 360,
+      "y": 420,
       "status": "planned",
-      "summary": "Ядро архива: регистрирует archive.type plugins, валидирует объекты/связи, команды, import/export."
+      "summary": "Физическое хранилище: объекты, ревизии/CAS/lease, append-only constraints; плагинов не знает."
+    },
+    {
+      "id": "agora",
+      "label": "agora / archive engine",
+      "group": "core",
+      "x": 800,
+      "y": 420,
+      "status": "refactor",
+      "summary": "Archive engine: хост archive.type, команды, связи, import/export, actor scopes; не знает LLM и hellen-agent."
     },
     {
       "id": "agent",
-      "label": "agent runtime",
+      "label": "hellen-agent",
       "group": "core",
-      "x": 1260,
-      "y": 360,
+      "x": 1100,
+      "y": 420,
       "status": "released",
-      "summary": "Роли, модель, tools, context assembly, approvals, compaction. Работает с archive.type:agent."
+      "summary": "Runtime-обработчик агента: цикл, model/tool plugins, context, compaction; читает сессию, append turn-ы."
     },
     {
       "id": "type_agent",
       "label": "archive.type: agent",
       "group": "plugin",
-      "x": 780,
-      "y": 650,
+      "x": 620,
+      "y": 690,
       "status": "planned",
-      "summary": "Session, Exchange, Step, ToolCall, Pin, Summary, Compaction; связи и инварианты сессий."
+      "summary": "Session/Exchange/Turn/Step/Pin/Summary/Compaction/ModelProfile/ProjectRef; append-only инварианты."
     },
     {
       "id": "type_notes",
       "label": "archive.type: notes",
       "group": "plugin",
-      "x": 1000,
-      "y": 650,
+      "x": 860,
+      "y": 690,
       "status": "planned",
-      "summary": "Заметки/коллекции, шаблоны, связи-дерево, import/export Markdown."
+      "summary": "Заметки/коллекции/шаблоны/связи-дерево; schema/views/import/export."
     },
     {
       "id": "type_skills",
       "label": "archive.type: skills",
       "group": "plugin",
-      "x": 1220,
-      "y": 650,
+      "x": 1100,
+      "y": 690,
       "status": "planned",
-      "summary": "Skill, Bonus, Tree; schema/relations/views; экспорт datapack."
+      "summary": "Skill/Bonus/Tree; schema/связи/views/экспорт datapack."
     },
     {
       "id": "model",
       "label": "hellen.model",
       "group": "plugin",
-      "x": 1440,
-      "y": 650,
+      "x": 1360,
+      "y": 690,
       "status": "planned",
-      "summary": "LLM provider plugin: complete/stream/tools/usage/tokenizer/context_window/max_output."
+      "summary": "LLM provider: complete/stream/tools/usage/tokenizer/context_window/max_output + UI param schema."
     },
     {
-      "id": "tools",
+      "id": "tool",
       "label": "hellen.tool",
       "group": "plugin",
-      "x": 1660,
-      "y": 650,
+      "x": 1600,
+      "y": 690,
       "status": "planned",
-      "summary": "Tool plugins и MCP-адаптер: schema, risk, approval, scopes, audit."
-    },
-    {
-      "id": "axis_store",
-      "label": "axis store",
-      "group": "data",
-      "x": 80,
-      "y": 900,
-      "status": "mvp",
-      "summary": "Текущие объекты и фасеты archive types; queryable read model."
-    },
-    {
-      "id": "ledger_journal",
-      "label": "ledger journal",
-      "group": "data",
-      "x": 310,
-      "y": 900,
-      "status": "mvp",
-      "summary": "Durable append-only журнал событий; replay/audit/lease."
-    },
-    {
-      "id": "summary_archive",
-      "label": "Summary archive",
-      "group": "data",
-      "x": 540,
-      "y": 900,
-      "status": "planned",
-      "summary": "Ручные SummaryArtifact: attachable к любому диалогу; не заменяют сообщения."
+      "summary": "Tools: archive tool → agora, workspace tool → workspace; policy/scopes/audit."
     },
     {
       "id": "workspace",
-      "label": "Workspace",
+      "label": "workspace",
       "group": "external",
-      "x": 780,
-      "y": 900,
+      "x": 1360,
+      "y": 930,
       "status": "concept",
-      "summary": "Внешний каталог кода; не импортируется; доступ tools по roots и approvals."
-    },
-    {
-      "id": "legacy_agora",
-      "label": "hellen-agora",
-      "group": "legacy",
-      "x": 1040,
-      "y": 900,
-      "status": "legacy",
-      "summary": "Legacy read-only gateway/registry. В runtime продукта не запускается; остаётся пакетом совместимости."
-    },
-    {
-      "id": "omicron",
-      "label": "hellen-omicron",
-      "group": "dev",
-      "x": 80,
-      "y": 1070,
-      "status": "dev",
-      "summary": "Генератор/check проектов. Не часть runtime-продукта."
+      "summary": "Внешний проект/каталог; ProjectRef хранится в archive.type: agent, файлы не копируются."
     }
   ],
   "edges": [
+    {
+      "id": "desk-ui",
+      "from": "desk",
+      "to": "desk_ui",
+      "kind": "http",
+      "label": "hosts",
+      "description": "desk загружает/хостит desk-ui."
+    },
+    {
+      "id": "deskui-runtime",
+      "from": "desk_ui",
+      "to": "runtime",
+      "kind": "http",
+      "label": "runtime API",
+      "description": "desk-ui читает/пишет/стримит только через runtime API."
+    },
     {
       "id": "desk-runtime",
       "from": "desk",
       "to": "runtime",
       "kind": "spawn",
-      "label": "запуск / ready URL",
-      "description": "Desk запускает runtime как sidecar и получает loopback URL/токен."
+      "label": "native bundle only",
+      "description": "desk запускает runtime только в составе нативного продукта; обычный клиент подключается к готовому runtime."
+    },
+    {
+      "id": "tgbot-tgui",
+      "from": "tg_bot",
+      "to": "tg_ui",
+      "kind": "http",
+      "label": "renders",
+      "description": "tg-bot получает Telegram-события и передаёт их в tg-ui."
+    },
+    {
+      "id": "tgui-runtime",
+      "from": "tg_ui",
+      "to": "runtime",
+      "kind": "http",
+      "label": "runtime API",
+      "description": "tg-ui — единственный runtime-клиент для Telegram-пути."
+    },
+    {
+      "id": "mobile-runtime",
+      "from": "mobile",
+      "to": "runtime",
+      "kind": "http",
+      "label": "runtime API",
+      "description": "Mobile клиент подключается к runtime; может быть embedded bundle."
+    },
+    {
+      "id": "runtime-agora",
+      "from": "runtime",
+      "to": "agora",
+      "kind": "http",
+      "label": "hosts handler",
+      "description": "Runtime находит/запускает agora как базовый archive handler."
     },
     {
       "id": "runtime-agent",
       "from": "runtime",
       "to": "agent",
       "kind": "http",
-      "label": "hosts",
-      "description": "Runtime запускает agent runtime и передаёт archive/model roots."
+      "label": "hosts handler",
+      "description": "Runtime находит/запускает hellen-agent как optional handler."
     },
     {
-      "id": "runtime-archive",
-      "from": "runtime",
-      "to": "archive_engine",
-      "kind": "http",
-      "label": "hosts",
-      "description": "Runtime запускает archive engine; единый API для клиентов."
-    },
-    {
-      "id": "ui-runtime",
-      "from": "ui",
-      "to": "runtime",
-      "kind": "http",
-      "label": "HTTP + SSE",
-      "description": "UI читает/пишет/стримит только через runtime API; отдельного Agora-прокси в продукте нет."
-    },
-    {
-      "id": "tg-runtime",
-      "from": "tg_bots",
-      "to": "runtime",
-      "kind": "http",
-      "label": "HTTP/ACP + scopes",
-      "description": "Каждый бот подключается к тому же runtime; read/write определяется scope."
-    },
-    {
-      "id": "archive-axis-store",
-      "from": "archive_engine",
-      "to": "axis_store",
-      "kind": "data",
-      "label": "объекты",
-      "description": "Archive engine валидирует и хранит текущие объекты archive types в axis."
-    },
-    {
-      "id": "archive-ledger-journal",
-      "from": "archive_engine",
-      "to": "ledger_journal",
-      "kind": "data",
-      "label": "события",
-      "description": "Archive engine добавляет события в generic ledger journal."
-    },
-    {
-      "id": "bridge-ledger",
-      "from": "bridge",
-      "to": "ledger",
+      "id": "agora-storage",
+      "from": "agora",
+      "to": "storage",
       "kind": "contract",
-      "label": "journal replay",
-      "description": "Bridge читает события ledger и строит read model."
+      "label": "storage contract",
+      "description": "Agora вызывает storage; storage не знает archive.type плагинов."
     },
     {
-      "id": "bridge-axis",
-      "from": "bridge",
+      "id": "storage-axis",
+      "from": "storage",
       "to": "axis",
       "kind": "contract",
-      "label": "axis projection",
-      "description": "Bridge проецирует в axis; write path — archive engine."
+      "label": "axis processing",
+      "description": "Storage использует axis для обработки/фильтрации объектов."
     },
     {
       "id": "axis-alphabet",
@@ -308,47 +268,55 @@
       "to": "alphabet",
       "kind": "contract",
       "label": "contracts/alpha",
-      "description": "Axis использует Address/Provenance/Kind/Capability."
+      "description": "Axis говорит на языке alphabet."
     },
     {
-      "id": "ledger-alphabet",
-      "from": "ledger",
+      "id": "storage-alphabet",
+      "from": "storage",
       "to": "alphabet",
       "kind": "contract",
       "label": "contracts/alpha",
-      "description": "Events несут address/provenance."
+      "description": "Storage использует Address/Provenance/Kind/Capability."
     },
     {
-      "id": "archive-engine-types",
-      "from": "archive_engine",
+      "id": "agora-type-agent",
+      "from": "agora",
       "to": "type_agent",
       "kind": "plugin",
       "label": "loads archive.type",
-      "description": "Archive engine находит archive.type plugins и регистрирует их object kinds/relations."
+      "description": "Agora регистрирует archive.type: agent; тип описывает Session/Turn/ModelProfile и инварианты."
     },
     {
-      "id": "archive-engine-notes",
-      "from": "archive_engine",
+      "id": "agora-type-notes",
+      "from": "agora",
       "to": "type_notes",
       "kind": "plugin",
       "label": "loads archive.type",
-      "description": "Notes type: schema, templates, import/export, graph."
+      "description": "Agora регистрирует notes type."
     },
     {
-      "id": "archive-engine-skills",
-      "from": "archive_engine",
+      "id": "agora-type-skills",
+      "from": "agora",
       "to": "type_skills",
       "kind": "plugin",
       "label": "loads archive.type",
-      "description": "Skills type: Skill/Bonus/Tree and export."
+      "description": "Agora регистрирует skills type."
+    },
+    {
+      "id": "agent-agora",
+      "from": "agent",
+      "to": "agora",
+      "kind": "contract",
+      "label": "archive API",
+      "description": "hellen-agent зависит от agora для операций с archive.type: agent."
     },
     {
       "id": "agent-type-agent",
       "from": "agent",
       "to": "type_agent",
       "kind": "contract",
-      "label": "archive.type API",
-      "description": "Agent runtime работает с Session/Exchange/Step/Pin/Summary через typed API."
+      "label": "typed session API",
+      "description": "Agent читает сессию и appends turn-ы через typed API; не меняет настройки/старые turn-ы."
     },
     {
       "id": "agent-model",
@@ -356,55 +324,39 @@
       "to": "model",
       "kind": "plugin",
       "label": "loads hellen.model",
-      "description": "Agent runtime находит LLM provider и вызывает complete/stream/tokenizer."
+      "description": "Agent runtime находит model plugins, отдаёт их UI schema в runtime."
     },
     {
-      "id": "agent-tools",
+      "id": "agent-tool",
       "from": "agent",
-      "to": "tools",
+      "to": "tool",
       "kind": "plugin",
       "label": "loads hellen.tool",
-      "description": "Agent runtime находит tools/MCP, применяет policy/approval, пишет step/tool_call."
+      "description": "Agent runtime находит tools и применяет policy/scopes."
     },
     {
-      "id": "agent-workspace",
-      "from": "agent",
+      "id": "tool-agora",
+      "from": "tool",
+      "to": "agora",
+      "kind": "contract",
+      "label": "archive tool",
+      "description": "Archive tool вызывает agora API; не storage напрямую."
+    },
+    {
+      "id": "tool-workspace",
+      "from": "tool",
       "to": "workspace",
       "kind": "external",
-      "label": "fs via tools",
-      "description": "Tools читают/пишут workspace в разрешённых roots; вне — approval."
+      "label": "workspace tool",
+      "description": "Workspace tool читает/пишет только разрешённые roots."
     },
     {
-      "id": "agent-summary-archive",
-      "from": "agent",
-      "to": "summary_archive",
-      "kind": "data",
-      "label": "attach / read",
-      "description": "Ручные выжимки прикрепляются как внешний контекст; turn-ы не заменяются."
-    },
-    {
-      "id": "tools-workspace",
-      "from": "tools",
-      "to": "workspace",
-      "kind": "external",
-      "label": "fs tools",
-      "description": "Tools могут работать с workspace только через разрешённые roots."
-    },
-    {
-      "id": "type-agent-summary",
+      "id": "typeagent-workspace",
       "from": "type_agent",
-      "to": "summary_archive",
-      "kind": "data",
-      "label": "summary object",
-      "description": "Summary/Compaction — объекты archive.type:agent; archive engine хранит их в axis."
-    },
-    {
-      "id": "desk-ui",
-      "from": "desk",
-      "to": "ui",
-      "kind": "http",
-      "label": "hosts / loads UI",
-      "description": "Electron загружает UI в окно. В целевом продукте UI-бандл локальный/встроенный; в текущей реализации desk открывает URL, который отдаёт runtime."
+      "to": "workspace",
+      "kind": "external",
+      "label": "ProjectRef metadata",
+      "description": "В archive.type: agent хранится ProjectRef/метаданные проекта, а не копия файлов."
     }
   ]
 }

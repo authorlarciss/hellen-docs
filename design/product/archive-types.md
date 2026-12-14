@@ -1,91 +1,62 @@
-# Типы архива и роль ledger
+# Типы архива, storage и append-only
 
-Уточнение модели: **сессии — такой же тип архива, как заметки, видео или
-навыки**. Отдельного `agent.store` как самостоятельного хранилища нет.
+Каноническая схема — `design/ARCHITECTURE.md`.
 
-## Archive type plugin
+**Сессии — такой же тип архива, как заметки, видео или навыки.**
+Отдельного `agent.store` и отдельного `ledger` нет.
 
-Плагин типа архива описывает **набор объектов и связей**, а не один объект.
+## archive.type plugin
 
-Пример `archive.type: agent`:
+Плагин типа архива описывает **набор объектов, осей, связей и правил**,
+а не физическое хранилище:
 
-- `Session`
-- `Exchange` (промпт + все steps + финальный ответ)
-- `Step` / `ToolCall` / `Approval`
-- `Pin`, `Summary`, `CompactionCheckpoint`
-- связи: session→exchanges, exchange→steps, turn.parent/branch,
-  pin→target, summary→covered exchanges;
-- инварианты: append-only, lease, sealed prefix, local branch numbering.
+- `archive.type: agent`:
+  - Session, Exchange, Turn, Step, ToolCall, Approval;
+  - Pin, Summary, CompactionCheckpoint;
+  - ModelProfile, ProjectRef;
+  - связи: session→exchanges, exchange→steps, parent/branch, pin→target,
+    summary→covered exchanges;
+  - инварианты append-only и права акторов.
+- `archive.type: skills`: Skill, Bonus, Tree, Requirement.
+- `archive.type: notes`: Note, Collection, Template, Link.
 
-Пример `archive.type: skills`:
+Тип архива задаёт schema, templates, views, projections, import/export.
+Он не выбирает физический backend; storage — core.
 
-- `Skill`
-- `Bonus`
-- `Tree` / `Requirement`
-- связи: skill→bonuses, tree→skills, skill→requirements.
+## storage
 
-То есть тип архива — это **schema + relations + templates + views +
-import/export**, а не «одна таблица».
+`storage` — физическое хранилище:
 
-## Что делает core archive engine
+- хранит объекты/фасеты и умеет читать/писать их;
+- знает `axis` и `alphabet`;
+- обеспечивает ревизии/CAS/lease;
+- проверяет append-only constraints по метаданным типа;
+- не знает плагинов, LLM и `hellen-agent`.
 
-- регистрирует archive.type плагины;
-- валидирует объекты/связи по schema;
-- выполняет команды (create/update/link/import/export);
-- хранит текущие объекты в `hellen-axis`;
-- пишет журнал изменений в `hellen-ledger`;
-- отдаёт read-only проекции через runtime API / bridge.
+`axis` занимается обработкой объектов (оси, фильтры, сортировки), а не
+физической записью.
 
-## Роль hellen-ledger
+## Append-only без ledger
 
-`hellen-ledger` — **generic append-only event journal**, а не хранилище
-сессий и не архивный тип.
+`ledger` удалён из целевой модели. Append-only — свойство типа/актора:
 
-Он умеет:
+- `Turn` неизменяем;
+- `agent` может только читать сессию и добавлять turn;
+- `agent tool` может редактировать другие архивы в рамках scope, но в
+  `archive.type.agent` только добавлять dynamic turn;
+- `user` может менять настройки/название/model profile, но не
+  перезаписывать старые turn-ы;
+- проверка — в archive engine/storage/типе, не в коде агента.
 
-- append события с `seq`/`time`/`id`/`rev`;
-- атомарность, lease, идемпотентность;
-- replay/audit;
-- хранить события для любых archive type.
+История turn-ов — сами turn-ы; история изменяемых объектов — ревизии.
+Глобального replay/audit-журнала нет; если нужен аудит, он хранится как
+ревизии объекта.
 
-Он **не знает**, что такое `Session`, `Turn`, `Skill` или `Bonus`.
-Payload события принадлежит типу архива:
+## Где runtime
 
-```text
-event: archive.object.created  {type:"agent.session", id:...}
-event: archive.link.added      {from:"agent.exchange", to:"agent.session"}
-event: agent.turn.appended     {parent:..., branch:...}
-```
-
-Session/Turn — это объекты `archive.type: agent`, а не типы ledger-а.
-Ledger лишь хранит их историю.
-
-## Где bridge и runtime
-
-- `hellen-axis` — текущая queryable-модель (entities/facets).
-- `hellen-ledger` — append-only история изменений.
-- `hellen-bridge` — проекция ledger/архива в axis/read model.
-- `hellen-runtime` — единый API; read-only задаётся scope клиента.
-- `hellen-agora` — legacy-пакет, в runtime не запускается.
-
-## Agent runtime
-
-`hellen-agent` — runtime-обработчик, но работает с сессиями через
-типизированный API `archive.type: agent`, а не через собственный
-`agent.store`.
-
-```text
-hellen-agent (runtime)
-  ├─ archive.type: agent  (Session/Exchange/Pin/Summary/...)
-  ├─ hellen.model         (LLM provider)
-  └─ tools
-
-archive engine
-  ├─ axis      (current objects)
-  ├─ ledger    (append-only events)
-  └─ archive.type: agent / notes / video / skills
-```
-
-`agent.store` как отдельный порт можно оставить только как внутренний
-adapter к `archive.type: agent`, но это не отдельный тип хранилища и не
-плагин типа архива.
+- `hellen-axis` — обработка объектов.
+- `storage` — физическая запись.
+- `agora` — archive engine и команды.
+- `runtime` — единый API; read-only задаётся scope.
+- `hellen-agent` — runtime-обработчик, работает через typed API
+  `archive.type: agent`.

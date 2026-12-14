@@ -1,6 +1,6 @@
 # Основные модули и плагины
 
-Два типа контрактов и один legacy-пакет.
+Каноническая схема — `design/ARCHITECTURE.md`.
 
 ## Core ↔ Core
 
@@ -11,81 +11,55 @@
 
 Core-модули:
 
-- `alphabet` — адрес/провенанс/вид/возможность;
-- `axis` — текущие объекты/фасеты/запросы;
-- `archive engine` — object kinds, связи, команды, import/export;
-- `ledger` — generic append-only event journal;
-- `bridge` — проекция ledger/архива в axis/read model;
+- `alphabet` — словарь Address/Provenance/Kind/Capability;
+- `axis` — обработка объектов, фасеты, фильтры, сортировки;
+- `storage` — физическое хранилище: объекты, ревизии, CAS/lease,
+  append-only constraints; не знает плагинов;
+- `agora` — archive engine: хост `archive.type`, команды, import/export;
 - `runtime` — composition root и единый API продукта.
 
-`hellen-agent` — runtime-обработчик (цикл, model, tools, context,
-approvals, compaction), работает с `archive.type: agent`.
-
-`hellen-ui` и `hellen-desk` — клиенты, не core backend.
+`hellen-ledger` и `hellen-bridge` в целевой модели отсутствуют:
+append-only/revision/lease принадлежат storage/archive.type; отдельного
+проектора нет.
 
 ## Core ↔ Plugin
 
 Хост находит плагины по entry points через общий loader:
 
 ```text
-archive engine → hellen.archive.type, source/export
-agent runtime  → hellen.model, hellen.tool
+runtime      → hellen.handler (agora base, hellen-agent optional)
+agora        → hellen.archive.type
+hellen-agent → hellen.model, hellen.tool
 ```
 
 Плагин:
 
 - отдельная дистрибуция;
 - manifest с `requires_contract`;
-- не импортирует продукт/ядро;
+- не импортирует внутренности core;
 - не заменяет core-модуль;
-- может описывать несколько object kinds и связей:
-  - `agent`: Session, Exchange, Step, Pin, Summary, Compaction;
-  - `skills`: Skill, Bonus, Tree.
+- может описывать несколько object kinds и связей (agent: Session/Exchange/
+  Step/Pin/Summary/Compaction/ModelProfile; skills: Skill/Bonus/Tree).
 
-## Agora: legacy, не runtime
+## Agora = archive engine
 
-Agora **не входит** в runtime продукта. Её функции распределены:
+Agora — не старый read-only шлюз. Это archive engine и хост
+`archive.type` плагинов:
 
-| Было у Agora | Куда ушло |
-|---|---|
-| реестр плагинов | загрузчики в host-модулях |
-| read-only `/api/v1` | runtime API + scope `archive.read` |
-| проекция ledger→axis | `hellen-bridge` / archive engine |
-| внешний шлюз | runtime HTTP/ACP с auth/scopes |
+- принимает команды от runtime/клиентов;
+- валидирует объекты и связи через тип архива;
+- вызывает storage;
+- проверяет актора и scopes;
+- не знает LLM и не импортирует `hellen-agent`.
 
-Read-only — **scope клиента**, а не отдельный процесс. Desktop имеет
-write-scope, read-only бот — только read.
+Read-only — scope клиента, а не отдельный сервис.
 
-`hellen-agora` может оставаться пакетом совместимости/legacy, но не
-запускается в bootstrap продукта и не является обязательной зависимостью.
+## Сессии
 
-## Runtime
+Сессии — `archive.type: agent`, а не отдельный store. Плагин типа
+описывает объекты и инварианты; `hellen-agent` зависит от Agora и этого
+типа, а тип не импортирует `hellen-agent`.
 
-```text
-runtime
-  ├─ agent runtime
-  │   ├─ archive.type: agent
-  │   ├─ hellen.model (plugin)
-  │   └─ hellen.tool  (plugin)
-  ├─ archive engine
-  │   ├─ archive.type plugins
-  │   ├─ source/export plugins
-  │   ├─ axis
-  │   └─ ledger
-  ├─ hellen-bridge
-  └─ API для desk/ui/ботов
-```
-
-- `runtime` — единый API для desktop, UI, Telegram-ботов, mobile;
-- `archive engine` — владелец archive types, объектов и связей;
-- `agent runtime` — обработчик сессий/модели/tools/компакции;
-- `ledger` — generic journal, не хранилище сессий;
-- `bridge` — проекция в axis/read model.
-
-## Нужно добавить
-
-- runtime auth/scopes/TLS/rate-limit для внешних клиентов;
-- scopes `archive.read` / `archive.write`, `agent.chat`, `approval`;
-- общий plugin loader с manifest/`requires_contract`;
-- миграцию UI с Agora `/api/v1` на runtime archive API;
-- удаление Agora из runtime bootstrap и `ECOSYSTEM.toml` продукта.
+`hellen-agent` и `archive.type: agent` могут поставляться одним
+дистрибутивом с двумя entry points; в проектах без агента оба не
+устанавливаются.

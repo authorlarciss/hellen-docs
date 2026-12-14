@@ -22,10 +22,10 @@
 
 ## Что пользователь НЕ видит
 
-- `alphabet`, `axis`, `archive engine`, `ledger`, `bridge`, `agent runtime` как модули;
+- `alphabet`, `axis`, `storage`, `agora`, `agent runtime` как модули;
 - порты, токены, `frame_id`, `rev`, `hellen://`, `s_...`;
 - entry points, контракты, JSONL, lease;
-- «плагин заменил ledger» — такого сценария нет.
+- «плагин заменил storage/axis» — такого сценария нет.
 
 Технические детали доступны только по явному «Детали» в инспекторе.
 

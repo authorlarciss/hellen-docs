@@ -48,5 +48,7 @@
 
 ## Архитектура
 
+- [`ARCHITECTURE.md`](ARCHITECTURE.md) — итоговая 4-кластерная модель.
+
 - [`architecture/`](architecture/README.md) — интерактивная карта модулей
   (`map.json` + HTML); запуск `python dev_server.py --port 8093`.

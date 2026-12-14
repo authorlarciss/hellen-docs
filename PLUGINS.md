@@ -2,16 +2,17 @@
 
 ## Главное различие
 
-- **Модули ядра** (`alphabet`, `axis`, `archive engine`, `ledger`, `bridge`,
-  `runtime`) — не плагины. Продукт собирается из их точных версий.
-- `agent runtime` — обработчик продукта; `ui`/`desk` — клиенты.
-- `agora` — legacy-пакет, не core/runtime.
+- **Модули ядра** (`alphabet`, `axis`, `storage`, `agora`, `runtime`) — не
+  плагины. Продукт собирается из их точных версий.
+- `hellen-agent` — runtime-обработчик агента; `desk`/`tg-bot` — клиенты.
+- `ledger` и `bridge` в целевой модели отсутствуют; append-only/ревизии —
+  storage/archive.type.
 - **Плагины** — расширения в заранее определённых точках.
 - **Клиенты** — отдельные приложения/процессы, не плагины ядра.
 
 Совместимость ключевых модулей важнее их заменяемости. Плагины не должны
-подменять ledger/axis/agent; они добавляют инструменты, провайдеров,
-источники, панели.
+подменять axis/storage/agora; они добавляют инструменты, провайдеров,
+типы архива, источники, панели.
 
 ## Могут ли инструменты быть плагинами?
 
@@ -43,7 +44,7 @@ ToolManifest(
 - `scopes` (fs/network/process).
 
 `ITool.call(arguments, context) -> ToolResult`; `context` содержит сессию,
-cwd, окружение, отмену. Инструмент **не пишет** в ledger/model напрямую:
+cwd, окружение, отмену. Инструмент **не пишет** в storage/axis напрямую:
 результат возвращается агенту, агент пишет `tool_call`-запись и применяет
 политику.
 
@@ -73,19 +74,19 @@ Entry groups: `hellen.storage`, `hellen.source`, `hellen.analyzer`,
 `hellen.export`. Это не tools: они поставляют данные/поведение, а не
 вызываемые агентом операции. Host-модули (archive engine/runtime) сами
 находят их через общий loader; продукт по-прежнему использует first-party
-набор. `hellen.provider` — legacy Agora, не runtime.
+набор. `hellen.provider` — legacy entry group старого Agora, не runtime.
 
 ### Типы архива
 
 `hellen.archive.type` — отдельное семейство: agent, notes, video, photo,
-skills. Плагин типа описывает **набор объектов и связей**, например:
+skills. Плагин типа описывает **набор объектов, осей и связей**, например:
 
-- `agent`: Session, Exchange, Step, Pin, Summary, Compaction;
+- `agent`: Session, Exchange, Step, Pin, Summary, Compaction, ModelProfile;
 - `skills`: Skill, Bonus, Tree.
 
 Отвечает за schema, templates, связи, import/export, views и metrics.
-`hellen-ledger` — generic append-only event journal, не тип архива и не
-хранилище сессий. Session/Turn — объекты `archive.type: agent`.
+Физическое хранилище — `storage`; `archive.type` не выбирает backend.
+Session/Turn — объекты `archive.type: agent`.
 
 ## Клиенты
 
@@ -97,4 +98,4 @@ skills. Плагин типа описывает **набор объектов �
 - tool ABI версионируется отдельно (`requires_contract`);
 - продукт пинит точные версии ядра и проверяет плагины при установке;
 - плагин, требующий другой ABI, отклоняется fail-closed;
-- «заменить agent/ledger плагином» — не поддерживаемый сценарий.
+- «заменить agent/storage/agora плагином» — не поддерживаемый сценарий.
