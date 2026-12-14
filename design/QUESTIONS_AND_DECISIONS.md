@@ -51,6 +51,17 @@
 - Другой OS/мобильный клиент — отдельный клиент к тому же API, не новый
   runtime.
 
+### Контекст: три зоны и static
+
+- окно = X:Y:Z; `b1=X` — жёлтое, `b2=X+Y` — красное; `Z` — резерв ответа;
+- дефолт 70:15:15;
+- send: `context + prompt <= b2` и `+max_output <= window`;
+- красное — только блокировка send, не модалка выбора;
+- компакция только пользователем; при сжатии `prefix:tail = X:Y`,
+  округление по парам; summary ≤70% prefix (>=30% сжатия);
+- static: same thresholds, no per-pair dyn, no cap on number of compactions;
+- sealed prefix: view-only; old branches не продолжаются.
+
 ### Редактирование архива
 
 - `hellen-agora` остаётся **read-only**; через неё только чтение/поиск.
