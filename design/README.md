@@ -49,6 +49,7 @@
 ## Архитектура
 
 - [`ARCHITECTURE.md`](ARCHITECTURE.md) — итоговая 4-кластерная модель.
+- [`OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md) — подробные открытые вопросы.
 
 - [`architecture/`](architecture/README.md) — интерактивная карта модулей
   (`map.json` + HTML); запуск `python dev_server.py --port 8093`.

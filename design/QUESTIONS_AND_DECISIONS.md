@@ -119,6 +119,8 @@
 
 ## Открытые вопросы
 
+Подробная расшифровка — `design/OPEN_QUESTIONS.md`.
+
 1. static-память персонажа после сжатия.
 2. archive.type ABI: schema/templates/views/projections/versioning.
 3. Template safety без JS.
