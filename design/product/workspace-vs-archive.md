@@ -70,6 +70,23 @@
 Workspace — то, с чем работает агент. Архив — коллекции. Это разные
 переключатели; не смешиваем их в один «Project».
 
+## Редактирование архива
+
+Agora — read-only. Ручная правка идёт через runtime write API и
+`ArchiveService`:
+
+```text
+UI → /runtime/api/v1/archive/... → ArchiveService → model store
+agent tool archive.update ────────┘
+```
+
+- `Turn` не редактируется; правка = ветка.
+- Заметка/метаданные — ревизии.
+- `SummaryArtifact` — новая версия с `supersedes`.
+- `CompactionCheckpoint` — не редактируется.
+- Импортированный источник — immutable; правятся производные данные.
+- `archive.write` scope, approval для destructive, audit.
+
 ## Не цели
 
 - менеджер git-репозиториев;
