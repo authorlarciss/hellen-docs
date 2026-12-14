@@ -13,6 +13,31 @@ python dev_server.py --port 8093
 
 No-cache: правишь `map.json` → F5 → видишь.
 
+## Что на карте
+
+21 узел, 24 связи.
+
+- **Продукт:** `hellen-desk`, `hellen-runtime`, `hellen-ui`, `hellen-tg-*`.
+- **Ядро:** `alphabet`, `axis`, `ledger`, `bridge`, `archive engine`,
+  `agent runtime`.
+- **Плагины:** `archive.type: agent/notes/skills`, `hellen.model`,
+  `hellen.tool`.
+- **Данные:** axis store, ledger journal, Summary archive.
+- **Внешнее:** Workspace.
+- **Legacy:** `hellen-agora` (не запускается в runtime).
+- **Dev:** `hellen-omicron`.
+
+## Ключевые решения
+
+- `hellen-ledger` — generic append-only event journal, не хранилище сессий.
+- Сессии — `archive.type: agent` (Session/Exchange/Step/Pin/Summary).
+- `archive engine` — core-хост archive.type плагинов.
+- `agent runtime` — цикл агента; использует archive.type:agent, model,
+  tools.
+- `hellen.model` и `hellen.tool` — отдельные plugin families.
+- `runtime` — единый API для desktop/ботов/клиентов; Agora не обязательна.
+- `hellen-agora` — legacy read-only gateway/registry, не часть runtime.
+
 ## Редактирование
 
 `map.json`:
@@ -21,15 +46,19 @@ No-cache: правишь `map.json` → F5 → видишь.
 - `nodes` — `id`, `label`, `group`, `x`, `y`, `status`, `summary`;
 - `edges` — `id`, `from`, `to`, `kind`, `label`, `description`.
 
-Можно перетаскивать узлы мышью и нажать **Copy layout JSON** — координаты
+Можно перетаскивать узлы и нажать **Скопировать layout JSON** — координаты
 скопируются, вставь их в `map.json`.
 
-Кнопка **labels** включает/выключает подписи связей. Подписи также
-появляются при наведении/выборе связи.
+Кнопка **подписи** включает/выключает подписи связей.
 
-## Цвета групп
+## Типы связей
 
-`product`, `core`, `data`, `external`, `dev` — задаются в `map.json`.
+- `contract` — core/core или typed API;
+- `http` — клиентский/runtime API;
+- `plugin` — entry point/plugin discovery;
+- `data` — объект/журнал/проекция;
+- `spawn` — запуск процесса;
+- `external` — внешний мир.
 
 ## Проверки
 
@@ -37,29 +66,3 @@ No-cache: правишь `map.json` → F5 → видишь.
 node --check app.js
 curl -sI http://127.0.0.1:8093/map.json
 ```
-
-## Статусы узлов
-
-- `released` / `mvp` — зелёная точка;
-- `planned` — жёлтая;
-- `scaffold` / `concept` — голубая;
-- `dev` — фиолетовая.
-
-## Важно: runtime не читает хранилище
-
-`runtime` — composition root: он выбирает data dir и передаёт roots агенту
-и Agora. Прямых чтений/записей ledger/model у него нет.
-
-- **model store** — axis-хранилище; агент работает с ним через
-  `IStorageEngine`, не через Agora.
-- **ledger log** — append-only домен ledger; агент/ledger пишут напрямую
-  по контракту.
-- **Agora** — read-only шлюз и реестр плагинов; читает ledger через bridge.
-  Это не write-path и не замена storage API.
-
-## Границы
-
-Это карта **взаимодействий**, не dependency graph импортов. `contract`
-означает связь через `psi/contracts`, `http` — loopback API, `spawn` —
-процесс, `plugin` — entry point, `data` — общий store, `external` —
-внешний сервис/файловая система.
