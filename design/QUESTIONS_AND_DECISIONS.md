@@ -51,6 +51,33 @@
 - Другой OS/мобильный клиент — отдельный клиент к тому же API, не новый
   runtime.
 
+### Agent как первый плагин — предложение
+
+Идея: сделать `agent` первым плагином, чтобы обкатать versioned contract
+и вынести сессии/турны/контекст/пины в единый storage.
+
+Плюсы:
+
+- dogfooding plugin ABI;
+- явный контракт для других агентов;
+- версионирование storage/API;
+- можно подменять реализацию агента, не меняя runtime.
+
+Ограничения:
+
+- продукт пинит first-party агент-плагин; это не «любой неизвестный
+  плагин вместо ядра»;
+- разделить **agent runtime** и **session/context store**:
+  - agent runtime: roles, tools, context assembly, compaction;
+  - store: sessions, turns, pins, dyn, summaries, settings.
+- `ledger`/`axis` остаются за store-контрактом; Agora читает через
+  provider/bridge;
+- нужны `hellen.agent` (или `hellen.agent.runtime`) и
+  `hellen.agent.store` entry groups / contract versions;
+- миграции storage и `requires_contract` обязательны.
+
+Статус: обсуждается; до реализации нужен отдельный ABI-документ.
+
 ### Контекст: три зоны и static
 
 - окно = X:Y:Z; `b1=X` — жёлтое, `b2=X+Y` — красное; `Z` — резерв ответа;
