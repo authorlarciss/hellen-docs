@@ -72,6 +72,13 @@ Entry groups: `hellen.provider`, `hellen.storage`, `hellen.source`,
 вызываемые агентом операции. Агора может их обнаруживать; продукт
 по-прежнему использует first-party набор.
 
+### Типы архива
+
+`hellen.archive.type` — отдельное семейство: notes, video, photo, skills.
+Отвечает за schema, templates, связи, import/export, views и metrics.
+`hellen.agent.store` — не тип архива; это порт хранения состояния агента
+(сессии/турны/контекст/пины).
+
 ## Клиенты
 
 `hellen-tg`, `hellen-desk`, IDE-плагин — отдельные клиенты. Они говорят

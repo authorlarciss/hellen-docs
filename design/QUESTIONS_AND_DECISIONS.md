@@ -72,8 +72,12 @@
   - store: sessions, turns, pins, dyn, summaries, settings.
 - `ledger`/`axis` остаются за store-контрактом; Agora читает через
   provider/bridge;
-- нужны `hellen.agent` (или `hellen.agent.runtime`) и
-  `hellen.agent.store` entry groups / contract versions;
+- `hellen-ledger` — core-журнал сессий (session/turn/branch), не плагин и
+  не архивный тип;
+- `agent.store` — порт состояния агента, не `archive.type`;
+- `archive.type` (notes/video/skills) — отдельное семейство плагинов;
+- нужны `hellen.agent` (или `hellen.agent.runtime`), `hellen.agent.store`
+  contract и `hellen.archive.type`;
 - миграции storage и `requires_contract` обязательны.
 
 Статус: обсуждается; до реализации нужен отдельный ABI-документ.
