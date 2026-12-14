@@ -47,7 +47,7 @@
       "x": 360,
       "y": 80,
       "status": "mvp",
-      "summary": "Один sidecar: запускает agent, Agora и UI на 127.0.0.1:0; владеет data dir; печатает ready JSON."
+      "summary": "Один sidecar: запускает agent, Agora и UI на 127.0.0.1:0; выбирает data dir и передаёт roots; печатает ready JSON."
     },
     {
       "id": "ui",
@@ -128,7 +128,7 @@
       "x": 310,
       "y": 600,
       "status": "mvp",
-      "summary": "Роли, политики, настройки контекста, approvals, выжимки, usage."
+      "summary": "Axis-хранилище: роли, политики, контекст, approvals, выжимки, usage. Доступ через IStorageEngine, не через Agora."
     },
     {
       "id": "summary_archive",
@@ -200,7 +200,7 @@
       "to": "agent",
       "kind": "http",
       "label": "loopback HTTP",
-      "description": "Runtime хостит HTTP API агента, UI и Agora в одном процессе."
+      "description": "Runtime передаёт агенту ledger_root/model_root и запускает его HTTP API; сам данные не читает."
     },
     {
       "id": "runtime-agora",
@@ -208,7 +208,7 @@
       "to": "agora",
       "kind": "http",
       "label": "loopback HTTP",
-      "description": "Runtime хостит HTTP API Agora для архива/поиска."
+      "description": "Runtime передаёт Agora ledger_root и запускает HTTP API; Agora читает проекцию через bridge."
     },
     {
       "id": "runtime-ui",
@@ -271,8 +271,8 @@
       "from": "agent",
       "to": "model_store",
       "kind": "data",
-      "label": "чтение / запись",
-      "description": "Роли, политики, настройки контекста и approvals живут в model store."
+      "label": "axis storage",
+      "description": "Агент пишет/читает роли, политики, контекст, approvals и выжимки как axis-сущности через IStorageEngine. Agora — не write-path."
     },
     {
       "id": "agent-model",
@@ -352,7 +352,7 @@
       "to": "bridge",
       "kind": "contract",
       "label": "contracts/beta",
-      "description": "Встроенный ledger-провайдер собирается через bridge."
+      "description": "Agora получает read-only provider через bridge; запись в ledger/model идёт не через Agora."
     },
     {
       "id": "agora-plugins",
@@ -377,22 +377,6 @@
       "kind": "data",
       "label": "прикрепление / чтение",
       "description": "Ручные выжимки прикрепляются как внешний контекст; turn-ы не заменяют."
-    },
-    {
-      "id": "runtime-ledger-log",
-      "from": "runtime",
-      "to": "ledger_log",
-      "kind": "data",
-      "label": "каталог данных",
-      "description": "Runtime выбирает XDG data dir и передаёт ledger root агенту/Agora."
-    },
-    {
-      "id": "runtime-model-store",
-      "from": "runtime",
-      "to": "model_store",
-      "kind": "data",
-      "label": "каталог данных",
-      "description": "Runtime выбирает XDG data dir и передаёт model root агенту."
     }
   ]
 }

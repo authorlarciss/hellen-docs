@@ -45,6 +45,18 @@ curl -sI http://127.0.0.1:8093/map.json
 - `scaffold` / `concept` — голубая;
 - `dev` — фиолетовая.
 
+## Важно: runtime не читает хранилище
+
+`runtime` — composition root: он выбирает data dir и передаёт roots агенту
+и Agora. Прямых чтений/записей ledger/model у него нет.
+
+- **model store** — axis-хранилище; агент работает с ним через
+  `IStorageEngine`, не через Agora.
+- **ledger log** — append-only домен ledger; агент/ledger пишут напрямую
+  по контракту.
+- **Agora** — read-only шлюз и реестр плагинов; читает ledger через bridge.
+  Это не write-path и не замена storage API.
+
 ## Границы
 
 Это карта **взаимодействий**, не dependency graph импортов. `contract`
