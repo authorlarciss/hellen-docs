@@ -71,3 +71,51 @@ read-only шлюзом.
 - Agora — необязательный read-only gateway/registry, а не владелец архива;
 - archive types, model providers и tools — плагины;
 - ledger — generic journal, не архивный тип.
+
+## Отказ от Agora
+
+Agora можно убрать из core/runtime. Её функции распадаются:
+
+| Было у Agora | Куда уходит |
+|---|---|
+|реестр плагинов|загрузчик плагинов в каждом host-модуле|
+|read-only `/api/v1`|runtime API + scope `read`|
+|проекция ledger→axis|`hellen-bridge` / archive engine|
+|шлюз для внешних клиентов|runtime HTTP/ACP с auth/scopes|
+
+Read-only — это **scope клиента**, а не отдельный процесс. Desktop и боту
+нужен один runtime API: desktop получает write, read-only бот — только
+read.
+
+### Что остаётся
+
+```text
+runtime
+  ├─ agent runtime
+  │   ├─ archive.type: agent
+  │   ├─ hellen.model (plugin)
+  │   └─ hellen.tool  (plugin)
+  ├─ archive engine
+  │   ├─ archive.type plugins
+  │   ├─ source/export plugins
+  │   ├─ axis
+  │   └─ ledger
+  ├─ hellen-bridge (проекция)
+  └─ ui
+```
+
+- `agent runtime` ищет `hellen.model`, `hellen.tool`;
+- `archive engine` ищет `hellen.archive.type`, source/export;
+- плагины обнаруживаются по entry points, но через общий core-загрузчик,
+  а не каждый модуль пишет свой сканер;
+- `runtime` — единственный API-фасад; UI/боты/desktop ходят в него;
+- `hellen-agora` можно оставить как legacy-пакет/совместимость, но не
+  запускать в продукте.
+
+### Что нужно добавить
+
+- runtime auth/scopes/TLS/rate-limit для внешних клиентов;
+- scopes `archive.read` / `archive.write`, `agent.chat`, `approval`;
+- общий plugin loader с manifest/`requires_contract`;
+- миграция UI с `/api/v1` Agora на runtime archive API;
+- удалить Agora из runtime bootstrap и `ECOSYSTEM.toml` продукта.

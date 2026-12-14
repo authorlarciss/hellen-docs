@@ -82,6 +82,15 @@
 
 Статус: обсуждается; до реализации нужен отдельный ABI-документ.
 
+### Отказ от Agora
+
+- Agora не является обязательным core/runtime-слоем;
+- plugin discovery — в host-модулях через общий loader;
+- read-only = scope клиента, а не отдельный сервис;
+- runtime — единый API для desktop/ботов/клиентов;
+- Agora остаётся legacy/опциональным пакетом, не частью продукта;
+- проекция ledger→axis — bridge/archive engine.
+
 ### Модель как плагин
 
 - `hellen-agent` не знает конкретного LLM;
