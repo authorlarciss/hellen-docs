@@ -28,7 +28,9 @@
 ## Агент
 
 - [`product/agent-runtime-store.md`](product/agent-runtime-store.md) —
-  разграничение runtime и store.
+  runtime vs archive.type:agent.
+- [`product/archive-types.md`](product/archive-types.md) —
+  типы архива, объекты/связи и роль ledger.
 
 ## Провайдеры и исследования
 

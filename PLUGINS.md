@@ -74,10 +74,15 @@ Entry groups: `hellen.provider`, `hellen.storage`, `hellen.source`,
 
 ### Типы архива
 
-`hellen.archive.type` — отдельное семейство: notes, video, photo, skills.
+`hellen.archive.type` — отдельное семейство: agent, notes, video, photo,
+skills. Плагин типа описывает **набор объектов и связей**, например:
+
+- `agent`: Session, Exchange, Step, Pin, Summary, Compaction;
+- `skills`: Skill, Bonus, Tree.
+
 Отвечает за schema, templates, связи, import/export, views и metrics.
-`hellen.agent.store` — не тип архива; это порт хранения состояния агента
-(сессии/турны/контекст/пины).
+`hellen-ledger` — generic append-only event journal, не тип архива и не
+хранилище сессий. Session/Turn — объекты `archive.type: agent`.
 
 ## Клиенты
 

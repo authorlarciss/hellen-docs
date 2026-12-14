@@ -1,115 +1,55 @@
-# Agent runtime vs agent.store
+# Agent runtime vs archive.type:agent
 
-Это два разных контракта, их нельзя сливать в один «agent plugin» без
-размытия ответственности.
-
-## Коротко
-
-- **agent.runtime** — *что делать*: цикл диалога, модель, tools, context
-  assembly, политика, approvals, субагенты, компакция.
-- **agent.store** — *что сохранилось*: сессии, turn-ы/exchange/steps,
-  line/tip, pins/dyn/summaries/compaction, settings, usage, approvals,
-  lease.
-
-```text
-runtime → model        (LLM)
-runtime → store        (state)
-store   → ledger/axis  (backend)
-```
-
-## Таблица
-
-| | agent.runtime | agent.store |
-|---|---|---|
-| Смысл | исполнение и решения | durable-состояние |
-| Состояние | на время хода/вызова | переживает рестарт |
-| Знает про LLM | да, через `hellen.model` | нет |
-| Исполняет tools | да | нет |
-| Собирает prompt | да | отдаёт line/summary/pins |
-| Выбирает компакцию | да | хранит checkpoint |
-| Policy/approval | применяет | хранит запрос/решение |
-| Lease/append | использует | обеспечивает атомарность |
-| Может менять line | через store | владеет tip/append |
-| Может писать в ledger | нет, только через store | да, через backend |
+Ранее мы называли `agent.store` отдельным портом. После уточнения:
+**сессии — это тип архива**, а не отдельный store.
 
 ## Границы
 
-### Runtime делает
-
-- `send` / `stream`;
-- цикл «prompt → model → tool → result → answer»;
-- сбор контекста из store;
-- token pre-count и wrap-up;
-- выбор ветки/сжатия;
-- вызов summarizer и запись checkpoint через store;
-- policy/approval/subagent decisions.
-
-### Store делает
-
-- создаёт/читает сессии;
-- append turn/exchange/steps;
-- реконструирует `line(tip)`;
-- хранит ветки и локальные `branch`;
-- хранит context settings, pins, dyn, summaries, compactions;
-- хранит approvals/usage/settings;
-- lease и ревизии;
-- ничего не знает о модели и tools.
-
-## agent.store ≠ ledger
-
-`agent.store` — **порт**, а не ещё одна БД.
+- **hellen-agent / agent.runtime** — цикл агента: model, tools, context
+  assembly, approvals, compaction, wraps.
+- **archive.type: agent** — schema объектов: Session, Exchange, Step,
+  ToolCall, Pin, Summary, CompactionCheckpoint, связи и инварианты.
+- **archive engine** — валидация, команды, импорт/экспорт, работа с
+  объектами и связями.
+- **hellen-axis** — текущие объекты и фасеты.
+- **hellen-ledger** — generic append-only event journal.
+- **hellen.model** — LLM provider.
+- **hellen-agora** — read-only gateway.
 
 ```text
-agent.store
-  ├─ ledger  — append-only turn/exchange log
-  └─ axis    — roles, context, summaries, settings
+agent.runtime
+  ├─ archive.type: agent   (typed session/turn API)
+  ├─ hellen.model
+  └─ tools
+
+archive engine
+  ├─ axis
+  ├─ ledger
+  └─ archive.type plugins
 ```
 
-`hellen-ledger` и `hellen-axis` остаются backend-ами. Store может быть
-реализован поверх них, но runtime не должен ходить в ledger/axis напрямую.
+Runtime не пишет в ledger/axis напрямую: он вызывает archive API.
+Ledger не знает про Session/Turn; он пишет события, которые формирует
+archive engine/type.
 
-## agent.store ≠ archive.type
+## `agent.store`?
 
-Это две разные оси:
+Если оставить это имя, то только как **внутренний адаптер** к
+`archive.type: agent`, а не как отдельный плагин/порт хранилища.
+Публичного контракта `hellen.agent.store` может не быть.
 
-| | `agent.store` | `archive.type` |
-|---|---|---|
-| Отвечает за | хранение состояния агента: сессии, turn-ы, pins, context, summaries, settings | тип данных архива: заметки, видео, фото, skills |
-| Владелец | agent runtime / store backend | archive engine / плагин типа |
-| Меняет | персистентность сессии | schema, templates, import/export, views |
-| Пример | ledger + axis adapter | notes/video/skill-tree plugin |
+## Роль ledger
 
-`agent.store` **не является плагином типа архива**. Он не определяет, что
-такое «заметка» или «видео». Это порт персистентности agent-состояния.
+Ledger — журнал событий всех archive types, а не хранилище сессий:
 
-## Роль hellen-ledger
+- seq/time/id/rev;
+- append-only, lease, replay/audit;
+- payload события интерпретирует archive type;
+- Session/Turn — объекты типа `agent`, а не типы ledger.
 
-`hellen-ledger` — **core-модуль журнала сессий**, не плагин и не архивный
-тип:
+## Плагины
 
-- `Session`, `Turn`, `parent_id`, `branch`, `line(tip)`;
-- append-only JSONL log;
-- pins/effects/dyn/summaries на уровне ledger;
-- lease и ревизии;
-- проекция в axis через `hellen-bridge` для Agora.
-
-Он является backend-ом для части `agent.store`. Модель ролей/политик/
-контекста/настроек хранится в `hellen-axis`, а не в ledger.
-
-```text
-agent.store (port)
-  ├─ hellen-ledger  → session/turn/branch log
-  └─ hellen-axis    → roles/context/summaries/settings
-```
-
-## Связь с плагинами
-
-- `hellen.agent.runtime` — плагин/реализация runtime (first-party);
-- `hellen.agent.store` — контракт/порт; реализация может быть встроенной
-  (ledger+axis) или отдельным плагином персистентности;
-- `hellen.model` — LLM-провайдер;
-- `hellen.archive.type` — плагины типов архива (notes/video/skills);
-- `hellen.provider` у Agora — архивный read-only provider, не store.
-
-То есть первый плагин `agent` может обкатать runtime/store, а типы архива
-остаются отдельным семейством плагинов.
+- `hellen.archive.type` — типы архива: agent, notes, video, skills;
+- `hellen.model` — LLM provider;
+- `hellen.tool` — tools;
+- `hellen.provider` — read-only архивный provider Agora.
