@@ -21,6 +21,7 @@
 | [`UI.md`](UI.md) | информационная архитектура интерфейса |
 | [`design/`](design/README.md) | продуктовая проекция, режимы, сценарии, экраны, потоки |
 | [`design/architecture/`](design/architecture/README.md) | интерактивная карта модулей |
+| [`design/QUESTIONS_AND_DECISIONS.md`](design/QUESTIONS_AND_DECISIONS.md) | текущие вопросы и решения |
 | [`adr/`](adr/) | решения уровня экосистемы |
 
 ## Что строим

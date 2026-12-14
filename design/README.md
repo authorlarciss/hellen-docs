@@ -20,6 +20,11 @@
 
 `UI.md` — текущая реализация; `design/` — целевая модель.
 
+## Текущие вопросы
+
+- [`QUESTIONS_AND_DECISIONS.md`](QUESTIONS_AND_DECISIONS.md) — живая
+  заметка по клиентам, ботам, runtime и открытым вопросам.
+
 ## Архитектура
 
 - [`architecture/`](architecture/README.md) — интерактивная карта модулей
