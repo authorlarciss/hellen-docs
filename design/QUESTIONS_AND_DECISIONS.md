@@ -78,6 +78,15 @@
 
 Статус: обсуждается; до реализации нужен отдельный ABI-документ.
 
+### Модель как плагин
+
+- `hellen-agent` не знает конкретного LLM;
+- `hellen.model` — отдельный provider plugin: complete/stream/tools/usage/
+  tokenizer/context metadata;
+- `agent.store` — отдельный контракт для сессий/турнов/контекста/пинов;
+- `hellen.provider` (Agora) и `hellen.model` (LLM) — разные entry groups;
+- product пинит first-party provider; сторонние — явная установка.
+
 ### Контекст: три зоны и static
 
 - окно = X:Y:Z; `b1=X` — жёлтое, `b2=X+Y` — красное; `Z` — резерв ответа;

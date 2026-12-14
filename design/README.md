@@ -25,6 +25,13 @@
 - [`USE_CASES.md`](USE_CASES.md) — 10 пользовательских сценариев и что они
   требуют от архитектуры.
 
+## Провайдеры и исследования
+
+- [`product/model-provider-plugin.md`](product/model-provider-plugin.md) —
+  LLM provider как плагин.
+- [`research/dsh-session-notes.md`](research/dsh-session-notes.md) —
+  наблюдения по DSH-сессиям.
+
 ## Текущие вопросы
 
 - [`QUESTIONS_AND_DECISIONS.md`](QUESTIONS_AND_DECISIONS.md) — живая
