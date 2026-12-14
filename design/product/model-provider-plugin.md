@@ -76,7 +76,7 @@ count_tokens(prompt) -> int | None
 - Entry group: `hellen.model`.
 - `requires_contract` обязателен; несовместимый провайдер отклоняется.
 - Продукт пинит first-party провайдера; сторонние — только явная установка.
-- `hello.model` не должен импортировать `hellen-agent`/`hellen-runtime`.
+- `hellen.model` не должен импортировать `hellen-agent`/`hellen-runtime`.
 
 ## Почему отдельный плагин
 
