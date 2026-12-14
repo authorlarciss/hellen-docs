@@ -25,6 +25,11 @@
 - [`USE_CASES.md`](USE_CASES.md) — 10 пользовательских сценариев и что они
   требуют от архитектуры.
 
+## Агент
+
+- [`product/agent-runtime-store.md`](product/agent-runtime-store.md) —
+  разграничение runtime и store.
+
 ## Провайдеры и исследования
 
 - [`product/model-provider-plugin.md`](product/model-provider-plugin.md) —
