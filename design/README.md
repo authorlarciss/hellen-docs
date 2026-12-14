@@ -20,6 +20,11 @@
 
 `UI.md` — текущая реализация; `design/` — целевая модель.
 
+## Сценарии
+
+- [`USE_CASES.md`](USE_CASES.md) — 10 пользовательских сценариев и что они
+  требуют от архитектуры.
+
 ## Текущие вопросы
 
 - [`QUESTIONS_AND_DECISIONS.md`](QUESTIONS_AND_DECISIONS.md) — живая
