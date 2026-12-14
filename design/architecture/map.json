@@ -64,7 +64,7 @@
       "x": 650,
       "y": 80,
       "status": "mvp",
-      "summary": "HTML-поверхность; читает/пишет через runtime API; не импортирует ядро."
+      "summary": "Клиентская HTML-поверхность: режимы Агенты/Архив/Редактор. Говорит только с runtime API; не импортирует ядро."
     },
     {
       "id": "tg_bots",
@@ -255,20 +255,12 @@
       "description": "Runtime запускает archive engine; единый API для клиентов."
     },
     {
-      "id": "runtime-ui",
-      "from": "runtime",
-      "to": "ui",
-      "kind": "http",
-      "label": "отдаёт UI",
-      "description": "Runtime отдаёт статику UI и API."
-    },
-    {
       "id": "ui-runtime",
       "from": "ui",
       "to": "runtime",
       "kind": "http",
-      "label": "runtime API",
-      "description": "UI читает/пишет через runtime API; Agora больше не обязательна."
+      "label": "HTTP + SSE",
+      "description": "Runtime отдаёт статику UI и API; UI читает/пишет/стримит только через runtime. Отдельного Agora-прокси в продукте нет."
     },
     {
       "id": "tg-runtime",
