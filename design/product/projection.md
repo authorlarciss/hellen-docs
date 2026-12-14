@@ -13,7 +13,7 @@
 | **Ветка** | вариант продолжения с того же места | `Turn.parent_id`/`branch` |
 | **Память** | сжатый фрагмент, который агент помнит | `Summary`/`DynTurn` |
 | **Workspace** | внешний каталог кода, с которым работает агент | path, не импорт |
-| **Архив** | коллекции видео/заметок/артефактов и поиск | Collections + Agora projection |
+| **Архив** | коллекции видео/заметок/артефактов и поиск | Collections + runtime/read model |
 | **Действие** | то, что агент может сделать | tool call |
 | **Разрешение** | запрос подтвердить опасное действие | `Approval` |
 | **Артефакт** | файл/результат, созданный в разговоре | artifact/attachment |
@@ -22,7 +22,7 @@
 
 ## Что пользователь НЕ видит
 
-- `alphabet`, `axis`, `ledger`, `bridge`, `agora`, `agent` как модули;
+- `alphabet`, `axis`, `archive engine`, `ledger`, `bridge`, `agent runtime` как модули;
 - порты, токены, `frame_id`, `rev`, `hellen://`, `s_...`;
 - entry points, контракты, JSONL, lease;
 - «плагин заменил ledger» — такого сценария нет.

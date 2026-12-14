@@ -2,8 +2,10 @@
 
 ## Главное различие
 
-- **Модули ядра** (`alphabet`, `axis`, `ledger`, `bridge`, `agora`,
-  `agent`, `ui`) — не плагины. Продукт собирается из их точных версий.
+- **Модули ядра** (`alphabet`, `axis`, `archive engine`, `ledger`, `bridge`,
+  `runtime`) — не плагины. Продукт собирается из их точных версий.
+- `agent runtime` — обработчик продукта; `ui`/`desk` — клиенты.
+- `agora` — legacy-пакет, не core/runtime.
 - **Плагины** — расширения в заранее определённых точках.
 - **Клиенты** — отдельные приложения/процессы, не плагины ядра.
 
@@ -67,10 +69,11 @@ approval; `read` может быть разрешён политикой.
 
 ## Провайдеры/хранилища/источники
 
-Entry groups: `hellen.provider`, `hellen.storage`, `hellen.source`,
-`hellen.analyzer`. Это не tools: они поставляют данные/поведение, а не
-вызываемые агентом операции. Агора может их обнаруживать; продукт
-по-прежнему использует first-party набор.
+Entry groups: `hellen.storage`, `hellen.source`, `hellen.analyzer`,
+`hellen.export`. Это не tools: они поставляют данные/поведение, а не
+вызываемые агентом операции. Host-модули (archive engine/runtime) сами
+находят их через общий loader; продукт по-прежнему использует first-party
+набор. `hellen.provider` — legacy Agora, не runtime.
 
 ### Типы архива
 

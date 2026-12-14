@@ -72,8 +72,8 @@ Workspace — то, с чем работает агент. Архив — кол
 
 ## Редактирование архива
 
-Agora — read-only. Ручная правка идёт через runtime write API и
-`ArchiveService`:
+Agora — legacy и не участвует в runtime. Ручная правка идёт через
+runtime write API и `ArchiveService`; read-only — scope клиента:
 
 ```text
 UI → /runtime/api/v1/archive/... → ArchiveService → model store

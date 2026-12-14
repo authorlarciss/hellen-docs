@@ -35,7 +35,7 @@ No-cache: правишь `map.json` → F5 → видишь.
 - `agent runtime` — цикл агента; использует archive.type:agent, model,
   tools.
 - `hellen.model` и `hellen.tool` — отдельные plugin families.
-- `runtime` — единый API для desktop/ботов/клиентов; Agora не обязательна.
+- `runtime` — единый API для desktop/ботов/клиентов; Agora вынесена в legacy.
 - `hellen-ui` — клиентская HTML-поверхность: Агенты/Архив/Редактор;
   хостится desk, работает только с runtime API, без импорта ядра.
   В текущей реализации desktop открывает URL, который отдаёт runtime;

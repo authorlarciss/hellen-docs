@@ -32,7 +32,7 @@
 - [`product/archive-types.md`](product/archive-types.md) —
   типы архива, объекты/связи и роль ledger.
 - [`product/core-vs-plugins.md`](product/core-vs-plugins.md) —
-  core-core / core-plugin и место Agora.
+  core-core / core-plugin; Agora — legacy, не runtime.
 
 ## Провайдеры и исследования
 

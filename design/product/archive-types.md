@@ -34,7 +34,7 @@ import/export**, а не «одна таблица».
 - выполняет команды (create/update/link/import/export);
 - хранит текущие объекты в `hellen-axis`;
 - пишет журнал изменений в `hellen-ledger`;
-- отдаёт read-only проекции через provider/Agora.
+- отдаёт read-only проекции через runtime API / bridge.
 
 ## Роль hellen-ledger
 
@@ -60,12 +60,13 @@ event: agent.turn.appended     {parent:..., branch:...}
 Session/Turn — это объекты `archive.type: agent`, а не типы ledger-а.
 Ledger лишь хранит их историю.
 
-## Где Agora и bridge
+## Где bridge и runtime
 
 - `hellen-axis` — текущая queryable-модель (entities/facets).
 - `hellen-ledger` — append-only история изменений.
-- `hellen-bridge` — проекция ledger/архива в axis/read model для Agora.
-- `hellen-agora` — read-only gateway.
+- `hellen-bridge` — проекция ledger/архива в axis/read model.
+- `hellen-runtime` — единый API; read-only задаётся scope клиента.
+- `hellen-agora` — legacy-пакет, в runtime не запускается.
 
 ## Agent runtime
 

@@ -14,7 +14,7 @@
 - **hellen-axis** — текущие объекты и фасеты.
 - **hellen-ledger** — generic append-only event journal.
 - **hellen.model** — LLM provider.
-- **hellen-agora** — read-only gateway.
+- **hellen-agora** — legacy-пакет, не участвует в runtime.
 
 ```text
 agent.runtime
@@ -52,4 +52,4 @@ Ledger — журнал событий всех archive types, а не хран�
 - `hellen.archive.type` — типы архива: agent, notes, video, skills;
 - `hellen.model` — LLM provider;
 - `hellen.tool` — tools;
-- `hellen.provider` — read-only архивный provider Agora.
+- `hellen.provider` — legacy-группа Agora (не runtime).

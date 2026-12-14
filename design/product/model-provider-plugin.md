@@ -9,17 +9,17 @@
 ```text
 runtime
   → agent.runtime
-      → agent.store        (sessions/turns/context/pins)
-      → model              (LLM provider)
+      → archive.type: agent (sessions/exchanges/pins/context)
+      → model               (LLM provider)
           → HTTP / local / test
 ```
 
 - `agent.runtime` — цикл, роли, tools, контекст, компакция, approvals.
-- `agent.store` — durable сессии/турны/пины/выжимки/settings.
+- `archive.type: agent` + archive engine — durable сессии/турны/пины/выжимки/settings.
 - `model` — вызов LLM, streaming, tools, usage, tokenizer, context metadata.
 - `http`-провайдер — только одна реализация `model`; `command`/echo —
   тестовые реализации.
-- `hellen.provider` у Agora — про архивные provider/storage, не про LLM;
+- `hellen.provider` (legacy Agora) — про архивные provider/storage, не про LLM;
   не смешивать entry groups.
 
 ## Контракт `hellen.model`
