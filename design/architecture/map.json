@@ -46,7 +46,7 @@
       "x": 80,
       "y": 80,
       "status": "scaffold",
-      "summary": "Electron-оболочка: нативное окно, трей, updater. Запускает runtime; не импортирует ядро."
+      "summary": "Electron-оболочка: нативное окно, трей, updater. Запускает runtime sidecar и хостит UI; не импортирует ядро."
     },
     {
       "id": "runtime",
@@ -55,7 +55,7 @@
       "x": 360,
       "y": 80,
       "status": "mvp",
-      "summary": "Composition root: запускает agent runtime, archive engine и UI; выбирает data dir; единый API."
+      "summary": "Composition root: запускает agent runtime и archive engine; headless API для desktop/ботов/клиентов; выбирает data dir."
     },
     {
       "id": "ui",
@@ -64,7 +64,7 @@
       "x": 650,
       "y": 80,
       "status": "mvp",
-      "summary": "Клиентская HTML-поверхность: режимы Агенты/Архив/Редактор. Говорит только с runtime API; не импортирует ядро."
+      "summary": "Клиентская HTML-поверхность: Агенты/Архив/Редактор. Хостится desk; говорит только с runtime API; не импортирует ядро."
     },
     {
       "id": "tg_bots",
@@ -236,7 +236,7 @@
       "to": "runtime",
       "kind": "spawn",
       "label": "запуск / ready URL",
-      "description": "Desk запускает runtime как sidecar и загружает loopback URL."
+      "description": "Desk запускает runtime как sidecar и получает loopback URL/токен."
     },
     {
       "id": "runtime-agent",
@@ -260,7 +260,7 @@
       "to": "runtime",
       "kind": "http",
       "label": "HTTP + SSE",
-      "description": "Runtime отдаёт статику UI и API; UI читает/пишет/стримит только через runtime. Отдельного Agora-прокси в продукте нет."
+      "description": "UI читает/пишет/стримит только через runtime API; отдельного Agora-прокси в продукте нет."
     },
     {
       "id": "tg-runtime",
@@ -413,6 +413,14 @@
       "kind": "data",
       "label": "passes root",
       "description": "Runtime выбирает data dir и передаёт root archive engine; сам не читает журнал."
+    },
+    {
+      "id": "desk-ui",
+      "from": "desk",
+      "to": "ui",
+      "kind": "http",
+      "label": "hosts / loads UI",
+      "description": "Electron загружает UI в окно. В целевом продукте UI-бандл локальный/встроенный; в текущей реализации desk открывает URL, который отдаёт runtime."
     }
   ]
 }
