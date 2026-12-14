@@ -44,7 +44,7 @@
       "label": "hellen-desk",
       "group": "product",
       "x": 80,
-      "y": 80,
+      "y": 70,
       "status": "scaffold",
       "summary": "Electron-оболочка: нативное окно, трей, updater. Запускает runtime sidecar и хостит UI; не импортирует ядро."
     },
@@ -52,8 +52,8 @@
       "id": "runtime",
       "label": "hellen-runtime",
       "group": "product",
-      "x": 360,
-      "y": 80,
+      "x": 380,
+      "y": 70,
       "status": "mvp",
       "summary": "Composition root: запускает agent runtime и archive engine; headless API для desktop/ботов/клиентов; выбирает data dir."
     },
@@ -61,8 +61,8 @@
       "id": "ui",
       "label": "hellen-ui",
       "group": "product",
-      "x": 650,
-      "y": 80,
+      "x": 80,
+      "y": 200,
       "status": "mvp",
       "summary": "Клиентская HTML-поверхность: Агенты/Архив/Редактор. Хостится desk; говорит только с runtime API; не импортирует ядро."
     },
@@ -70,8 +70,8 @@
       "id": "tg_bots",
       "label": "hellen-tg-*",
       "group": "product",
-      "x": 940,
-      "y": 80,
+      "x": 700,
+      "y": 70,
       "status": "planned",
       "summary": "Отдельные боты по доменам; каждый подключается к одному runtime по HTTP/ACP со своими scopes."
     },
@@ -80,7 +80,7 @@
       "label": "hellen-alphabet",
       "group": "core",
       "x": 80,
-      "y": 330,
+      "y": 360,
       "status": "released",
       "summary": "Address, Provenance, открытый Kind, Capability. Базовый словарь."
     },
@@ -89,7 +89,7 @@
       "label": "hellen-axis",
       "group": "core",
       "x": 310,
-      "y": 330,
+      "y": 360,
       "status": "released",
       "summary": "Оси, фасеты, сущности, запросы. Текущая queryable-модель."
     },
@@ -98,7 +98,7 @@
       "label": "hellen-ledger",
       "group": "core",
       "x": 540,
-      "y": 330,
+      "y": 360,
       "status": "refactor",
       "summary": "Generic append-only event journal: seq/lease/replay/audit. Не знает Session/Turn; payload от archive type."
     },
@@ -106,8 +106,8 @@
       "id": "bridge",
       "label": "hellen-bridge",
       "group": "core",
-      "x": 770,
-      "y": 330,
+      "x": 780,
+      "y": 470,
       "status": "released",
       "summary": "Проекция ledger/архива в axis/read model для query и внешних surface."
     },
@@ -116,7 +116,7 @@
       "label": "archive engine",
       "group": "core",
       "x": 1000,
-      "y": 330,
+      "y": 360,
       "status": "planned",
       "summary": "Ядро архива: регистрирует archive.type plugins, валидирует объекты/связи, команды, import/export."
     },
@@ -124,8 +124,8 @@
       "id": "agent",
       "label": "agent runtime",
       "group": "core",
-      "x": 1230,
-      "y": 330,
+      "x": 1260,
+      "y": 360,
       "status": "released",
       "summary": "Роли, модель, tools, context assembly, approvals, compaction. Работает с archive.type:agent."
     },
@@ -133,8 +133,8 @@
       "id": "type_agent",
       "label": "archive.type: agent",
       "group": "plugin",
-      "x": 80,
-      "y": 600,
+      "x": 780,
+      "y": 650,
       "status": "planned",
       "summary": "Session, Exchange, Step, ToolCall, Pin, Summary, Compaction; связи и инварианты сессий."
     },
@@ -142,8 +142,8 @@
       "id": "type_notes",
       "label": "archive.type: notes",
       "group": "plugin",
-      "x": 310,
-      "y": 600,
+      "x": 1000,
+      "y": 650,
       "status": "planned",
       "summary": "Заметки/коллекции, шаблоны, связи-дерево, import/export Markdown."
     },
@@ -151,8 +151,8 @@
       "id": "type_skills",
       "label": "archive.type: skills",
       "group": "plugin",
-      "x": 540,
-      "y": 600,
+      "x": 1220,
+      "y": 650,
       "status": "planned",
       "summary": "Skill, Bonus, Tree; schema/relations/views; экспорт datapack."
     },
@@ -160,8 +160,8 @@
       "id": "model",
       "label": "hellen.model",
       "group": "plugin",
-      "x": 770,
-      "y": 600,
+      "x": 1440,
+      "y": 650,
       "status": "planned",
       "summary": "LLM provider plugin: complete/stream/tools/usage/tokenizer/context_window/max_output."
     },
@@ -169,8 +169,8 @@
       "id": "tools",
       "label": "hellen.tool",
       "group": "plugin",
-      "x": 1000,
-      "y": 600,
+      "x": 1660,
+      "y": 650,
       "status": "planned",
       "summary": "Tool plugins и MCP-адаптер: schema, risk, approval, scopes, audit."
     },
@@ -179,7 +179,7 @@
       "label": "axis store",
       "group": "data",
       "x": 80,
-      "y": 880,
+      "y": 900,
       "status": "mvp",
       "summary": "Текущие объекты и фасеты archive types; queryable read model."
     },
@@ -188,7 +188,7 @@
       "label": "ledger journal",
       "group": "data",
       "x": 310,
-      "y": 880,
+      "y": 900,
       "status": "mvp",
       "summary": "Durable append-only журнал событий; replay/audit/lease."
     },
@@ -197,7 +197,7 @@
       "label": "Summary archive",
       "group": "data",
       "x": 540,
-      "y": 880,
+      "y": 900,
       "status": "planned",
       "summary": "Ручные SummaryArtifact: attachable к любому диалогу; не заменяют сообщения."
     },
@@ -205,8 +205,8 @@
       "id": "workspace",
       "label": "Workspace",
       "group": "external",
-      "x": 770,
-      "y": 880,
+      "x": 780,
+      "y": 900,
       "status": "concept",
       "summary": "Внешний каталог кода; не импортируется; доступ tools по roots и approvals."
     },
@@ -214,8 +214,8 @@
       "id": "legacy_agora",
       "label": "hellen-agora",
       "group": "legacy",
-      "x": 1000,
-      "y": 880,
+      "x": 1040,
+      "y": 900,
       "status": "legacy",
       "summary": "Legacy read-only gateway/registry. В runtime продукта не запускается; остаётся пакетом совместимости."
     },
@@ -224,7 +224,7 @@
       "label": "hellen-omicron",
       "group": "dev",
       "x": 80,
-      "y": 1060,
+      "y": 1070,
       "status": "dev",
       "summary": "Генератор/check проектов. Не часть runtime-продукта."
     }
@@ -397,22 +397,6 @@
       "kind": "data",
       "label": "summary object",
       "description": "Summary/Compaction — объекты archive.type:agent; archive engine хранит их в axis."
-    },
-    {
-      "id": "runtime-axis",
-      "from": "runtime",
-      "to": "axis_store",
-      "kind": "data",
-      "label": "passes root",
-      "description": "Runtime выбирает data dir и передаёт root archive engine; сам не читает объекты."
-    },
-    {
-      "id": "runtime-journal",
-      "from": "runtime",
-      "to": "ledger_journal",
-      "kind": "data",
-      "label": "passes root",
-      "description": "Runtime выбирает data dir и передаёт root archive engine; сам не читает журнал."
     },
     {
       "id": "desk-ui",

@@ -15,7 +15,7 @@ No-cache: правишь `map.json` → F5 → видишь.
 
 ## Что на карте
 
-21 узел, 24 связи.
+21 узел, 22 связи.
 
 - **Продукт:** `hellen-desk`, `hellen-runtime`, `hellen-ui`, `hellen-tg-*`.
 - **Ядро:** `alphabet`, `axis`, `ledger`, `bridge`, `archive engine`,
@@ -36,6 +36,8 @@ No-cache: правишь `map.json` → F5 → видишь.
   tools.
 - `hellen.model` и `hellen.tool` — отдельные plugin families.
 - `runtime` — единый API для desktop/ботов/клиентов; Agora вынесена в legacy.
+- `runtime` не имеет прямых рёбер к axis/ledger: roots передаёт archive
+  engine/agent; данные читает/пишет archive engine.
 - `hellen-ui` — клиентская HTML-поверхность: Агенты/Архив/Редактор;
   хостится desk, работает только с runtime API, без импорта ядра.
   В текущей реализации desktop открывает URL, который отдаёт runtime;
