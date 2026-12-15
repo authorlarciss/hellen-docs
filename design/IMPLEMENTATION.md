@@ -401,3 +401,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   agents/sessions; tests 28 passed, mypy 26.
 - In-memory no replay; slow clients drop; message text in session.message_sent;
   approval.created only API path; no streaming POST.
+
+
+## Streaming chat endpoint
+
+- `hellen-runtime` `cd9a48f`: POST /api/v1/sessions/{id}/messages/stream
+  SSE message.start/delta/done/error; sessions.write; timeout 60s; disconnect
+  cleanup; capabilities sessions.stream.
+- Stream path uses responder/send_stream, not ToolLoop; approval_id →
+  stream_approval_unsupported; no replay/resume; errors after SSE HTTP 200.
