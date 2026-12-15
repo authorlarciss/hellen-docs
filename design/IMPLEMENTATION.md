@@ -235,3 +235,15 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   from runtime path.
 - Next: remove legacy hellen-agora API/provider code and retire
   hellen-ledger/hellen-bridge packages/deps; auth/runtime loop for archive HTTP.
+
+
+## Legacy Agora read-only path retired
+
+- `hellen-agora` `a27accd`: removed AgoraApi/http_api/http_server,
+  build_api, PluginRegistry/IProvider/AgoraResolver/builtin ledger provider,
+  old tests; removed hellen-bridge dependency; new ArchiveApi/ArchiveEngine/
+  ArchiveTypeRegistry/ArchiveHandler remain.
+- agora: 42 tests passed, mypy 81, import-linter.
+- runtime: 12 passed with new archive path.
+- Legacy hellen-bridge/hellen-ledger packages still exist but no longer
+  transitive via agora; retire them next.
