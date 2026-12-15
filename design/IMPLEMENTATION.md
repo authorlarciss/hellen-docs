@@ -310,3 +310,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   ChatResult.tool_steps/tool_loop/tool_calls/tool_results.
 - ToolStep/ToolCall пока не в archive storage; stream/edit/regenerate fallback.
 - next: persist ToolStep/ToolCall via ArchiveSessionStore.
+
+
+## ToolStep persisted in archive storage
+
+- `hellen-harness` `771e83a`: `hellen.agent.step` axes + ArchiveSessionStore
+  append_steps/list_steps; ArchiveSessionLog methods; SessionService.send
+  saves steps after agent turn; AgentRuntime.steps; tests memory/JSON/reopen.
+- step_input/output JSON default=str; no own step id exposed; no transaction
+  turn+steps; stream/edit/regenerate not yet; list_steps scans entities.
