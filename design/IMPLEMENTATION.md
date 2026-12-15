@@ -493,3 +493,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   result; restored send falls back to sessions.send; tests 39 passed.
 - Checkpoint entity id agent_<agent_id>; no in-memory orchestrator handle after
   restart; list scans entities; inbox JSON default=str.
+
+
+## Unified runtime archive entities
+
+- `hellen-runtime` `4f1b6ee`: RuntimeApi serves /api/v1/entities and
+  /entities/{id} over shared ArchiveEngine; archive.read scope; ETag/304;
+  X-Agora-Api compatibility; runtime no separate archive server; tests 41.
+- archive.write reserved; archive_http remains unused; UI still X-Agora-Api
+  until migration.
