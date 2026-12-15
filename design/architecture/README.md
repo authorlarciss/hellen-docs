@@ -15,12 +15,13 @@ No-cache: правишь `map.json` → F5 → видишь.
 
 ## Что на карте
 
-17 узлов, 22 связи.
+18 узлов, 22 связи.
 
 - **Клиенты/runtime:** runtime, desk/desk-ui, tg-bot/tg-ui, mobile.
 - **Ядро:** alphabet, axis, storage, agora (archive engine), hellen-agent.
 - **Плагины:** archive.type: agent/notes/skills, hellen.model, hellen.tool.
 - **Внешнее:** workspace.
+- **Tooling:** hellen-omicron (шаблон этики/структуры кода; не runtime).
 
 ## Ключевые решения
 

@@ -24,6 +24,10 @@
     "external": {
       "label": "Внешнее",
       "color": "#ff7b72"
+    },
+    "tooling": {
+      "label": "Tooling",
+      "color": "#b794f6"
     }
   },
   "nodes": [
@@ -179,6 +183,15 @@
       "y": 930,
       "status": "concept",
       "summary": "Внешний проект/каталог; ProjectRef хранится в archive.type: agent, файлы не копируются."
+    },
+    {
+      "id": "omicron",
+      "label": "hellen-omicron",
+      "group": "tooling",
+      "x": 80,
+      "y": 930,
+      "status": "dev",
+      "summary": "Шаблон структуры и этики кода; генератор/check проектов. Не входит в runtime."
     }
   ],
   "edges": [
