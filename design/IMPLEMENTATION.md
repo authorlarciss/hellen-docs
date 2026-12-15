@@ -192,3 +192,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - Все harness tests проходят; mypy 133 files.
 - Следующий шаг: перенести dyn/lease в archive type/runtime, вынести DTO из
   hellen_ledger, затем удалить ledger/bridge.
+
+
+## dyn через archive storage
+
+- `hellen-harness` `ef50322`: `dyn.json` sidecar удалён; DynTurn хранится
+  как `hellen.agent.summary` (summary_kind=dyn) через ArchiveEngine/storage.
+- `ArchiveSessionStore.append_dyn/list_dyn`; `ArchiveSessionLog.dyn/write_dyn`;
+  тесты memory/JSON + reopen.
+- Lease остаётся in-memory; `read()` не включает dyn; list_dyn/history
+  сканируют entities; covers_from/to 0-based positions.
