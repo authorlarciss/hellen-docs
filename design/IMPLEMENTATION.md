@@ -180,3 +180,15 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - Не подключён к SessionService/bootstrap; ledger остаётся default.
 - Следующий шаг: переключить SessionService/bootstrap на ArchiveSessionLog,
   затем удалить ledger/bridge.
+
+
+## Default runtime on archive session log
+
+- `hellen-harness` `8edc779`: bootstrap/SessionService/RangeSummaryService
+  переключены на ArchiveEngine + ArchiveSessionStore + ArchiveSessionLog;
+  LedgerSessionLog/Ledger больше не в default path.
+- `862080b`: исправлен порядок list_sessions по provenance времени создания.
+- `dyn` пока sidecar `dyn.json`; lease in-memory; ledger DTO импорты остаются.
+- Все harness tests проходят; mypy 133 files.
+- Следующий шаг: перенести dyn/lease в archive type/runtime, вынести DTO из
+  hellen_ledger, затем удалить ledger/bridge.
