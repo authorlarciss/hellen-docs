@@ -91,10 +91,12 @@
 ### `hellen-runtime` (runtime-clients)
 
 1. Dedicated asyncio event loop — **сделано** (`94fe8d9`, `RuntimeWorker`).
-2. `SessionLeaseManager` + heartbeat — **частично** (`94fe8d9`): acquire/
-   heartbeat/release/status/expiry; один lease ещё не объединён с agent.
-3. Runtime API `/health`, `/capabilities`, `/api/v1`, ready JSON — **далее**.
-4. Agents API (in-memory) + ProjectScope; DSH bridge — временный adapter.
+2. `SessionLeaseManager` + heartbeat — **сделано** (`94fe8d9`); один lease
+   ещё не объединён с agent.
+3. Runtime API `/health`, `/capabilities`, `/api/v1`, ready JSON — **сделано**
+   (`075c5bb`): health/capabilities/lease endpoints, additive ready JSON.
+4. Agents API (in-memory) + ProjectScope; DSH bridge — временный adapter —
+   **далее**.
 
 Осталось после `94fe8d9`: объединить runtime lease с `SessionService`
 lease (heartbeat/TTL 900), перевести agent HTTP на runtime-loop, добавить
