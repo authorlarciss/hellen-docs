@@ -154,5 +154,7 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - Тест загрузки через Agora `ArchiveTypeRegistry` проходит.
 - `hellen-agora` `d8efaa7`: manifest axes/kind_policies + sync в
   StorageSchema; canonical axes/kind policies применяются storage.
-- `axis_ids`/manifest axes harness ещё не заполнены; harness всё ещё на
-  ledger/runtime; миграция на ArchiveEngine/storage — следующий шаг.
+- `hellen-harness` `87d1bc3`: 11 kinds + 84 axes + kind policies;
+  `tool_effect`; sync через Agora проверен.
+- Harness всё ещё на legacy ledger/runtime; миграция на ArchiveEngine/storage —
+  следующий шаг.
