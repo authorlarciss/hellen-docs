@@ -87,8 +87,9 @@ GitHub-репозитории `hellen-ledger` и `hellen-bridge` архивир�
   ToolRegistry, ToolDispatcher/policy/scopes/approval/audit, EchoTool.
 - `hellen-harness` `da87f3f`: model plugin слой `hellen.model` — ModelManifest/
   ModelProfile/ModelRegistry/EchoModelProvider; ModelBinding.profile.
-  Следующий шаг — model/tool loop + archive/workspace tools + policy/approval
-  integration.
+- `hellen-harness` `0b9af2e`: minimal model/tool loop (ToolLoop/ToolStep/
+  ToolLoopResult, EchoTool) — пока не подключён к SessionService/stream.
+  Следующий шаг — wiring ToolLoop в SessionService + archive/workspace tools.
 - После него:
   1. подключить tool calls к model/harness loop;
   2. `archive`/`workspace` tools через Agora/storage;

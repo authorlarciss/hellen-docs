@@ -293,3 +293,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   contract gate/rejected;
 - no production entry point; echo provider not wired into SessionService/tool loop;
 - tokenizer metadata only; model loop not integrated.
+
+
+## Minimal model/tool loop
+
+- `hellen-harness` `0b9af2e`: ResponderReply.tool_calls + ChatRequest.tools/tool_results;
+  ToolStep/ToolLoopResult; ToolLoop with model→tools→results→final, max iterations,
+  timeout; EchoTool; tests success/multi/deny/approval/error/limit/timeout.
+- Пока не подключён к SessionService/stream/runtime; шаги не сохраняются в archive.
