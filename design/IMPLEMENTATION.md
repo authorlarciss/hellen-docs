@@ -144,3 +144,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - Проверки: storage 25, harness, agora, axis — зелёные.
 - Remote/PyPI/pending publisher — ещё не настроены.
 - `hellen-axis` пока содержит физические реализации; adapter временный.
+
+
+## archive.type: agent manifest
+
+- `hellen-harness` `786aa86`: entry point `hellen.archive.type = hellen.agent`
+  + минимальный `ArchiveTypeManifest` (session/exchange/turn/step/pin/note/
+  summary/compaction_checkpoint/model_profile/project_ref).
+- Тест загрузки через Agora `ArchiveTypeRegistry` проходит.
+- `axis_ids` пока пуст; harness всё ещё на ledger/runtime; миграция на
+  ArchiveEngine/storage — следующий шаг.
