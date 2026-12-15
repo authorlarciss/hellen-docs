@@ -1,6 +1,6 @@
 # Packaging и namespace
 
-Статус: proposal к обсуждению перед новыми публикациями.
+Статус: решение принято (2026-12-15): `hellen-storage` — отдельный проект; `hellen-agent` → `hellen-harness`.
 
 ## Уровни namespace
 
@@ -68,8 +68,10 @@ rename).
 
 ## Что решить
 
-1. Принимаем ли `hellen-harness` или `hellen-agent-runtime`.
-2. Создаём ли `hellen-storage` сразу или временно оставляем storage внутри
-   `hellen-axis`.
-3. Оставляем ли `hellen-agora` как имя archive engine (рекомендация: да).
-4. Нужен ли отдельный `hellen-agent-type` пакет сейчас (рекомендация: нет).
+1. `hellen-harness` — принято; `hellen-agent` retired/архив.
+2. `hellen-storage` — отдельный проект; `hellen-axis` не содержит физическую
+   реализацию хранилища. Зависимость: `storage → axis → alphabet`;
+   `agora → storage`; `harness → agora`.
+3. `hellen-agora` — имя archive engine остаётся (тот же PyPI-проект, major).
+4. `hellen-agent-type` сейчас не создаём: `archive.type: agent` entry point
+   в `hellen-harness`.

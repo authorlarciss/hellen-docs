@@ -119,3 +119,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   `hellen-ledger`/`hellen-bridge` из продукта.
 - PyPI: pending publishers не нужны; `hellen-agora` перевыпускается под тем
   же именем; ledger/bridge — retired, без новых релизов.
+
+
+## Решения по пакетам (2026-12-15)
+
+- `hellen-agent` переименовывается в `hellen-harness` (import `hellen_harness`).
+- `hellen-storage` — отдельный проект; `hellen-axis` не знает физическую
+  реализацию storage; `storage` зависит от axis/alphabet; Agora — от storage.
+- `hellen-agora` сохраняет имя; старый read-only API — legacy.
+- Новые PyPI pending publishers: `hellen-storage`, `hellen-harness`.
+- `hellen-agent`, `hellen-ledger`, `hellen-bridge` — retired.
