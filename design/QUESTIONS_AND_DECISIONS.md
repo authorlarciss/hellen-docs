@@ -24,6 +24,38 @@
   `hellen-agent` — опциональный;
 - `runtime` не читает storage напрямую.
 
+### Locks и identity
+
+- session lock — `hellen-runtime` (один agent cycle/compaction/branch switch
+  на сессию); `hellen-agent` сессиями не управляет;
+- Agora — namespace, регистрация типов, mutation/rev/CAS и короткие lock;
+- storage — финальный CAS/append-only/физический lock;
+- identity из вызова: runtime → user; hellen-agent → session/agent;
+  agent.tool → agent/tool; Agora нормализует в `CommandContext`.
+
+### Pins и notes
+
+- Pin — пользователь, Note — агент;
+- user: CRUD pins, read/clean notes, не пишет notes;
+- agent: CRUD notes, read pins, не пишет pins;
+- session-scoped, не сжимаются, переживают смену ветки;
+- memory block после raw tail: system → summary → tail → pins/notes →
+  current prompt; сортировка priority/order/created_at;
+- workspace notes отдельно, не автоматически в контексте;
+- cross-session только явный attach/copy с provenance.
+
+### Tooling
+
+- `hellen-omicron` возвращён в карту как tooling-узел: шаблон
+  структуры/этики кода, generator/check; не runtime.
+
+### AxisLar review
+
+- сохранить axes/facets/sparsity/reference/owners/rev/artifacts/query;
+- изменить глобальную schema на TypeConfig с пользовательскими осями;
+- добавить actor ACL и immutable/append-only;
+- см. `design/product/axislar-review.md`.
+
 ### Ядро объектов
 
 - `alphabet` — словарь Address/Provenance/Kind/Capability;

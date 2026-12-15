@@ -218,6 +218,17 @@ prompt = C2 + raw cut2+1..tip
 В `C2` входит предыдущая выжимка + часть хвоста до нового `cut`; последние
 сообщения остаются сырыми. Это пере-сжатие, не сумма выжимок.
 
+### Memory block: pins/notes
+
+- `Pin` — пользовательская заметка; `Note` — заметка агента;
+- session-scoped, не сжимаются, переживают смену ветки;
+- идут после raw tail, перед текущим prompt, чтобы не ломать
+  system/summary/tail prefix;
+- сортировка внутри блока: priority/order/created_at;
+- workspace notes — отдельно, не автоматически в контексте;
+- перенос в другой чат — только явным attach/copy с provenance;
+- компакция не покрывает pins/notes.
+
 ### Sealed prefix и ветки
 
 - raw graph сохраняется;

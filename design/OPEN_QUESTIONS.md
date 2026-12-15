@@ -28,10 +28,21 @@
   раздаёт клиентам.
 - `archive.type: agent` и `hellen-agent` можно поставлять одним
   дистрибутивом с двумя entry points; тип не импортирует агент.
+- Locks: runtime — session lease; agora — namespace/type-registration и
+  mutation/rev/CAS; storage — финальный CAS/append-only.
+- Identity из вызова: runtime — user, hellen-agent — session/agent,
+  agent.tool — agent/tool; agora нормализует в CommandContext.
+- Pins — пользовательские, notes — агентские; session-scoped, не
+  сжимаются, переживают смену ветки; workspace notes — отдельно.
+- Memory block идёт после raw tail; cross-session transfer только явный.
+- `hellen-omicron` — tooling: шаблон этики/структуры кода, не runtime.
+- AxisLar review: сохранить axes/facets/sparsity/reference/owners/rev/
+  artifacts; изменить глобальную schema на TypeConfig, добавить actor ACL
+  и immutable/append-only.
 
 ## P0 — решить сейчас
 
-### 1. `archive.type` ABI + настраиваемые оси
+### 1. `archive.type` ABI + настраиваемые оси (основной P0)
 
 Нужно определить:
 
@@ -75,18 +86,22 @@ tool  → agent.type append_turn    (только append)
 
 ### 3. Context assembly: pins/notes/summary/tail
 
-Нужно определить:
+Уже предложено:
 
-- какие object kinds являются pins/notes памяти (session-scoped);
-- что никогда не сжимается (pins/notes);
-- порядок контекста: system → pins/notes → summary → raw tail → current;
-- сортировка: priority/order/created_at/seq;
-- как notes/pins попадают в compaction preview;
-- static vs dynamic: static не делает per-pair dyn; компакция целого
-  контекста;
-- лимиты на notes/pins и что делать, если их слишком много.
+- Pin — user, Note — agent; session-scoped, не сжимаются;
+- порядок: system → summary → raw tail → pins/notes → current prompt;
+- memory block внутри сортируется priority/order/created_at;
+- branch-specific — exchanges/summary/tail; необратимые session-объекты
+  включены во всех ветках;
+- cross-session только явный attach/copy с provenance.
 
-Это решение нужно до реализации compaction и context builder.
+Осталось решить:
+
+- точная сортировка memory block: priority vs created_at;
+- лимиты pins/notes и поведение при переполнении;
+- как notes/pins показываются в compaction preview;
+- формальная модель «необратимых session-объектов»;
+- static/dynamic подтверждение на уровне конфига.
 
 ### 4. Storage contract (минимальный)
 
@@ -110,12 +125,16 @@ tool  → agent.type append_turn    (только append)
 
 ### 6. Auth/scopes/session mapping — базовый минимум
 
-- токен на клиента/бота;
-- scopes: archive.read/write, agent.chat, approval, model.read;
-- session lock в runtime;
-- identity `(user, bot_id, chat_id, thread_id) → session`;
-- локальный runtime и серверный runtime — разные сессии;
-- remote/серверный UI и TLS — позже.
+Уже решено:
+
+- один локальный runtime; сервер — отдельный runtime/сессии/UI;
+- session lease в runtime;
+- identity из вызова (runtime=user, hellen-agent=session,
+  tool=agent/tool);
+- токен на клиента/бота, scopes.
+
+Осталось: concrete token format/scopes/session mapping и проверка
+approval в Telegram.
 
 ### 7. ModelProfile schema в agent ABI
 
@@ -145,7 +164,9 @@ tool  → agent.type append_turn    (только append)
 - audit-таблица для изменяемых настроек (если ревизий недостаточно);
 - media/blob dedup/GC;
 - масштабирование нескольких runtime;
-- миграция legacy данных (не нужна — hard cut).
+- миграция legacy данных (не нужна — hard cut);
+- точная реализация memory block/limits;
+- точная implementation session lease/CommandContext.
 
 ## Что делать прямо сейчас
 
