@@ -48,7 +48,7 @@
 |---|---|---|
 | **alphabet** | Address, Provenance, Kind, Capability; общий словарь | не хранит, не фильтрует |
 | **axis** | оси/фасеты/объекты, фильтрация, сортировка | не знает, как и где хранить |
-| **storage** | физическое хранилище: объекты, ревизии, CAS/lease, append-only constraints, доступ к axis | не знает плагинов и LLM |
+| **storage** | физическое хранилище: объекты, ревизии, CAS/lease, append-only constraints, blob-копии, доступ к axis | не знает плагинов и LLM |
 | **agora** | archive engine: хост `archive.type`, команды, связи, import/export, scopes/actors | не знает LLM и `hellen-agent` |
 | **archive.type*** | schema типа архива: object kinds, оси, связи, шаблоны, views, projections | не выбирает физический backend |
 | **hellen-agent** | runtime-обработчик агентов: цикл, model/tool plugins, context, compaction | не пишет настройки сессии и старые turn-ы |
@@ -99,6 +99,14 @@ core, может описывать несколько object kinds.
 immutable kinds. Отдельного `ledger` нет; история turn-ов — это сами
 turn-ы, история изменяемых объектов — ревизии.
 
+### Память и сборка контекста
+
+`Pin`/`Note` — session-scoped объекты `archive.type: agent`; они не
+сжимаются. Компакция покрывает exchange-и, но не pins/notes. Порядок
+сборки: system/role → pins/notes → summary → raw tail → текущий prompt;
+внутри pins/notes — priority/order/created_at. Static не делает per-pair
+dyn, но допускает ручную компакцию всего контекста по тем же b1/b2.
+
 ### Актёры
 
 | Актор | Права |
@@ -111,6 +119,17 @@ turn-ы, история изменяемых объектов — ревизии
 
 `archive.type` не является физическим хранилищем: один storage может
 обслуживать notes, video, skills и agent одновременно.
+
+### TypeConfig и настраиваемые оси
+
+`ArchiveTypeManifest` задаёт object kinds/relations/invariants/default axes.
+`ArchiveTypeConfig` хранит пользовательскую конфигурацию осей/шаблонов/
+views/projections для конкретного архива/типа. Плагин поставляет defaults
+и валидаторы, пользователь может добавлять/менять оси. Для agent-типа
+Session/Turn/инварианты фиксированы, дополнительные оси — настраиваемые.
+Для video-типа object kinds Video/Collection/Person фиксированы, а axes
+(title, duration, mood, series...) настраиваются. Физический backend
+выбирает storage, не type plugin.
 
 ## 6. Агент и модели
 
@@ -144,6 +163,12 @@ user → runtime → hellen-agent (capabilities + validation)
 - Runtime не имеет прямых чтений/записей storage: только через handler.
 - **desk** — нативный shell; **desk-ui** — UI; desk хостит UI и может
   запускать runtime только в native bundle.
+- **draft** — неотправленный ввод; хранится в session/UI state, не
+  привязан к ветке; на red send запрещён, при смене ветки warning
+  пересчитывается; модалки нет.
+- **notifications** — handler отдаёт события, runtime агрегирует и
+  рассылает подписанным клиентам; transport (SSE/WS/polling) — дело
+  клиента.
 - **tg-bot** — Telegram-транспорт/команды; **tg-ui** — представление и
   capability mapping; один путь `user ↔ tg-bot ↔ tg-ui ↔ runtime`.
 - **mobile** — отдельный бандл runtime+storage или remote-клиент.
