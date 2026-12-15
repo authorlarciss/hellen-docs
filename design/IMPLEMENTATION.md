@@ -211,3 +211,14 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - Прямых импортов hellen_ledger в harness больше нет; direct dependency
   удалена. Транзитивно ledger ещё через agora→bridge.
 - Legacy LedgerSessionLog удалён; lease in-memory; dyn/archive path.
+
+
+## Runtime lease backend integration
+
+- `hellen-harness` `dae98f1`: `ISessionLeaseBackend` optional; ArchiveSessionLog
+  delegates acquire/heartbeat/release; fallback in-memory.
+- `hellen-runtime` `cb49821`: RuntimeLeaseBackend + build_runtime lease_backend;
+  runtime API and harness share SessionLeaseManager.
+- Runtime full tests: 11 passed, 1 failed — legacy Agora `build_api(ledger_root)`
+  read path не видит archive sessions (harness now archive storage).
+- Следующий срез: ArchiveApi поверх ArchiveEngine для runtime/UI archive.
