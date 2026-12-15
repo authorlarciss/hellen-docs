@@ -419,3 +419,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   max_iterations/timeout/approval error; tests.
 - SessionService.stream/runtime stream ещё не подключены к streaming ToolLoop;
   streaming steps не сохраняются в archive; incremental tool-call deltas нет.
+
+
+## Streaming ToolLoop wired to SessionService.send_stream
+
+- `hellen-harness` `15e1cae`: StreamKind tool_call/tool_result/error;
+  send_stream optional approval_id/tool_loop; mapping and steps after DONE;
+  AgentRuntime.stream approval_id/tool_loop; HTTP SSE new events; tests
+  approval flow/disconnect/fallback.
+- On streaming ERROR agent-turn/steps not saved; pre-tool delta not in history;
+  runtime stream still needs update to use new harness support.
