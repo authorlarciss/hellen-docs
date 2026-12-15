@@ -222,6 +222,26 @@ user → runtime → hellen-agent (capabilities + validation)
   runtime→agora user actor.
 - Если модель/тип недоступны — fail closed, не откатываться молча.
 
+## 6a. Роль, профиль, модель и агентные tools
+
+- **Role** — самоопределение: LAR как фундамент + persona/instructions;
+  хранится в archive.type: agent, редактируется через UI.
+- **Profile** — технические характеристики сессии, видимые агенту: tools,
+  capabilities, context limit, architecture, workspace scope; без
+  provider/model/credentials.
+- **ModelBinding** — скрытый backend (provider/model/params/credential_ref);
+  пользователь настраивает, агент видит только profile и role.
+- LAR-параметры могут быть параметрами роли в архиве/UI; LAR-команды
+  остаются операционными командами сессии; role задаёт defaults/разрешённые
+  команды.
+- Суб агенты, долгоживущие агенты и ревизоры реализуются через tools
+  (`agent.spawn/start/send/wait/status/stop`, `review.request`), а не как
+  special core; runtime держит session locks/lifecycle.
+- Lead-агент распределяет проекты/задачи между субагентами; контексты
+  изолированы, результаты возвращаются как tool result/SummaryArtifact.
+- DSH 750k→160k — реальность текущего моста, не цель Hellen; целевая
+  компакция — своя 70:15:15; provider usage — для сверки.
+
 ## 7. Tools и workspace
 
 - `hellen.tool(archive)` вызывает Agora API с actor/scopes; не storage.
