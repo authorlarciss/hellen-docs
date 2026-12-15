@@ -410,3 +410,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   cleanup; capabilities sessions.stream.
 - Stream path uses responder/send_stream, not ToolLoop; approval_id →
   stream_approval_unsupported; no replay/resume; errors after SSE HTTP 200.
+
+
+## Streaming ToolLoop
+
+- `hellen-harness` `bafdca7`: StreamChunk.tool_calls; ToolStreamEvent;
+  ToolLoop.stream/run_stream with delta/tool_call/tool_result/done/error;
+  max_iterations/timeout/approval error; tests.
+- SessionService.stream/runtime stream ещё не подключены к streaming ToolLoop;
+  streaming steps не сохраняются в archive; incremental tool-call deltas нет.
