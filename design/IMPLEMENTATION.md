@@ -438,3 +438,16 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   event; removed stream_approval_unsupported/headers; tests 34 passed, mypy 27.
 - Sync /messages unchanged; fallback without tool_loop no tools; approval retry
   creates new user turn (harness behavior).
+
+
+## UI migration to unified runtime API
+
+- `hellen-ui` `ec9a6dc`: static api.js → runtime sessions/chat/stream/approvals/
+  events/entities; server proxy unified runtime + archive; legacy fallback for
+  line/range-summaries.
+- `hellen-ui` `1ba5344`: version 0.2.0.
+- `hellen-runtime` `41f8ce4`: runtime passes runtime_url/legacy_agent_url to UI.
+- `hellen-runtime` `4a15f6e`/`2783579`: pin hellen-ui 0.2.0, editable source,
+  mypy path; runtime tests 34 passed.
+- Legacy fallback: POST /line/range-summaries via legacy_agent_url; UI roles via
+  entities kind=role; SSE EventSource proxy; tool events not rendered.
