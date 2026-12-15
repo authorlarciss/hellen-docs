@@ -129,3 +129,14 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `hellen-agora` сохраняет имя; старый read-only API — legacy.
 - Новые PyPI pending publishers: `hellen-storage`, `hellen-harness`.
 - `hellen-agent`, `hellen-ledger`, `hellen-bridge` — retired.
+
+
+## hellen-storage (new project)
+
+- Создан `~/Projects/Hellenic/hellen-storage` (package `hellen_storage`).
+- `9059fd6`: storage port (`IStorageEngine`/`IReferenceIndex`/`ISimilarityIndex`/
+  `IEntitySource`) + compatibility adapter к текущему `hellen-axis`.
+- `lambda/EXTRACTION.md`: план выноса Memory/JSON/SQLite/contract-kit из axis.
+- Проверки storage: pytest 18 passed, mypy 75 files, ruff passed.
+- Remote/PyPI/pending publisher — ещё не настроены.
+- `hellen-axis` пока содержит физические реализации; adapter временный.
