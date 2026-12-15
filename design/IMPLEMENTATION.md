@@ -202,3 +202,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   тесты memory/JSON + reopen.
 - Lease остаётся in-memory; `read()` не включает dyn; list_dyn/history
   сканируют entities; covers_from/to 0-based positions.
+
+
+## Harness DTO extraction
+
+- `hellen-harness` `f7a23a4`: Session/Turn/DynTurn/Lease/LogRecord/Budget/
+  ContextMode/ids/helpers перенесены из hellen-ledger в harness.
+- Прямых импортов hellen_ledger в harness больше нет; direct dependency
+  удалена. Транзитивно ledger ещё через agora→bridge.
+- Legacy LedgerSessionLog удалён; lease in-memory; dyn/archive path.
