@@ -136,7 +136,9 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - Создан `~/Projects/Hellenic/hellen-storage` (package `hellen_storage`).
 - `9059fd6`: storage port (`IStorageEngine`/`IReferenceIndex`/`ISimilarityIndex`/
   `IEntitySource`) + compatibility adapter к текущему `hellen-axis`.
-- `lambda/EXTRACTION.md`: план выноса Memory/JSON/SQLite/contract-kit из axis.
-- Проверки storage: pytest 18 passed, mypy 75 files, ruff passed.
+- `30475d1`: contract-kit + MemoryStorage перенесены в storage; 23 tests.
+- `hellen-axis` `fe70013`: `STORAGE_LEGACY.md`, legacy-слой помечен.
+- `lambda/EXTRACTION.md`: план выноса JSON/SQLite/потребителей.
+- Проверки storage: pytest 23 passed, mypy 81 files, ruff/check.
 - Remote/PyPI/pending publisher — ещё не настроены.
 - `hellen-axis` пока содержит физические реализации; adapter временный.
