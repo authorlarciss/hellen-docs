@@ -45,9 +45,9 @@
 ## Состояние репозиториев (на момент обновления)
 
 ```text
-hellen-docs     002c21f docs: runtime agents API 7fc217a
-hellen-harness  78c8b14 chore: finish hellen-harness ledger/bridge retirement
-hellen-runtime  7fc217a feat: runtime agents API over orchestrator
+hellen-docs     cb77c66 docs: runtime sessions API c45bdf1
+hellen-harness  da1a79f feat: pass approval_id through HTTP send flow
+hellen-runtime  c45bdf1 feat: unified runtime sessions and chat API
 hellen-agora    a27accd refactor: retire legacy Agora read-only provider path
 hellen-storage  e9d581d ci: add release workflow for hellen-storage
 hellen-axis     94daaf8 docs: update storage legacy shim status
@@ -58,7 +58,7 @@ GitHub-репозитории `hellen-ledger` и `hellen-bridge` архивир�
 каталоги оставлены как история. `hellen-agent` переименован в
 `hellen-harness` (GitHub remote тоже).
 
-## Что уже сделано по коду
+## Что уже сделано по коду (дополнительно)
 
 - `hellen-alphabet`: namespaced Kind.
 - `hellen-axis`: DateValue/date query; AxisDefinition metadata; KindPolicy;
@@ -83,13 +83,17 @@ GitHub-репозитории `hellen-ledger` и `hellen-bridge` архивир�
 
 ## Что сейчас в работе / следующий шаг
 
-- `hellen-harness` `eb451df`: tool plugin слой `hellen.tool` — manifest,
-  ToolRegistry, ToolDispatcher/policy/scopes/approval/audit, EchoTool.
-- `hellen-harness` `da87f3f`: model plugin слой `hellen.model` — ModelManifest/
-  ModelProfile/ModelRegistry/EchoModelProvider; ModelBinding.profile.
-- `hellen-harness` `0b9af2e`: minimal model/tool loop (ToolLoop/ToolStep/
-  ToolLoopResult, EchoTool) — пока не подключён к SessionService/stream.
-  Следующий шаг — wiring ToolLoop в SessionService + archive/workspace tools.
+- `hellen-harness` `eb451df`/`da87f3f`/`0b9af2e`/`374a5de`/`771e83a`/
+  `1d365bf`/`a8e6289`/`da1a79f`: tool/model plugins, minimal ToolLoop,
+  SessionService.send wiring, ToolStep archive storage, builtin archive/workspace
+  tools, approval gate, HTTP approval_id/409 flow.
+- `hellen-runtime` `7fc217a`/`6253fe1`/`133875e`/`ec8a5fb`/`c45bdf1`: Agents API
+  (in-memory), plugin discovery, per-client token scopes, Approval API,
+  unified sessions/chat API; runtime archive path.
+- **Running:** `runtime-impl` — runtime SSE/event stream (`RuntimeEventBus`,
+  `/api/v1/events`, events approvals/agents/sessions).
+- После SSE: streaming POST/UI migration, approval enforcement на send,
+  production tool/model plugins, local VLM + SDXL future.
 - После него:
   1. подключить tool calls к model/harness loop;
   2. `archive`/`workspace` tools через Agora/storage;
