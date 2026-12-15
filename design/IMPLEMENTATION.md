@@ -356,3 +356,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   fallback ToolRegistry includes Echo/Archive/Workspace; ToolLoop tests.
 - Runtime plugin discovery now sees archive/workspace/echo; test updated
   (`hellen-runtime`).
+
+
+## Approval API
+
+- `hellen-runtime` `ec8a5fb`: ApprovalService + /api/v1/approvals
+  list/get/approve/deny; scopes approval/approval.read/approval.write;
+  401/403/404/409 mapping; capabilities approvals; tests 22 passed.
+- API only reads/decides; approval request creation remains harness/agent;
+  decided_by still "user"; no consume/UI yet.
