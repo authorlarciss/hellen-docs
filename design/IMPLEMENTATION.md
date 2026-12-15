@@ -104,3 +104,12 @@ lease (heartbeat/TTL 900), перевести agent HTTP на runtime-loop, до
 ready `api_url`/health/capabilities, agents API + ProjectScope.
 
 **Правило:** не начинать tools/UI поверх неработающего runtime loop/lease.
+
+## Следующий крупный трек
+
+- Пересоздать `hellen-agora` как archive engine (namespace/manifest/types/
+  storage/actors), старый read-only шлюз — legacy.
+- После `storage`/`archive.type: agent` перевести agent/runtime и удалить
+  `hellen-ledger`/`hellen-bridge` из продукта.
+- PyPI: pending publishers не нужны; `hellen-agora` перевыпускается под тем
+  же именем; ledger/bridge — retired, без новых релизов.

@@ -105,3 +105,37 @@ alphabet → axis → ledger → bridge → agora → agent → ui
   по смыслу: исходники, issues, provenance.
 - `0.x` не обещает стабильность; контракты проверяются, но API может
   двигаться.
+
+## Перевыпуск Agora и retirement ledger/bridge
+
+### Pending publishers
+
+`PYPI_PENDING.tsv` пуст: все 8 пакетов уже опубликованы (`0.1.0`), pending
+publishers больше не нужны. Новые формы создавать не надо.
+
+### hellen-agora
+
+- PyPI-проект `hellen-agora` сохраняем; trusted publisher остаётся;
+- перевыпуск — новая major/minor версия из переписанного archive engine;
+- старый `0.1.0` остаётся историей/legacy, при желании можно сделать yank;
+- новый PyPI-проект и новый pending publisher не нужны.
+
+### hellen-ledger и hellen-bridge
+
+- новые релизы не публикуем; выводим из product bundles/зависимостей;
+- PyPI-проекты не удаляем (история), но помечаем retired/deprecated;
+- GitHub release workflow/trusted publisher можно отключить/удалить;
+- имена пакетов не переиспользуем;
+- yank `0.1.0` — опционально; на текущем этапе достаточно retired-статуса.
+
+### TestPyPI
+
+`hellen-alphabet` TestPyPI (`0.1.0-rc1`) можно оставить; на stable/PyPI не
+влияет.
+
+### Порядок
+
+1. Переписать Agora как archive engine.
+2. Перевести agent/runtime на storage/archive.type: agent.
+3. Убрать ledger/bridge из bootstrap и зависимостей.
+4. После этого — retirement-коммиты и новые релизы Agora/agent.
