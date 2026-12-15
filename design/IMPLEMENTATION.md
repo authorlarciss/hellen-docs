@@ -533,3 +533,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   tool_call_id/input_hash; approve/deny pass principal/client_id to harness;
   decided_by reflects principal; tests 42.
 - approval.created SSE still brief (no metadata); context-only nulls.
+
+
+## UI approval metadata/decision
+
+- `hellen-ui` `1bfe849`/`31dd103`: approval metadata (tool_name/tool_call_id/
+  input_hash/session/role/cwd), decision (status/decided_by/reason), detail
+  fetch fallback, stale-detail guard; JS 8 tests, pytest 27.
+- One banner only; no approvals list; N+1; no DOM tests.
