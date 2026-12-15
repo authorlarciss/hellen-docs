@@ -61,3 +61,9 @@
 7. **Боты**: отдельные боты на домен, один runtime; session mapping.
 8. **Черновик при красном**: сохраняется локально/в сессии; что с ним при
    переключении ветки.
+
+11. **Local VLM + SDXL tool** (будущее, допустимо): пользователь шлёт image
+    blob + text; локальная VLM вызывает `image.edit` (Forge/SDXL), результат
+    сохраняется blob, возвращается VLM, цикл до ответа. См.
+    `product/local-vlm-image.md`. Требует multimodal content blocks, blob
+    storage, local model/tool plugins, GPU/model manager.
