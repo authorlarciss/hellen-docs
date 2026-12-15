@@ -152,5 +152,7 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   + минимальный `ArchiveTypeManifest` (session/exchange/turn/step/pin/note/
   summary/compaction_checkpoint/model_profile/project_ref).
 - Тест загрузки через Agora `ArchiveTypeRegistry` проходит.
-- `axis_ids` пока пуст; harness всё ещё на ledger/runtime; миграция на
-  ArchiveEngine/storage — следующий шаг.
+- `hellen-agora` `d8efaa7`: manifest axes/kind_policies + sync в
+  StorageSchema; canonical axes/kind policies применяются storage.
+- `axis_ids`/manifest axes harness ещё не заполнены; harness всё ещё на
+  ledger/runtime; миграция на ArchiveEngine/storage — следующий шаг.
