@@ -375,3 +375,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   end-to-end (request→approve→consume→write).
 - Approval DTO unchanged; context-level approval not per tool/call; consume
   before handler; stream/edit/regenerate not wired.
+
+
+## HTTP approval flow
+
+- `hellen-harness` `da1a79f`: send accepts optional approval_id; ApprovalRequiredError
+  → 409 approval_required with approval_id/status; ChatRequest.approval_id;
+  tests end-to-end workspace.write approve→retry.
+- user-turn on failed send remains; stream unchanged; approval context-scoped.
