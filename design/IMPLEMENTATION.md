@@ -158,3 +158,14 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   `tool_effect`; sync через Agora проверен.
 - Harness всё ещё на legacy ledger/runtime; миграция на ArchiveEngine/storage —
   следующий шаг.
+
+
+## Archive-backed SessionStore
+
+- `hellen-harness` `4cd5f4d`: `ArchiveSessionStore` поверх
+  `ArchiveEngine` + `hellen_storage` (memory/JSON roundtrip).
+- Session/Turn -> canonical `hellen.agent.*` axes; parent_session reference;
+  history ordering; manifest sync; tests.
+- Пока не подключён к `SessionService`/bootstrap; ledger остаётся источником.
+- Следующий шаг: `ArchiveSessionLog`/адаптер ISessionLog или перенос
+  SessionService; затем ledger/bridge retirement.
