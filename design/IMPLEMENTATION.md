@@ -73,9 +73,10 @@
    `AgentRole`/`SessionProfile`; новый prompt path без `model:`; reexports.
    — **сделано**, коммит `c91a424`.
 2. Lease keeper/heartbeat: `ISessionLog.heartbeat`, `SessionLeaseKeeper`,
-   `SessionService` lease TTL + heartbeat.
+   `SessionService` lease TTL + heartbeat — **сделано** (`48949d9`);
+   mypy ждёт синхронизации с axis PR (`DateValue`/facets).
 3. Parent session + orchestration DTO/service: `spawn/start/send/status/
-   wait/stop/review`, in-memory handles.
+   wait/stop/review`, in-memory handles — **далее**.
 4. Bootstrap/AgentRuntime wiring; tools/HTTP — позже.
 
 ### `hellen-axis`/`hellen-alphabet` (axis-storage)
