@@ -85,7 +85,9 @@ GitHub-репозитории `hellen-ledger` и `hellen-bridge` архивир�
 
 - `hellen-harness` `eb451df`: tool plugin слой `hellen.tool` — manifest,
   ToolRegistry, ToolDispatcher/policy/scopes/approval/audit, EchoTool.
-  Следующий шаг — model tool loop + archive/workspace tools + policy/approval
+- `hellen-harness` `da87f3f`: model plugin слой `hellen.model` — ModelManifest/
+  ModelProfile/ModelRegistry/EchoModelProvider; ModelBinding.profile.
+  Следующий шаг — model/tool loop + archive/workspace tools + policy/approval
   integration.
 - После него:
   1. подключить tool calls к model/harness loop;

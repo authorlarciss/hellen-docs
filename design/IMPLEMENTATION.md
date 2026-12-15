@@ -284,3 +284,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - Builtin EchoTool tests; no production tools/entry point; input_schema/timeout/
   idempotent пока metadata; policy/approval minimal; audit in-memory.
 - Next: model tool loop + archive/workspace tools + policy/approval integration.
+
+
+## hellen.model plugin layer
+
+- `hellen-harness` `da87f3f`: ModelManifest/ModelProfile/IModelProvider/
+  ModelRegistry discovery hellen.model + EchoModelProvider; ModelBinding.profile;
+  contract gate/rejected;
+- no production entry point; echo provider not wired into SessionService/tool loop;
+- tokenizer metadata only; model loop not integrated.
