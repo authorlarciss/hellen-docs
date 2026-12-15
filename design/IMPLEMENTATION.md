@@ -467,3 +467,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `hellen-runtime`: runtime больше не стартует harness `serve_agent` HTTP;
   UI/клиенты используют unified RuntimeApi + ArchiveApi; harness HTTP остаётся
   только для CLI/dev.
+
+
+## UI runtime SSE/tool events
+
+- `hellen-ui` `7a0a9a2`: EventSource runtime envelope; approval/agent/session
+  events update panels; streaming tool_call/tool_result rows; archive dirty
+  reload; JS node tests + pytest 28.
+- Tool rows only during stream; agents not loaded initially; events no debounce.
