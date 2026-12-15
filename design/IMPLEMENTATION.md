@@ -525,3 +525,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   ApprovalRepository axes/request/find_pending; HarnessApprovalGate exact call
   matching; context-only legacy; AgentRuntime approve/deny principal/by; tests.
 - HTTP approve/deny doesn't pass by/principal yet; runtime/UI fields next.
+
+
+## Approval metadata/principal in runtime
+
+- `hellen-runtime` `ba9e27c`: ApprovalService JSON includes tool_name/
+  tool_call_id/input_hash; approve/deny pass principal/client_id to harness;
+  decided_by reflects principal; tests 42.
+- approval.created SSE still brief (no metadata); context-only nulls.
