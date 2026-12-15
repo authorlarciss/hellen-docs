@@ -264,3 +264,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   mypy 15, pytest 12 pass.
 - Product code paths no longer depend on ledger/bridge; packages remain as
   legacy/retired and need final metadata/GitHub/PyPI retirement.
+
+
+## Runtime Agents API
+
+- `hellen-runtime` `7fc217a`: AgentService + `/api/v1/agents` endpoints
+  (create/list/get/inbox/send/wait/stop); modes subagent/long_lived/reviewer;
+  project/cwd subset validation; bearer/X-Hellen-Api; basic scopes via
+  X-Hellen-Scopes; wait bounded 60s; runtime tests 16 passed, mypy 17.
+- Handles/inbox in-memory; subagent/reviewer POST sync; cwd validation records
+  requested cwd but orchestrator child inherits parent cwd; per-client tokens later.
