@@ -90,9 +90,9 @@ GitHub-репозитории `hellen-ledger` и `hellen-bridge` архивир�
 - `hellen-runtime` `7fc217a`/`6253fe1`/`133875e`/`ec8a5fb`/`c45bdf1`: Agents API
   (in-memory), plugin discovery, per-client token scopes, Approval API,
   unified sessions/chat API; runtime archive path.
-- **Running:** `runtime-impl` — runtime SSE/event stream (`RuntimeEventBus`,
-  `/api/v1/events`, events approvals/agents/sessions).
-- После SSE: streaming POST/UI migration, approval enforcement на send,
+- **Сделано:** `hellen-runtime` `91585dd` — RuntimeEventBus + `/api/v1/events`
+  SSE (approvals/agents/sessions, events.read).
+- Следующее: streaming POST/UI migration, approval enforcement на send,
   production tool/model plugins, local VLM + SDXL future.
 - После него:
   1. подключить tool calls к model/harness loop;

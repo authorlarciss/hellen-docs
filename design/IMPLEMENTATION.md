@@ -392,3 +392,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   approval_id, ChatResult/tool_steps/tool_loop, error mapping; tests 25 passed,
   mypy 24.
 - POST messages sync; no SSE/streaming; read=history alias; steps str output.
+
+
+## Runtime EventBus + SSE
+
+- `hellen-runtime` `91585dd`: RuntimeEventBus pub/sub, bounded queue/drop;
+  GET /api/v1/events SSE, heartbeat, scope events.read; events approvals/
+  agents/sessions; tests 28 passed, mypy 26.
+- In-memory no replay; slow clients drop; message text in session.message_sent;
+  approval.created only API path; no streaming POST.
