@@ -110,8 +110,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - Пересоздать `hellen-agora` как archive engine (namespace/manifest/types/
   storage/actors), старый read-only шлюз — legacy.
   - **Сделано (skeleton)**: `a6da0a7` — manifest, registry, engine facade,
-    axis storage adapter, bootstrap, tests; actor/ACL/validation/commands/
-    TypeConfig/persistence — далее.
+    axis storage adapter, bootstrap, tests.
+  - **Сделано (validation/actors)**: `5dbf891` — manifest/kind/axis checks,
+    CommandContext/scopes, append/delete, disabled lifecycle, tests.
+  - **Далее**: persistence/TypeConfig/actor authentication, policy transfer
+    из manifest в storage schema, read-scopes.
 - После `storage`/`archive.type: agent` перевести agent/runtime и удалить
   `hellen-ledger`/`hellen-bridge` из продукта.
 - PyPI: pending publishers не нужны; `hellen-agora` перевыпускается под тем
