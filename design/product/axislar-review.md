@@ -9,8 +9,8 @@ ADR-0010/0011/0018/0024/0030). Это не копирование, а разбо
 
 - `AxisDefinition`: `name`, `kind` (`categorical`/`measurable`/`reference`/
   `date`/`text`), `multi`, `target`, `strict`, `values`, `description`.
-- `Entity`: `id`, `kind`, `scalars`, `facets` (разреженный словарь
-  `axis → values`), `owners`, `derived_by`, `rev`.
+- `Entity`: `id`, `kind`, `facets` (разреженный словарь `axis → values`),
+  `owners`, `derived_by`, `rev`.
 - Объект — не строка таблицы, а точка в пространстве осей.
 - `multi` и разреженность — первоклассные.
 
@@ -80,17 +80,15 @@ video/notes). Нужно:
 - stable axis id + display name; rename = новый id/миграция;
 - версия config и миграции.
 
-### 2. Scalars vs facets
+### 2. Только фасеты, без scalars
 
-AxisLar отделяет `scalars` (title/description) от `facets` (аналитика).
-В Hellen все доменные поля должны быть настраиваемыми, поэтому:
+В Hellen нет отдельного класса `scalars`: все поля объекта — фасеты по осям.
+`title`/`description` — это `text`-оси с флагами `display`/`searchable`/
+`sortable`, если это нужно. Один словарь осей, один механизм запросов,
+никакого параллельного `ScalarDefinition`.
 
-- оставить `scalars` только для системных/обязательных полей (id/title/
-  description) или
-- сделать `text`-фасеты с ролью `display`, чтобы не было двух словарей.
-
-Рекомендация: системные поля — `scalars`; пользовательские оси — facets;
-неплодить параллельные названия.
+В старом снимке AxisLar, который я открыл, `scalars` ещё встречались в
+DOMAIN/коде — это тот legacy-слой, который в Hellen не переносим.
 
 ### 3. Имена и namespace
 
