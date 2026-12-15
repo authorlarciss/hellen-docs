@@ -429,3 +429,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   approval flow/disconnect/fallback.
 - On streaming ERROR agent-turn/steps not saved; pre-tool delta not in history;
   runtime stream still needs update to use new harness support.
+
+
+## Runtime streaming ToolLoop/approval flow
+
+- `hellen-runtime` `4b7d296`: /messages/stream uses AgentRuntime.stream with
+  tool_loop/approval_id; SSE message.tool_call/tool_result/error; approval.created
+  event; removed stream_approval_unsupported/headers; tests 34 passed, mypy 27.
+- Sync /messages unchanged; fallback without tool_loop no tools; approval retry
+  creates new user turn (harness behavior).
