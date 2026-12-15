@@ -301,3 +301,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   ToolStep/ToolLoopResult; ToolLoop with model→tools→results→final, max iterations,
   timeout; EchoTool; tests success/multi/deny/approval/error/limit/timeout.
 - Пока не подключён к SessionService/stream/runtime; шаги не сохраняются в archive.
+
+
+## ToolLoop wired into SessionService.send
+
+- `hellen-harness` `374a5de`: build_runtime optional model_provider/tool_dispatcher/
+  tool_loop; SessionService.send uses ToolLoop when present, IResponder fallback;
+  ChatResult.tool_steps/tool_loop/tool_calls/tool_results.
+- ToolStep/ToolCall пока не в archive storage; stream/edit/regenerate fallback.
+- next: persist ToolStep/ToolCall via ArchiveSessionStore.
