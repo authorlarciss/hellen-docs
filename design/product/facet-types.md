@@ -15,11 +15,12 @@
 | `measurable` | число | `unit`, `multi`? | `eq`, `gt`, `lt`, `gte`, `lte`, `between` |
 | `reference` | id объекта | `target` kind, `multi` | `contains`, `any_of`, `none_of`, `exists` |
 | `date` | UTC timestamp | `sortable`, `display` | `eq`, `gt`, `lt`, `gte`, `lte`, `between` |
-| `bool`? | — | — | использовать `categorical(strict, values=[true,false])`; отдельный kind не обязателен |
+| `bool` | — | — | не вводить: `categorical(strict, values=[true,false])` достаточно |
 
-`json`/opaque не делать базовым facet kind без необходимости:
-`ModelProfile.params` — `json`/text-поле, не участвующее в query; если
-понадобится — отдельный `opaque` kind позже.
+`json`/opaque не делать базовым facet kind в v1. `ModelProfile.params` —
+не facet и не участвует в query; это config payload, UI может сортировать
+имена параметров по алфавиту. Если параметр понадобится в query — его
+можно явно поднять в facet отдельной версией конфигурации.
 
 ## AxisDefinition
 
@@ -28,7 +29,7 @@ AxisDefinition
   id              # stable, namespaced; rename = новый id
   name            # display
   kind            # text|categorical|measurable|reference|date
-  multi           # bool
+  multi           # bool; поддержать для всех kinds, default false
   strict          # categorical
   values          # categorical
   target          # reference: namespaced object kind
@@ -59,9 +60,21 @@ AxisDefinition
   позже; `none_of` вместо неоднозначного `!=`.
 - **Artifacts:** blob/media — `ArtifactRef`/artifact role, не facet
   value; content hash, копия в storage.
-- **Date:** UTC timestamp; display timezone — UI.
+- **Date:** UTC timestamp/instant; display timezone — UI; date-only
+  convention нужно зафиксировать отдельно.
 - **Text:** `contains` — substring; `searchable` — оптимизация/индекс;
   `sortable` — порядок; регистр — контракт.
+- **Indexing:** способ индексации — capability/конфиг оси, не тип
+  значения: exact/categorical index, range index для measurable/date,
+  reference index, substring/trigram/FTS для text. У каждого способа свои
+  плюсы/минусы; v1 может поддерживать базовые, v2 — vectors.
+- **Vectors v2:** вектор — отдельный facet/artifact kind и отдельная
+  similarity-операция; FTS и vectors дополняют друг друга, не заменяют.
+  Потребует версии контракта и миграции экосистемы; в v1 только
+  закладываем extension point.
+- **Config management:** direct edit файла конфигурации должен падать
+  громко (schema/version/checksum), UI-изменение проходит валидацию и
+  миграцию; без silent repair.
 
 ## Что берём из AxisLar
 
@@ -88,10 +101,11 @@ AxisDefinition
 
 ## Открытые вопросы
 
-1. Нужен ли `bool` kind или достаточно categorical strict?
-2. Нужен ли `opaque/json` facet для ModelProfile.params?
-3. `measurable` multi или только одно значение?
-4. Date: timestamp UTC vs локальная дата без времени?
-5. Как кодировать `reference.target` — namespaced kind или type+kind?
-6. Политика alias/removal осей и конфиг-миграции.
-7. Индексация text: substring vs FTS/trigram.
+1. `bool` — решено: categorical strict.
+2. `params` — решено: не facet/не query; config payload.
+3. `multi` — решено: поддержать; default false.
+4. Date — решено: UTC; осталось уточнить date-only и точность.
+5. `reference.target` — namespaced kind или type+kind (открыто).
+6. Политика alias/removal осей и конфиг-миграции (открыто; direct edit =
+   fail loudly).
+7. Indexing: substring/FTS/trigram; v2 vectors (открыто).

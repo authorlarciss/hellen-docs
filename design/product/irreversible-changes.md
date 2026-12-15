@@ -1,118 +1,79 @@
-# Необратимые изменения сессии (proposal)
+# Необратимые изменения (proposal v2)
 
-Статус: обсуждение до фиксации `ArchiveTypeManifest`/`ArchiveTypeConfig`.
+Статус: обсуждение. Это не лог событий сессии и не audit настроек.
 
 ## Определение
 
-**Необратимое изменение** — session-scoped эффект, который:
+**Необратимое изменение** — side effect инструмента, который:
 
-- переживает смену ветки;
-- не отменяется выбором другого `tip`;
-- не является branch-specific exchange/turn;
-- должен быть зафиксирован в архиве сессии.
+- уже произошёл во внешнем мире/workspace;
+- не отменяется сменой ветки или выбором другого `tip`;
+- должен быть зафиксирован в архиве сессии;
+- не является turn/exchange, настройкой, pin или note.
 
-Ветка — проекция exchanges. Всё, что меняет состояние сессии вне
-выбранной ветки, — session-scoped.
+Примеры:
 
-## Что это может быть
+- запись/удаление/перемещение файла в workspace;
+- внешний HTTP POST/сеть;
+- выполнение команды с side effect;
+- создание/изменение внешнего артефакта.
 
-- изменение session settings (title, context mode, limits);
-- смена `ModelProfile`/model binding;
-- создание/изменение/удаление `Pin` (user);
-- создание/изменение/удаление `Note` (agent);
-- решение по approval;
-- side effect инструмента (workspace write, внешнее действие), которое
-  нельзя отменить переключением ветки;
-- создание/выбор ветки, если это меняет session state (но не turn);
-- `CompactionCheckpoint` — line-bound; фиксируется отдельно как
-  branch-specific projection, а не session-wide change.
+Не являются необратимыми изменениями:
 
-Не является необратимым изменением:
-
-- новый assistant/user turn (это branch/exchange);
-- regenerate/edit, создающий ветку (старые turn-ы остаются);
+- settings/title/model binding — это state-объекты с rev, не лог;
+- pin/note — memory-объекты; их изменения не пишутся отдельным
+  SessionChange;
+- создание/выбор ветки — это projection/runtime state, не session effect;
 - draft;
-- временное UI state.
+- turn/exchange.
 
-## Модель
+## Модель ToolEffect
 
 ```text
-SessionChange (object kind archive.type: agent)
+ToolEffect (object kind archive.type: agent)
   id
   session_id
-  seq                 # session-wide порядок
-  at                  # UTC
-  actor: user|agent|tool
-  kind:
-    settings_updated
-    model_binding_changed
-    pin_added|pin_updated|pin_removed
-    note_added|note_updated|note_removed
-    approval_decided
-    tool_effect
-    branch_created
-  target_ref?         # session/model/pin/note/tool
-  before? / after?    # diff или state snapshot
-  provenance          # actor/session/tool/version
+  tool_call_id
+  tool_id
+  at
+  actor: agent | tool
+  kind: fs.write | fs.delete | fs.move | network | process | external
+  target              # path/url/object id, не секрет
+  before_hash?        # если применимо
+  after_hash?
+  summary             # короткое описание эффекта
+  idempotency_key
+  status: applied | failed | partial
   immutable: true
-  branch: null        # не привязан к ветке
-  compact: false      # не сжимается
-  context_policy: always|state|summary|never
+  branch: null
+  compact: false
+  context_policy: always | summary | never
 ```
 
-`SessionChange` — append-only; update/delete запрещены; хранится как
-объект `archive.type: agent` в storage, не как глобальный ledger.
-
-### State vs log
-
-- Текущее состояние (`SessionSettings`, `ModelBinding`) — mutable object с
-  `rev`.
-- Изменение — immutable `SessionChange` с `before/after`.
-- В prompt не попадает весь audit:
-  - `always` — pin/important note;
-  - `state` — текущие settings/model binding, не история изменений;
-  - `summary` — краткая запись эффекта;
-  - `never` — только архив/audit.
+`ToolEffect` — append-only объект `archive.type: agent`; update/delete
+запрещены. Это не глобальный ledger и не audit настроек.
 
 ## Контекст
 
-Session-scoped memory block (не сжимается):
+ToolEffect не обязан целиком идти в prompt:
 
-```text
-system/role
-→ summary / compaction
-→ raw tail
-→ session memory block (pins, notes, context-relevant SessionChange)
-→ current prompt
-```
+- `always` — короткая запись эффекта в memory block;
+- `summary` — короткая строка эффекта;
+- `never` — только архив.
 
-- `SessionChange` с `context_policy=always/state/summary` входит в memory
-  block;
-- сортировка блока: `priority`, затем `seq/at`;
-- branch-specific — exchanges/summary/tail;
-- смена ветки не удаляет session memory block;
-- весь prompt по времени не сортируем; time-sorted только memory block.
+В memory block попадает `summary`/`always`, а не полный tool output.
+Эффект остаётся в архиве и переживает смену ветки.
+
+## Настройки, pin и note
+
+- settings/model binding — state-объекты с `rev`; агент не знает meta
+  provider/model, если это не нужно policy;
+- pin/note — memory-объекты; их история не является SessionChange;
+- если позже понадобится audit изменений настроек, это отдельный вопрос
+  (ревизии/audit), не часть ToolEffect.
 
 ## Права
 
-| Актор | SessionChange |
-|---|---|
-| user | settings/model/pin/branch; read changes |
-| agent | note/turn; read session; не пишет settings/pin |
-| tool | tool_effect/approval по scope; не пишет user settings |
-
-Изменение state и запись `SessionChange` должны быть атомарными в одной
-команде Agora; при ошибке не пишется ничего.
-
-## Открытые вопросы
-
-1. Какие именно kind считаются необратимыми (pin/note changes? branch
-   creation? compaction?).
-2. Нужно ли `SessionChange` для каждого изменения Pin/Note или достаточно
-   ревизий самих объектов?
-3. Как хранить `before/after`: полный snapshot или delta?
-4. `context_policy` по умолчанию для каждого kind.
-5. Нужна ли отдельная `SessionMemory` projection или memory block строится
-   из Pin/Note/SessionChange на лету.
-6. Как tool_effect фиксирует внешний side effect (idempotency key,
-   результат, отмена).
+- user: читает effects; не создаёт tool effects;
+- agent/tool: создаёт ToolEffect по scope;
+- отменить side effect веткой нельзя; можно отдельным действием/компенсацией.
