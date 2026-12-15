@@ -48,6 +48,8 @@
 
 ## Архитектура
 
+- [`RESUME.md`](RESUME.md) — checkpoint после сжатия контекста.
+
 - [`ARCHITECTURE.md`](ARCHITECTURE.md) — итоговая 4-кластерная модель.
 - [`OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md) — подробные открытые вопросы.
 
