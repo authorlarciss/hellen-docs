@@ -73,8 +73,7 @@
    `AgentRole`/`SessionProfile`; новый prompt path без `model:`; reexports.
    — **сделано**, коммит `c91a424`.
 2. Lease keeper/heartbeat: `ISessionLog.heartbeat`, `SessionLeaseKeeper`,
-   `SessionService` lease TTL + heartbeat — **сделано** (`48949d9`);
-   mypy ждёт синхронизации с axis PR (`DateValue`/facets).
+   `SessionService` lease TTL + heartbeat — **сделано** (`48949d9`).
 3. Parent session + orchestration DTO/service: `spawn/start/send/status/
    wait/stop/review`, in-memory handles — **далее**.
 4. Bootstrap/AgentRuntime wiring; tools/HTTP — позже.
@@ -82,9 +81,11 @@
 ### `hellen-axis`/`hellen-alphabet` (axis-storage)
 
 1. `DateValue`/`AxisKind.DATE`, namespaced Kind/axis, AxisDefinition
-   metadata (display/required/unit), codec/validation/tests.
+   metadata (display/required/unit), codec/validation/tests — **сделано**
+   (`hellen-axis 518c932`, `hellen-alphabet 60176fc`, contract 10;
+   `hellen-agent 2ba7fdc` synced).
 2. `KindPolicy`/`StorageSchema.kind_policies`, append_only/immutable/delete
-   enforcement, contract bump.
+   enforcement, contract bump — **далее**.
 3. Только потом — `ArchiveTypeManifest`, Agora, actor/ACL.
 
 ### `hellen-runtime` (runtime-clients)
