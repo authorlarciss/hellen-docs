@@ -451,3 +451,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   mypy path; runtime tests 34 passed.
 - Legacy fallback: POST /line/range-summaries via legacy_agent_url; UI roles via
   entities kind=role; SSE EventSource proxy; tool events not rendered.
+
+
+## UI legacy fallback removed
+
+- `hellen-ui` `ef8a556`/`137c50c`: runtime roles/line/range-summaries endpoints;
+  removed legacy_agent_url/--agent/fallback/X-Agent-Api/legacy tests.
+- `hellen-runtime` `eb3c855`: UI gets only agora_url/runtime_url/agent_token.
+- UI server proxies /api/v1/entities to archive, rest to runtime; SSE unbuffered.
+- Legacy agent_server still runs in runtime for now; UI no longer uses it.
