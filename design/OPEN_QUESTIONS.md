@@ -1,267 +1,158 @@
-# Открытые вопросы
+# Что решаем сейчас / что позже
 
-Подробная расшифровка вопросов из `ARCHITECTURE.md` и
-`QUESTIONS_AND_DECISIONS.md`. Это не решения, а список того, что надо
-закрыть до/во время реализации.
+Версия после уточнений 2026-12-15. Каноническая архитектура —
+`ARCHITECTURE.md`.
 
-Приоритеты:
+## Уже решено
 
-- **P0** — блокирует storage/archive/agent backend;
-- **P1** — нужно для продукта и клиентов;
-- **P2** — можно решать после первого вертикального среза.
+- `archive.type` не выбирает физический backend; backend — `storage`.
+- Физические данные можно жёстко мигрировать/сбросить: пользователей и
+  важных данных пока нет, обратная совместимость не нужна.
+- Ledger и bridge удалены из целевой модели; append-only — тип/актор/
+  storage; глобального event journal нет.
+- Runtime один на устройство/хост; клиенты и боты получают отдельные
+  токены; локальный runtime не делит сессии с серверным runtime; сервер —
+  отдельный runtime/сессии/UI.
+- Draft — просто неотправленный ввод: хранится в сессии/UI state, не
+  привязан к ветке. Ветка — проекция сессии. На red send запрещён;
+  переключение ветки пересчитывает warning; модалки нет.
+- Graceful stop запрещает tools и требует от агента финальный ответ.
+- Static-память: per-session notes/pins в `archive.type: agent` не
+  сжимаются; компакция всего контекста по тем же yellow/red порогам, но
+  без per-step dyn.
+- Media копируется в storage; нехватка места — warning + выбор переноса с
+  подтверждением; индекс/управление — через archive type tools и Agora.
+- Статистика/баланс и детерминированный datapack-экспорт — дело
+  `archive.type: skills`; не core.
+- Notifications — часть интерфейса handlers; runtime собирает события и
+  раздаёт клиентам.
+- `archive.type: agent` и `hellen-agent` можно поставлять одним
+  дистрибутивом с двумя entry points; тип не импортирует агент.
 
-## P0: блокируют backend
+## P0 — решить сейчас
 
-### 1. `archive.type` ABI
-
-**Вопрос:** как именно плагин типа архива описывает объекты, оси, связи,
-шаблоны, views, projections, импорт/экспорт и миграции.
-
-Нужно определить:
-
-- manifest: `id`, `version`, `requires_contract`, capabilities;
-- object kinds и их поля/оси/фасеты;
-- связи и кардинальность (session→exchanges, skill→bonuses);
-- инварианты (append-only, immutable, user-only fields);
-- templates/views/projections как данные;
-- импорт/экспорт и version migration;
-- namespacing id (`agent.session`, `skill.bonus`);
-- что type-plugin может исполнять, а что только описывает.
-
-**Рекомендация:** schema как данные; плагин не выбирает физический
-backend; type-owned commands/импортёры — код плагина; templates/views —
-декларативные данные.
-
-**Зависит от:** storage contract, plugin loader, axis.
-
-### 2. Append-only, акторы и ревизии
-
-**Вопрос:** как без ledger гарантировать неизменяемость Turn и права
-акторов.
+### 1. `archive.type` ABI + настраиваемые оси
 
 Нужно определить:
 
-- кто такой actor: `user`, `agent`, `tool`, `subagent`;
-- где проверяется право: archive engine, type, storage;
-- как client доказывает, что действует от имени user;
-- какие поля Session меняет только user;
-- как хранить ревизии изменяемых объектов;
-- нужен ли audit вообще и где (ревизии объекта/отдельная таблица);
-- CAS/lease при нескольких клиентах;
-- что происходит при попытке agent перезаписать turn/настройку.
+- `ArchiveTypeManifest`: object kinds, relations, default axes,
+  invariants, commands, import/export, blob capabilities, version.
+- `ArchiveTypeConfig`: пользовательская настройка осей, шаблонов, views,
+  projections; хранится как объект/конфиг архива.
+- Как пользователь добавляет/меняет/удаляет оси, не превращая type plugin
+  в arbitrary code.
+- Как шаблоны/виды/проекции ссылаются на axes по stable id.
+- Что должно быть обязательным для `archive.type: agent` (Session/Turn),
+  а что можно расширять пользовательскими осями.
+- Версия/миграция TypeConfig.
 
-**Рекомендация:** actor/capability в контексте команды; immutable kind
-проверяет archive engine + storage; user-only поля — отдельные операции;
-Turn не имеет update/delete; ревизии только у mutable objects.
+**Пример agent:** Session/Turn/Exchange/Pin/Note/ModelProfile fixed
+invariants; optional axes configurable.
+**Пример video:** Video/Collection/Person fixed kinds; axes title,
+duration, resolution, mood, series — конфигурируемые; blob-поле file;
+import/export/projection — код плагина.
 
-**Зависит от:** `archive.type: agent`, storage.
-
-### 3. Storage contract и миграция legacy
-
-**Вопрос:** какой именно API у storage и как вывести ledger/bridge/старый
-Agora без потери данных.
-
-Нужно определить:
-
-- объект/фасет/связь/ревизия/запрос;
-- CAS, lease, append-only constraints;
-- blob/media capability;
-- как хранить branches/tip/summary/compaction;
-- миграция существующих `hellen-ledger` JSONL и `hellen-bridge` проекций;
-- сохранять ли TurnId/line_hash/ветки;
-- что делать со старыми `hellen-ledger`/`hellen-bridge` пакетами;
-- dual-write или одноразовая миграция.
-
-**Рекомендация:** одноразовая миграция в storage; сохранять TurnId, branch,
-summary provenance; ledger/bridge переводятся в legacy, не в runtime;
-dual-write не делать.
-
-### 4. ModelProfile и параметры моделей
-
-**Вопрос:** где граница между типизированными осями и generic params.
-
-Варианты:
-
-- жёсткие оси: provider, model, context_window, max_output, reasoning,
-  safety;
-- generic `params` JSON с JSON Schema от `hellen.model`;
-- гибрид: стабильные оси + `params`.
-
-Нужно решить:
-
-- кто валидирует параметры при записи;
-- кто показывает UI-схему;
-- как хранить defaults;
-- как жить с удалённым/обновлённым model plugin;
-- где credential_ref и keychain;
-- можно ли делать snapshot параметров для воспроизводимости.
-
-**Рекомендация:** стабильные оси + `params` JSON Schema; модель-плагин
-поставляет descriptor и schema; `hellen-agent` валидирует; user пишет
-через runtime; секреты — keychain; missing model → fail closed.
-
-### 5. Draft/red/branch behavior
-
-**Вопрос:** что именно сохраняется при красной границе и смене ветки.
+### 2. Actor / append-only / revisions
 
 Нужно определить:
 
-- draft хранится в session object или локально у клиента;
-- что происходит с draft при переключении ветки;
-- можно ли отправить draft после сжатия;
-- блокируется ли send только на текущей линии;
-- как пересчитывается red/yellow после branch switch;
-- что видит пользователь: предупреждение, не модалка;
-- как ведёт себя graceful stop, если контекст пересёк b2 внутри хода.
+- `CommandContext(actor, scopes, session_id)`;
+- кто и что проверяет: archive engine vs type vs storage;
+- как client доказывает user identity;
+- immutable/append-only правила для `archive.type: agent`;
+- какие объекты имеют ревизии;
+- нужен ли audit и где;
+- lock сессии/CAS/lease.
 
-**Рекомендация:** draft в session/UI state, привязан к ветке; send
-заблокирован на red; после смены ветки warning пересчитывается; сжатие
-только по кнопке.
+**Пример:**
 
-### 6. Auth/scopes/identity для ботов и Runtime
+```text
+user  → Session.update_settings   (user-only)
+agent → Session.append_turn       (immutable Turn)
+tool  → Note.update               (scope archive.write; другой тип)
+tool  → agent.type append_turn    (только append)
+```
 
-**Вопрос:** как боты и внешние клиенты подключаются к одному runtime.
+### 3. Context assembly: pins/notes/summary/tail
 
 Нужно определить:
 
-- токен на бота/клиента или на пользователя;
-- scopes: `archive.read/write`, `agent.chat`, `approval`, `model.read`;
-- identity: `(user, bot_id, telegram_chat_id, thread_id)`;
-- session mapping;
-- где живёт runtime: домашний сервер, VPS, desktop;
-- TLS/relay/reverse proxy;
-- запрет клиенту запускать runtime вне native bundle;
-- как approvals приходят в Telegram.
+- какие object kinds являются pins/notes памяти (session-scoped);
+- что никогда не сжимается (pins/notes);
+- порядок контекста: system → pins/notes → summary → raw tail → current;
+- сортировка: priority/order/created_at/seq;
+- как notes/pins попадают в compaction preview;
+- static vs dynamic: static не делает per-pair dyn; компакция целого
+  контекста;
+- лимиты на notes/pins и что делать, если их слишком много.
 
-**Рекомендация:** отдельный токен/scope на бота; один runtime; session
-mapping в runtime; desktop не открывает порт в интернет; remote — только
-через TLS/relay; боты не имеют права Launch runtime.
+Это решение нужно до реализации compaction и context builder.
 
-## P1: нужно для продукта
+### 4. Storage contract (минимальный)
 
-### 7. Static-память персонажа после сжатия
+Нужно определить:
 
-Static допускает компакцию, но после неё часть событий теряется. Варианты:
+- object/relation/rev/query API;
+- append-only/immutable constraints;
+- CAS/lease/session lock;
+- blob capability: copy в storage, место/перенос, content id;
+- как archive engine передаёт type config/storage commands;
+- никакого ledger/bridge и никакой миграции legacy (hard cut).
 
-- character memory objects/pins в архиве;
-- обязательные факты в summary;
-- большой контекст без сжатия;
-- память через отдельные заметки.
+### 5. Handler interface + events/notifications
 
-Нужно решить, что считается «помнить всё» и кто отвечает за факты.
+- runtime находит handlers (`agora`, `hellen-agent`);
+- handler отдаёт capabilities/UI, команды, события;
+- единый формат события для runtime;
+- runtime подписывает клиентов и передаёт события;
+- без ledger: cursor/sequence/версия события на стороне handler/runtime;
+- SSE/WebSocket/polling — уже реализация клиента.
 
-### 8. Права агента-писателя и tool scopes
+### 6. Auth/scopes/session mapping — базовый минимум
 
-- какие tools по умолчанию;
-- какие архивы доступны на edit;
-- какие операции требуют approval;
-- как выдаются/отзываются права;
-- наследуют ли subagents;
-- как tool выбирает actor.
+- токен на клиента/бота;
+- scopes: archive.read/write, agent.chat, approval, model.read;
+- session lock в runtime;
+- identity `(user, bot_id, chat_id, thread_id) → session`;
+- локальный runtime и серверный runtime — разные сессии;
+- remote/серверный UI и TLS — позже.
 
-Рекомендация: default deny; grants per session; agent type append-only;
-edit других архивов — только после явного scope; destructive — approval.
+### 7. ModelProfile schema в agent ABI
 
-### 9. Media/blob storage
+- стабильные оси provider/model/context_window/max_output/reasoning/safety;
+- generic `params` с JSON Schema от model plugin;
+- кто валидирует и кто показывает UI;
+- credential_ref/keychain;
+- missing plugin → fail closed;
+- defaults/snapshot параметров.
 
-- media в storage как blob или как внешние файлы;
-- content-addressed ids;
-- metadata в archive.type;
-- source immutable;
-- backup/export;
-- лимиты;
-- кто владеет blob cleanup.
+## P1 — после первого вертикального среза
 
-### 10. Template language без JavaScript
+- полный template language и UI-редактор шаблонов;
+- `archive.type: notes/video/skills` — после стабилизации agent ABI;
+- список tools и subagent scopes;
+- media relocation UI, quotas, cleanup/backup;
+- skill tree stats/balance/export детали;
+- model plugin lifecycle/migrations/credentials rotation;
+- notifications transports и mobile/TG-адаптеры;
+- remote server runtime, TLS/relay, отдельный серверный UI;
+- performance большой книги/графа;
+- backup/restore/upgrade storage schema.
 
-- условия/циклы/фильтры;
-- валидация;
-- версия шаблона;
-- миграция заметок;
-- защита от произвольного кода;
-- preview/ошибки.
+## P2 — позже
 
-Рекомендация: ограниченный декларативный язык; не Turing-complete;
-шаблон — данные с версией.
+- DSH auto-compaction: порог/алгоритм (наблюдение 750k→160k);
+- audit-таблица для изменяемых настроек (если ревизий недостаточно);
+- media/blob dedup/GC;
+- масштабирование нескольких runtime;
+- миграция legacy данных (не нужна — hard cut).
 
-### 11. Skill tree export / projection
+## Что делать прямо сейчас
 
-- формат datapack;
-- кто владеет схемой: archive.type: skills или export plugin;
-- статистика/баланс;
-- детерминированный экспорт;
-- validation;
-- куда пишется артефакт (workspace/archive);
-- как не мутировать архив.
-
-### 12. Уведомления
-
-- SSE/WebSocket/polling;
-- события: branch, compaction, approval, tool, error;
-- mobile/TG;
-- cursor/идентификатор события;
-- идемпотентность;
-- что делать без ledger/replay.
-
-### 13. Model plugin lifecycle
-
-- удаление/обновление плагина;
-- старые ModelProfile;
-- migration параметров;
-- defaults;
-- model version changes;
-- fallback/fail closed;
-- credentials rotation.
-
-### 14. Performance большой книги
-
-- десятки тысяч заметок;
-- дерево/граф;
-- индексы axis;
-- пагинация;
-- поиск по фасетам;
-- кеш;
-- лимиты графа;
-- backpressure.
-
-## P2: исследования/позже
-
-### 15. DSH auto-compaction
-
-- точный порог;
-- алгоритм;
-- что сжимается;
-- как считается контекст;
-- сравнить с ручным 70:15:15.
-Наблюдение: DSH сжал ~750k → 160k (~75%); текущая сессия была ~66%.
-
-### 16. Deployment/backup
-
-- standalone runtime+storage;
-- desktop native bundle;
-- mobile bundle;
-- один runtime на устройство;
-- lock хранилища;
-- backup/restore;
-- upgrade storage schema;
-- где лежит data dir.
-
-### 17. Аудит изменяемых настроек
-
-- достаточно ли ревизий объекта;
-- нужна ли отдельная audit-таблица;
-- кто читает аудит;
-- как удалять/экспортировать;
-- privacy.
-
-## Что решать первым
-
-1. `archive.type` ABI.
-2. Actor/append-only/immutable Turn.
-3. Storage contract + миграция legacy.
-4. ModelProfile schema.
-5. Draft/red/branch.
-6. Bot auth/session mapping.
-
-После этого можно кодить `storage` + `archive.type: agent` + `hellen-agent`
-без риска переделывать контракты.
+1. Зафиксировать `ArchiveTypeManifest` + `ArchiveTypeConfig` на примере
+   agent и video.
+2. Описать `CommandContext` и таблицу прав actors.
+3. Описать context assembly с pins/notes/summary/tail.
+4. Описать минимальный storage API + blob.
+5. Описать handler events/notifications.
+6. Зафиксировать ModelProfile schema.
