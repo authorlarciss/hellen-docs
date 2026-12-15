@@ -66,9 +66,69 @@ ModelBinding / ModelProfile
 - precedence: role defaults < session/user override (если разрешено) <
   temporary command.
 
+## Зачем субагент, если parent может сам
+
+Субагент нужен не для «выполнить те же команды». Его смысл:
+
+- изолировать/сузить контекст (parent выбирает turn-ы, summary, pins/notes,
+  а не отдаёт всю сессию);
+- дать отдельную роль/задачу (исследователь, ревизор, исполнитель модуля);
+- параллелить работу по проектам/модулям;
+- получить сжатую выжимку/структурированный результат вместо разрастания
+  parent-контекста;
+- ограничить tools/бюджет/время и не смешивать ветки;
+- выполнить независимую проверку (reviewer).
+
+Если задача — просто несколько команд в том же контексте, субагент не
+нужен: parent выполняет их сам.
+
+## Наследование
+
+| Что | Наследует/задаёт |
+|---|---|
+| model binding | **наследует** от parent (сменяемый backend, скрыт от prompt) |
+| user identity / access rights | **наследует**, но только подмножество прав parent; повышать нельзя |
+| workspace/project scope | подмножество parent-scope |
+| role (LAR/persona/instructions) | parent задаёт |
+| profile (tools, capabilities, context_limit, architecture) | parent задаёт подмножество |
+| context | parent задаёт выборку: turns/branch/summary/pins/notes/attachments; автоматически весь контекст не передаётся |
+| budget/timeout/approval | не выше parent; parent задаёт |
+| session | своя сессия и свой lock; parent не смешивается |
+
+Субагент не может расширить права, сменить model backend или читать
+parent/чужие сессии. Результат возвращается как tool result /
+SummaryArtifact; parent сам решает, что включить в свой контекст.
+
+## Долгоживущий агент
+
+Долгоживущий агент — отдельный tool для взаимодействия с runtime:
+
+```text
+agent.start -> handle (agent_id/session_id)
+agent.send(handle, task/message)
+agent.status(handle)
+agent.wait(handle, timeout)
+agent.stop(handle)
+```
+
+- только своя сессия; runtime проверяет session_id и не даёт читать/
+  изменять parent или чужие сессии;
+- живёт до завершения задачи или прерывания; состояние/checkpoint в
+  archive.type: agent;
+- runtime держит session lease/lock; parent не блокирует свой turn на
+  всё время работы long-lived;
+- DSH-мост: turn ограничен ~15 минутами; `agent.start` возвращает handle
+  быстро, `agent.wait` — с bounded timeout; long-lived продолжает жить в
+  runtime после конца turn; parent получает результат в inbox/следующем
+  turn/notification;
+- если bridge прерывает turn, long-lived сохраняет состояние; не теряет
+  задачу;
+- parent не может случайно разделить контекст с long-lived: только явные
+  message/result.
+
 ## Оркестрация через tools
 
-Суб агенты, долгоживущие агенты и ревизоры — **не special core**;
+Субагенты, долгоживущие агенты и ревизоры — **не special core**;
 это tools/agent roles over archive.type:agent.
 
 ### Tool family `hellen.tool` / agent orchestration
