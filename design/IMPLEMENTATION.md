@@ -137,8 +137,10 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `9059fd6`: storage port (`IStorageEngine`/`IReferenceIndex`/`ISimilarityIndex`/
   `IEntitySource`) + compatibility adapter к текущему `hellen-axis`.
 - `30475d1`: contract-kit + MemoryStorage перенесены в storage; 23 tests.
-- `hellen-axis` `fe70013`: `STORAGE_LEGACY.md`, legacy-слой помечен.
-- `lambda/EXTRACTION.md`: план выноса JSON/SQLite/потребителей.
-- Проверки storage: pytest 23 passed, mypy 81 files, ruff/check.
+- `d8c8c0e`: JSON/SQLite + codec перенесены в storage; 25 tests.
+- `hellen-harness` `e36d393` и `hellen-agora` `1460e26`: переключены на
+  `hellen_storage` port/resolver.
+- `hellen-axis` `94daaf8`: legacy storage shim статус; код пока остаётся.
+- Проверки: storage 25, harness, agora, axis — зелёные.
 - Remote/PyPI/pending publisher — ещё не настроены.
 - `hellen-axis` пока содержит физические реализации; adapter временный.
