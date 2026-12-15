@@ -247,3 +247,10 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - runtime: 12 passed with new archive path.
 - Legacy hellen-bridge/hellen-ledger packages still exist but no longer
   transitive via agora; retire them next.
+
+
+## Runtime bridge/ledger retirement
+
+- `hellen-runtime` `f53bdc1`: runtime pyproject/spec/scripts/uv.lock больше не
+  содержат hellen-bridge/hellen-ledger; mypy 15 files, pytest 12 passed.
+- Build artifacts требуют пересборки sidecar.
