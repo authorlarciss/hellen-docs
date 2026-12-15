@@ -482,3 +482,14 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `hellen-ui` `44fd1f3`: listAgents on mount; stepsByTurn/tool steps in history;
   debounce session/archive reloads; JS 6 tests, pytest 28.
 - N+1 /steps per turn; tool steps binding by query; no DOM tests.
+
+
+## Agent persistence
+
+- `hellen-harness` `837d94e`: kind hellen.agent.agent + axes + AgentStore
+  (checkpoint/inbox/result/report) over ArchiveEngine; memory/JSON reopen tests.
+- `hellen-runtime` `2869cc8`: AgentService loads checkpoints on start, persists
+  create/send/status/result/stop; stale running -> stopped with interrupted
+  result; restored send falls back to sessions.send; tests 39 passed.
+- Checkpoint entity id agent_<agent_id>; no in-memory orchestrator handle after
+  restart; list scans entities; inbox JSON default=str.
