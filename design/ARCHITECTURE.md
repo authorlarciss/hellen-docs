@@ -101,11 +101,36 @@ turn-ы, история изменяемых объектов — ревизии
 
 ### Память и сборка контекста
 
-`Pin`/`Note` — session-scoped объекты `archive.type: agent`; они не
-сжимаются. Компакция покрывает exchange-и, но не pins/notes. Порядок
-сборки: system/role → pins/notes → summary → raw tail → текущий prompt;
-внутри pins/notes — priority/order/created_at. Static не делает per-pair
-dyn, но допускает ручную компакцию всего контекста по тем же b1/b2.
+`Pin` (пользователь) и `Note` (агент) — session-scoped объекты
+`archive.type: agent`; они не сжимаются. Пользователь создаёт/меняет/
+удаляет pins, читает и чистит notes; агент создаёт/меняет notes, читает
+pins; агент не пишет pins.
+
+Workspace notes — отдельная сущность: живут в workspace/ProjectRef, не
+приписываются автоматически к контексту; доступны агенту только через
+workspace scope. Session pins/notes не привязаны к ветке и переживают
+смену ветки.
+
+Порядок сборки (рекомендуемый):
+
+```text
+system/role
+→ summary / compaction checkpoint
+→ raw tail
+→ pins/notes block (не сжимается)
+→ текущий prompt
+```
+
+Pins/notes идут после raw context, чтобы изменение памяти не ломало
+префикс system/summary/tail; внутри блока — priority/order/created_at.
+Не сортируем весь prompt по времени: summary/tail — отдельная проекция,
+memory block — отдельный timeline. Необратимые session-объекты остаются
+во всех ветках; branch-specific — только exchanges/summary/tail.
+
+Cross-session transfer: только явный `attach`/`copy` с provenance (как
+SummaryArtifact); автоматически pins/notes в другой чат не переходят.
+Static не делает per-pair dyn, но допускает ручную компакцию всего
+контекста по тем же b1/b2; pins/notes не покрываются компакцией.
 
 ### Актёры
 
@@ -116,6 +141,25 @@ dyn, но допускает ручную компакцию всего конт
 | **agent tool** | редактировать другие архивы в пределах scope; в `archive.type.agent` только append dynamic turns |
 
 Проверка — в `archive engine`/`storage`/типе, не в коде агента.
+
+### Locks, identity и namespace
+
+- **Runtime** владеет session lease/lock: один активный agent cycle /
+  compaction / branch switch на сессию; `hellen-agent` не управляет
+  сессиями, он получает цикл.
+- **Agora** — центр namespace и мутаций: регистрирует types/namespaced
+  kinds/axes, проверяет команды и rev/CAS, ведёт короткие mutation locks;
+  storage не знает плагинов.
+- **Storage** — финальный CAS/append-only/physical lock; возвращает
+  `rev`/`CONFLICT`.
+- Identity берётся из вызова:
+  - `runtime → agora`: user principal (token клиента, scopes);
+  - `hellen-agent → agora`: session/agent principal (session_id,
+    role/agent, scopes);
+  - `agent.tool → agora`: agent/tool principal (session_id, tool_id,
+    scopes).
+- Agora нормализует это в `CommandContext` и проверяет право; storage
+  получает уже проверенный контекст и применяет CAS/append-only.
 
 `archive.type` не является физическим хранилищем: один storage может
 обслуживать notes, video, skills и agent одновременно.
@@ -146,6 +190,13 @@ user → runtime → hellen-agent (capabilities + validation)
 - `hellen-agent` не импортирует `archive.type.agent` как код-зависимость
   в обратную сторону: зависимость идёт `hellen-agent → archive.type` и
   `hellen-agent → agora`, а тип архива не знает про агент.
+- Профиль хранится как объект `archive.type: agent`; session/role хранит
+  ссылку на профиль (`ModelBinding`). Изменение профиля пользователем
+  создаёт rev; старые turn-ы сохраняют model/version/usage в provenance.
+- `params` — generic JSON Schema от `hellen.model`; стабильные оси
+  (provider/model/context_window/max_output/reasoning/safety) остаются
+  типизированными. UI форму строит `hellen-agent`; запись идёт через
+  runtime→agora user actor.
 - Если модель/тип недоступны — fail closed, не откатываться молча.
 
 ## 7. Tools и workspace
@@ -186,6 +237,12 @@ user → runtime → hellen-agent (capabilities + validation)
 `hellen-ledger`/`hellen-bridge` — legacy-пакеты, подлежащие выводу из
 bootstrap и постепенной замене storage/archive engine.
 
+## 9a. Tooling
+
+`hellen-omicron` — шаблон структуры/этики кода и генератор/check проектов.
+Он не входит в runtime, но остаётся в архитектурной карте как tooling-узел:
+по нему проверяются структура модулей, контракты и правила кода.
+
 ## 10. Открытые вопросы
 
 - `archive.type` ABI: schema/templates/views/projections/versioning.
@@ -194,3 +251,6 @@ bootstrap и постепенной замене storage/archive engine.
 - Границы blob/media storage.
 - Remote auth/scopes/relay для ботов.
 - DSH auto-compaction: порог/механизм (наблюдение 750k→160k).
+- Точная сортировка memory block (priority vs created_at) и лимиты
+  pins/notes.
+- Формальная модель immutable session objects и их контекстного блока.
