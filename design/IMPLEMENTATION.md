@@ -383,3 +383,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   → 409 approval_required with approval_id/status; ChatRequest.approval_id;
   tests end-to-end workspace.write approve→retry.
 - user-turn on failed send remains; stream unchanged; approval context-scoped.
+
+
+## Runtime sessions/chat API
+
+- `hellen-runtime` `c45bdf1`: unified /api/v1/sessions endpoints
+  (list/create/get/history/line/read/steps/messages), scopes sessions.read/write,
+  approval_id, ChatResult/tool_steps/tool_loop, error mapping; tests 25 passed,
+  mypy 24.
+- POST messages sync; no SSE/streaming; read=history alias; steps str output.
