@@ -475,3 +475,10 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   events update panels; streaming tool_call/tool_result rows; archive dirty
   reload; JS node tests + pytest 28.
 - Tool rows only during stream; agents not loaded initially; events no debounce.
+
+
+## UI agents/steps/debounce
+
+- `hellen-ui` `44fd1f3`: listAgents on mount; stepsByTurn/tool steps in history;
+  debounce session/archive reloads; JS 6 tests, pytest 28.
+- N+1 /steps per turn; tool steps binding by query; no DOM tests.
