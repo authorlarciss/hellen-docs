@@ -338,3 +338,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - Runtime 17 tests passed, mypy 18 files.
 - Snapshot at bootstrap; only builtins currently; custom responder disables
   discovery.
+
+
+## Per-client tokens/scopes
+
+- `hellen-runtime` `133875e`: RuntimeTokenRegistry + ClientToken scopes;
+  Bearer auth resolves token→scopes; X-Hellen-Scopes no longer elevates;
+  capabilities returns client_id/principal/scopes; master token compat;
+  tests 19 passed, mypy 20.
+- Token store in-memory; approval scope reserved; exact scopes.
