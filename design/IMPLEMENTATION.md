@@ -254,3 +254,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `hellen-runtime` `f53bdc1`: runtime pyproject/spec/scripts/uv.lock больше не
   содержат hellen-bridge/hellen-ledger; mypy 15 files, pytest 12 passed.
 - Build artifacts требуют пересборки sidecar.
+
+
+## Harness/runtime retirement cleanup
+
+- `hellen-harness` `78c8b14`: pyproject/uv.lock/docs cleaned of
+  hellen-ledger/hellen-bridge; mypy 135 files, pytest/import-linter/uv lock pass.
+- `hellen-runtime` `f53bdc1`: runtime pyproject/spec/scripts/uv.lock cleaned;
+  mypy 15, pytest 12 pass.
+- Product code paths no longer depend on ledger/bridge; packages remain as
+  legacy/retired and need final metadata/GitHub/PyPI retirement.
