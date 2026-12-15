@@ -164,6 +164,29 @@ Static не делает per-pair dyn, но допускает ручную ко
 `archive.type` не является физическим хранилищем: один storage может
 обслуживать notes, video, skills и agent одновременно.
 
+### Namespace, архивы, локализация
+
+- First-party использует `hellen.*`; third-party — свой ecosystem-префикс;
+  коллизии fail closed.
+- Agora резолвит три уровня: object model (type/kind), facets (axis),
+  concrete object (id/title/filename) — и передаёт в axis/storage
+  abstract-объекты.
+- `Archive` — экземпляр с `archive_id` и своей `ArchiveTypeConfig`; один
+  type plugin может иметь несколько архивов с разными осями/шаблонами.
+- Cross-archive references разрешены явно, по умолчанию query не смешивает
+  архивы.
+- Disabled type/plugin не удаляется; объекты остаются для миграции.
+- Локализация — display labels клиента/plugin; ID/kind/axis не
+  локализуются; title и filename — отдельные поля, не identity.
+
+### Kind invariants
+
+Manifest объявляет mutation/scope/branch/compact/delete/operations/fields/
+invariants. Declarative — база; type hook (pure, Agora) — для cross-object/
+custom. Storage проверяет generic immutable/append-only/CAS/unique/reference;
+Agora — auth/ACL/manifest/hook. `context_policy` может переопределяться
+TypeConfig, security invariants — нет. Миграция invariants — явная.
+
 ### TypeConfig и настраиваемые оси
 
 `ArchiveTypeManifest` задаёт object kinds/relations/invariants/default axes.
