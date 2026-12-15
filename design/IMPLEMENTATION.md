@@ -460,3 +460,10 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `hellen-runtime` `eb3c855`: UI gets only agora_url/runtime_url/agent_token.
 - UI server proxies /api/v1/entities to archive, rest to runtime; SSE unbuffered.
 - Legacy agent_server still runs in runtime for now; UI no longer uses it.
+
+
+## Legacy agent server removed from runtime
+
+- `hellen-runtime`: runtime больше не стартует harness `serve_agent` HTTP;
+  UI/клиенты используют unified RuntimeApi + ArchiveApi; harness HTTP остаётся
+  только для CLI/dev.
