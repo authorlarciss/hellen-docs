@@ -15,7 +15,7 @@
 ```text
 user → runtime → role + profile + model binding
                          ↓
-                 hellen-agent
+                 hellen-harness
                          ↓
               archive.type: agent
 ```

@@ -18,7 +18,7 @@ No-cache: правишь `map.json` → F5 → видишь.
 18 узлов, 22 связи.
 
 - **Клиенты/runtime:** runtime, desk/desk-ui, tg-bot/tg-ui, mobile.
-- **Ядро:** alphabet, axis, storage, agora (archive engine), hellen-agent.
+- **Ядро:** alphabet, axis, storage, agora (archive engine), hellen-harness.
 - **Плагины:** archive.type: agent/notes/skills, hellen.model, hellen.tool.
 - **Внешнее:** workspace.
 - **Tooling:** hellen-omicron (шаблон этики/структуры кода; не runtime).
@@ -28,7 +28,7 @@ No-cache: правишь `map.json` → F5 → видишь.
 - runtime — composition root и единый API; узлы storage читает через agora;
 - agora — archive engine, не legacy read-only шлюз;
 - ledger и bridge в целевой модели отсутствуют;
-- `archive.type: agent` — плагин Agora; `hellen-agent` зависит от него,
+- `archive.type: agent` — плагин Agora; `hellen-harness` зависит от него,
   тип не импортирует агент;
 - append-only обеспечивается archive.type/storage/actor;
 - `ModelProfile` хранится в archive.type: agent; секреты — в keychain;

@@ -9,10 +9,11 @@ workflow лежит в каждом репозитории как `.github/workf
 |---|---|---|---|
 | `hellen-alphabet` | `hellen-alphabet` | `hellen_alphabet` | `release.yml` |
 | `hellen-axis` | `hellen-axis` | `hellen_axis` | `release.yml` |
-| `hellen-ledger` | `hellen-ledger` | `hellen_ledger` | `release.yml` |
-| `hellen-bridge` | `hellen-bridge` | `hellen_bridge` | `release.yml` |
+| `hellen-ledger` | retired | — | — |
+| `hellen-bridge` | retired | — | — |
 | `hellen-agora` | `hellen-agora` | `hellen_agora` | `release.yml` |
-| `hellen-agent` | `hellen-agent` | `hellen_agent` | `release.yml` |
+| `hellen-harness` | `hellen-harness` | `hellen_harness` | `release.yml` |
+| `hellen-storage` | `hellen-storage` | `hellen_storage` | `release.yml` (позже) |
 | `hellen-ui` | `hellen-ui` | `hellen_ui` | `release.yml` |
 | `hellen-omicron` | `hellen-omicron` | `hellen_omicron` | `release.yml` |
 

@@ -1,6 +1,6 @@
 # Model provider как отдельный плагин
 
-`hellen-agent` не должен знать, как именно устроен DeepSeek/OpenAI/локальная
+`hellen-harness` не должен знать, как именно устроен DeepSeek/OpenAI/локальная
 модель. Всё, что зависит от провайдера, выносится в отдельный контракт
 `hellen.model`.
 
@@ -75,7 +75,7 @@ count_tokens(prompt) -> int | None
 - Entry group: `hellen.model`.
 - `requires_contract` обязателен; несовместимый провайдер отклоняется.
 - Продукт пинит first-party провайдера; сторонние — только явная установка.
-- `hellen.model` не должен импортировать `hellen-agent`/`hellen-runtime`.
+- `hellen.model` не должен импортировать `hellen-harness`/`hellen-runtime`.
 
 ## Почему отдельный плагин
 

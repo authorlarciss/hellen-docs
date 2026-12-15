@@ -33,7 +33,7 @@ Object
   команды, actor/scopes; не знает Session/Turn как встроенных сущностей.
 - `archive.type: agent` — плагин, который объявляет kinds
   Session/Turn/Pin/Note/ModelProfile и их инварианты.
-- `hellen-agent` — runtime-обработчик, который использует generic API
+- `hellen-harness` — runtime-обработчик, который использует generic API
   archive.type: agent.
 
 ## Следствия
@@ -44,7 +44,7 @@ Object
   привилегия storage;
 - namespaced kind/axis позволяет разным плагинам иметь свои `Session`/
   `Note` без коллизий;
-- `hellen-agent` не получает особого доступа к storage: он такой же клиент
+- `hellen-harness` не получает особого доступа к storage: он такой же клиент
   Agora, как archive tool;
 - один namespace, один object API, один storage.
 

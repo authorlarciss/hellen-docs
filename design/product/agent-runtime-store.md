@@ -4,7 +4,7 @@
 
 ## Границы
 
-- **hellen-agent / agent runtime** — цикл агента: model, tools, context
+- **hellen-harness / agent runtime** — цикл агента: model, tools, context
   assembly, approvals, compaction, wraps.
 - **archive.type: agent** — schema объектов: Session, Exchange, Turn, Step,
   Pin, Summary, CompactionCheckpoint, ModelProfile, ProjectRef; связи и
@@ -24,7 +24,7 @@ agora → storage → axis → alphabet
 ```
 
 Runtime не пишет в storage напрямую: он вызывает archive API.
-`hellen-agent` не импортирует `archive.type.agent` как обратную
+`hellen-harness` не импортирует `archive.type.agent` как обратную
 зависимость: тип не знает про агент.
 
 ## `agent.store`?
@@ -36,7 +36,7 @@ adapter.
 ## Append-only
 
 `ledger` отсутствует. `Turn` неизменяем; append-only обеспечивается
-типом/актором/storage. `hellen-agent` может только читать сессию и
+типом/актором/storage. `hellen-harness` может только читать сессию и
 добавлять turn-ы.
 
 ## Плагины

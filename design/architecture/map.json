@@ -56,7 +56,7 @@
       "x": 380,
       "y": 60,
       "status": "mvp",
-      "summary": "Composition root и единый API: находит handlers (agora base, hellen-agent optional), auth/scopes, отдаёт capabilities клиентам."
+      "summary": "Composition root и единый API: находит handlers (agora base, hellen-harness optional), auth/scopes, отдаёт capabilities клиентам."
     },
     {
       "id": "tg_bot",
@@ -119,11 +119,11 @@
       "x": 800,
       "y": 420,
       "status": "refactor",
-      "summary": "Archive engine: хост archive.type, команды, связи, import/export, actor scopes; не знает LLM и hellen-agent."
+      "summary": "Archive engine: хост archive.type, команды, связи, import/export, actor scopes; не знает LLM и hellen-harness."
     },
     {
       "id": "agent",
-      "label": "hellen-agent",
+      "label": "hellen-harness",
       "group": "core",
       "x": 1100,
       "y": 420,
@@ -257,7 +257,7 @@
       "to": "agent",
       "kind": "http",
       "label": "hosts handler",
-      "description": "Runtime находит/запускает hellen-agent как optional handler."
+      "description": "Runtime находит/запускает hellen-harness как optional handler."
     },
     {
       "id": "agora-storage",
@@ -321,7 +321,7 @@
       "to": "agora",
       "kind": "contract",
       "label": "archive API",
-      "description": "hellen-agent зависит от agora для операций с archive.type: agent."
+      "description": "hellen-harness зависит от agora для операций с archive.type: agent."
     },
     {
       "id": "agent-type-agent",

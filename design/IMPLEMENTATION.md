@@ -1,7 +1,7 @@
 # Первый кодовый срез: runtime-owned lease + event loop + API
 
 Основано на плане `runtime-clients` и текущем коде `hellen-runtime`/
-`hellen-agent`. Это временный срез до перехода на storage/archive.type;
+`hellen-harness`. Это временный срез до перехода на storage/archive.type;
 не фиксирует legacy ledger/Agora как целевую архитектуру.
 
 ## Порядок
@@ -67,7 +67,7 @@
 
 ## Модульные первые срезы (планы агентов)
 
-### `hellen-agent` (agent-orchestration)
+### `hellen-harness` (agent-orchestration)
 
 1. Identity integration: `beta/public/identity.py` resolver legacy role →
    `AgentRole`/`SessionProfile`; новый prompt path без `model:`; reexports.
@@ -77,14 +77,14 @@
 3. Parent session + orchestration DTO/service: `spawn/start/send/status/
    wait/stop/review`, in-memory handles — **сделано** (`b021866`).
 4. Bootstrap/AgentRuntime wiring — **сделано** там же; tools/HTTP — позже.
-5. `hellen-agent` AXIS_CONTRACT 11 — **сделано** (`e31f985`).
+5. `hellen-harness` AXIS_CONTRACT 11 — **сделано** (`e31f985`).
 
 ### `hellen-axis`/`hellen-alphabet` (axis-storage)
 
 1. `DateValue`/`AxisKind.DATE`, namespaced Kind/axis, AxisDefinition
    metadata (display/required/unit), codec/validation/tests — **сделано**
    (`hellen-axis 518c932`, `hellen-alphabet 60176fc`, contract 10;
-   `hellen-agent 2ba7fdc` synced).
+   `hellen-harness 2ba7fdc` synced).
 2. `KindPolicy`/`StorageSchema.kind_policies`, append_only/immutable/delete
    enforcement, contract bump — **далее**.
 3. Только потом — `ArchiveTypeManifest`, Agora, actor/ACL.
@@ -123,12 +123,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 
 ## Решения по пакетам (2026-12-15)
 
-- `hellen-agent` переименовывается в `hellen-harness` (import `hellen_harness`).
+- `hellen-agent` переименован в `hellen-harness` (import `hellen_harness`); GitHub remote переименован.
 - `hellen-storage` — отдельный проект; `hellen-axis` не знает физическую
   реализацию storage; `storage` зависит от axis/alphabet; Agora — от storage.
 - `hellen-agora` сохраняет имя; старый read-only API — legacy.
 - Новые PyPI pending publishers: `hellen-storage`, `hellen-harness`.
-- `hellen-agent`, `hellen-ledger`, `hellen-bridge` — retired.
+- `hellen-agent` (старый), `hellen-ledger`, `hellen-bridge` — retired.
 
 
 ## hellen-storage (new project)

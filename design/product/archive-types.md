@@ -31,7 +31,7 @@
 - знает `axis` и `alphabet`;
 - обеспечивает ревизии/CAS/lease;
 - проверяет append-only constraints по метаданным типа;
-- не знает плагинов, LLM и `hellen-agent`.
+- не знает плагинов, LLM и `hellen-harness`.
 
 `axis` занимается обработкой объектов (оси, фильтры, сортировки), а не
 физической записью.
@@ -58,5 +58,5 @@
 - `storage` — физическая запись.
 - `agora` — archive engine и команды.
 - `runtime` — единый API; read-only задаётся scope.
-- `hellen-agent` — runtime-обработчик, работает через typed API
+- `hellen-harness` — runtime-обработчик, работает через typed API
   `archive.type: agent`.

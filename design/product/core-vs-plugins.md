@@ -27,9 +27,9 @@ append-only/revision/lease принадлежат storage/archive.type; отде
 Хост находит плагины по entry points через общий loader:
 
 ```text
-runtime      → hellen.handler (agora base, hellen-agent optional)
+runtime      → hellen.handler (agora base, hellen-harness optional)
 agora        → hellen.archive.type
-hellen-agent → hellen.model, hellen.tool
+hellen-harness → hellen.model, hellen.tool
 ```
 
 Плагин:
@@ -50,16 +50,16 @@ Agora — не старый read-only шлюз. Это archive engine и хос�
 - валидирует объекты и связи через тип архива;
 - вызывает storage;
 - проверяет актора и scopes;
-- не знает LLM и не импортирует `hellen-agent`.
+- не знает LLM и не импортирует `hellen-harness`.
 
 Read-only — scope клиента, а не отдельный сервис.
 
 ## Сессии
 
 Сессии — `archive.type: agent`, а не отдельный store. Плагин типа
-описывает объекты и инварианты; `hellen-agent` зависит от Agora и этого
-типа, а тип не импортирует `hellen-agent`.
+описывает объекты и инварианты; `hellen-harness` зависит от Agora и этого
+типа, а тип не импортирует `hellen-harness`.
 
-`hellen-agent` и `archive.type: agent` могут поставляться одним
+`hellen-harness` и `archive.type: agent` могут поставляться одним
 дистрибутивом с двумя entry points; в проектах без агента оба не
 устанавливаются.

@@ -27,19 +27,19 @@
    archive.type* → agora (archive engine) → storage
 
 3. Агент
-   hellen-agent → agora
-   hellen-agent → hellen.model*
-   hellen-agent → hellen.tool*
+   hellen-harness → agora
+   hellen-harness → hellen.model*
+   hellen-harness → hellen.tool*
    tool(archive)   → agora
    tool(workspace) → workspace
-   hellen-agent → archive.type:agent (typed API)
+   hellen-harness → archive.type:agent (typed API)
 
 4. Runtime и клиенты
    desk ↔ desk-ui ↔ runtime
    tg-bot ↔ tg-ui ↔ runtime
    mobile-app ↔ mobile-ui ↔ runtime
    runtime → agora
-   runtime → hellen-agent (если установлен)
+   runtime → hellen-harness (если установлен)
 ```
 
 ## 3. Модули
@@ -49,9 +49,9 @@
 | **alphabet** | Address, Provenance, Kind, Capability; общий словарь | не хранит, не фильтрует |
 | **axis** | оси/фасеты/объекты, фильтрация, сортировка | не знает, как и где хранить |
 | **storage** | физическое хранилище: объекты, ревизии, CAS/lease, append-only constraints, blob-копии, доступ к axis | не знает плагинов и LLM |
-| **agora** | archive engine: хост `archive.type`, команды, связи, import/export, scopes/actors | не знает LLM и `hellen-agent` |
+| **agora** | archive engine: хост `archive.type`, команды, связи, import/export, scopes/actors | не знает LLM и `hellen-harness` |
 | **archive.type*** | schema типа архива: object kinds, оси, связи, шаблоны, views, projections | не выбирает физический backend |
-| **hellen-agent** | runtime-обработчик агентов: цикл, model/tool plugins, context, compaction | не пишет настройки сессии и старые turn-ы |
+| **hellen-harness** | runtime-обработчик агентов: цикл, model/tool plugins, context, compaction | не пишет настройки сессии и старые turn-ы |
 | **hellen.model*** | LLM provider: complete/stream/tools/usage/tokenizer/context/window + UI schema | не хранит данные и секреты в архиве |
 | **hellen.tool*** | инструменты агента: archive, workspace, внешние | не ходит в storage напрямую |
 | **workspace** | внешний проект/каталог | не является архивом Hellen |
@@ -74,13 +74,13 @@
 ```text
 runtime     → hellen.handler (agora base, agent optional)
 agora       → hellen.archive.type
-hellen-agent→ hellen.model, hellen.tool
+hellen-harness→ hellen.model, hellen.tool
 ```
 
 Плагин имеет manifest (`requires_contract`), не импортирует внутренности
 core, может описывать несколько object kinds.
 
-`archive.type: agent` и `hellen-agent` могут поставляться одним
+`archive.type: agent` и `hellen-harness` могут поставляться одним
 дистрибутивом с **двумя entry points**, но это два контракта, а не один
 монолитный плагин. В проектах без агента оба не устанавливаются.
 
@@ -145,7 +145,7 @@ Static не делает per-pair dyn, но допускает ручную ко
 ### Locks, identity и namespace
 
 - **Runtime** владеет session lease/lock: один активный agent cycle /
-  compaction / branch switch на сессию; `hellen-agent` не управляет
+  compaction / branch switch на сессию; `hellen-harness` не управляет
   сессиями, он получает цикл.
 - **Agora** — центр namespace и мутаций: регистрирует types/namespaced
   kinds/axes, проверяет команды и rev/CAS, ведёт короткие mutation locks;
@@ -154,7 +154,7 @@ Static не делает per-pair dyn, но допускает ручную ко
   `rev`/`CONFLICT`.
 - Identity берётся из вызова:
   - `runtime → agora`: user principal (token клиента, scopes);
-  - `hellen-agent → agora`: session/agent principal (session_id,
+  - `hellen-harness → agora`: session/agent principal (session_id,
     role/agent, scopes);
   - `agent.tool → agora`: agent/tool principal (session_id, tool_id,
     scopes).
@@ -201,24 +201,24 @@ Session/Turn/инварианты фиксированы, дополнитель
 ## 6. Агент и модели
 
 ```text
-user → runtime → hellen-agent (capabilities + validation)
+user → runtime → hellen-harness (capabilities + validation)
      → agora (user actor) → archive.type:agent → ModelProfile
 ```
 
 - `hellen.model` плагин даёт поведение + `ModelDescriptor` + JSON Schema
-  параметров; UI получает схему через runtime/hellen-agent.
+  параметров; UI получает схему через runtime/hellen-harness.
 - `ModelProfile` хранит provider/model, выбранные параметры, capability
   snapshot, `credential_ref`. **Секреты — в keychain, не в архиве.**
-- `hellen-agent` читает профиль и пишет turn-ы; он не меняет профиль.
-- `hellen-agent` не импортирует `archive.type.agent` как код-зависимость
-  в обратную сторону: зависимость идёт `hellen-agent → archive.type` и
-  `hellen-agent → agora`, а тип архива не знает про агент.
+- `hellen-harness` читает профиль и пишет turn-ы; он не меняет профиль.
+- `hellen-harness` не импортирует `archive.type.agent` как код-зависимость
+  в обратную сторону: зависимость идёт `hellen-harness → archive.type` и
+  `hellen-harness → agora`, а тип архива не знает про агент.
 - Профиль хранится как объект `archive.type: agent`; session/role хранит
   ссылку на профиль (`ModelBinding`). Изменение профиля пользователем
   создаёт rev; старые turn-ы сохраняют model/version/usage в provenance.
 - `params` — generic JSON Schema от `hellen.model`; стабильные оси
   (provider/model/context_window/max_output/reasoning/safety) остаются
-  типизированными. UI форму строит `hellen-agent`; запись идёт через
+  типизированными. UI форму строит `hellen-harness`; запись идёт через
   runtime→agora user actor.
 - Если модель/тип недоступны — fail closed, не откатываться молча.
 
@@ -253,7 +253,7 @@ user → runtime → hellen-agent (capabilities + validation)
 
 ## 8. Runtime и клиенты
 
-- Runtime находит handlers (`agora` — базовый, `hellen-agent` — если
+- Runtime находит handlers (`agora` — базовый, `hellen-harness` — если
   установлен), собирает их capabilities/UI и отдаёт клиентам.
 - Runtime не имеет прямых чтений/записей storage: только через handler.
 - **desk** — нативный shell; **desk-ui** — UI; desk хостит UI и может

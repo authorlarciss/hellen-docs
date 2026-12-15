@@ -9,7 +9,7 @@
 
 1. **Объекты:** alphabet, axis, storage.
 2. **Архив:** agora (archive engine), archive.type*.
-3. **Агент:** hellen-agent, hellen.model*, hellen.tool*, workspace.
+3. **Агент:** hellen-harness, hellen.model*, hellen.tool*, workspace.
 4. **Клиенты/runtime:** runtime, desk/desk-ui, tg-bot/tg-ui, mobile.
 
 ### Runtime и клиенты
@@ -21,16 +21,16 @@
 - Telegram: `tg-bot ↔ tg-ui ↔ runtime`;
 - mobile: отдельный бандл или remote-клиент;
 - `runtime` находит handlers: `agora` — базовый archive handler,
-  `hellen-agent` — опциональный;
+  `hellen-harness` — опциональный;
 - `runtime` не читает storage напрямую.
 
 ### Locks и identity
 
 - session lock — `hellen-runtime` (один agent cycle/compaction/branch switch
-  на сессию); `hellen-agent` сессиями не управляет;
+  на сессию); `hellen-harness` сессиями не управляет;
 - Agora — namespace, регистрация типов, mutation/rev/CAS и короткие lock;
 - storage — финальный CAS/append-only/физический lock;
-- identity из вызова: runtime → user; hellen-agent → session/agent;
+- identity из вызова: runtime → user; hellen-harness → session/agent;
   agent.tool → agent/tool; Agora нормализует в `CommandContext`.
 
 ### Pins и notes
@@ -69,7 +69,7 @@
 - Agora — archive engine и хост `archive.type` плагинов;
 - принимает команды, валидирует объекты/связи, import/export, scopes;
 - зависит от storage;
-- не знает LLM и не импортирует `hellen-agent`;
+- не знает LLM и не импортирует `hellen-harness`;
 - старого read-only Agora-шлюза больше нет; read-only = scope клиента.
 
 ### Ledger и bridge удалены
@@ -91,8 +91,8 @@
   CompactionCheckpoint, ModelProfile, ProjectRef;
 - `archive.type` описывает набор object kinds, осей, связей, шаблонов,
   views/projections; не выбирает физический backend;
-- `archive.type: agent` не импортирует `hellen-agent`;
-- `hellen-agent` зависит от agora и archive.type: agent;
+- `archive.type: agent` не импортирует `hellen-harness`;
+- `hellen-harness` зависит от agora и archive.type: agent;
 - один дистрибутив может содержать два entry point; без агента оба не
   устанавливаются.
 
@@ -103,7 +103,7 @@
 - `ModelProfile` — объект archive.type: agent: provider/model, параметры,
   capability snapshot, `credential_ref`;
 - секреты — в keychain, не в архиве;
-- пользователь выбирает модель/параметры через runtime → hellen-agent
+- пользователь выбирает модель/параметры через runtime → hellen-harness
   (capabilities/validation) → agora (user actor) → storage;
 - агент читает профиль, но не меняет его;
 - модель недоступна — fail closed.

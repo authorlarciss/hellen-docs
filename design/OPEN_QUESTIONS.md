@@ -26,11 +26,11 @@
   `archive.type: skills`; не core.
 - Notifications — часть интерфейса handlers; runtime собирает события и
   раздаёт клиентам.
-- `archive.type: agent` и `hellen-agent` можно поставлять одним
+- `archive.type: agent` и `hellen-harness` можно поставлять одним
   дистрибутивом с двумя entry points; тип не импортирует агент.
 - Locks: runtime — session lease; agora — namespace/type-registration и
   mutation/rev/CAS; storage — финальный CAS/append-only.
-- Identity из вызова: runtime — user, hellen-agent — session/agent,
+- Identity из вызова: runtime — user, hellen-harness — session/agent,
   agent.tool — agent/tool; agora нормализует в CommandContext.
 - Pins — пользовательские, notes — агентские; session-scoped, не
   сжимаются, переживают смену ветки; workspace notes — отдельно.
@@ -116,7 +116,7 @@ tool  → agent.type append_turn    (только append)
 
 ### 5. Handler interface + events/notifications
 
-- runtime находит handlers (`agora`, `hellen-agent`);
+- runtime находит handlers (`agora`, `hellen-harness`);
 - handler отдаёт capabilities/UI, команды, события;
 - единый формат события для runtime;
 - runtime подписывает клиентов и передаёт события;
@@ -129,7 +129,7 @@ tool  → agent.type append_turn    (только append)
 
 - один локальный runtime; сервер — отдельный runtime/сессии/UI;
 - session lease в runtime;
-- identity из вызова (runtime=user, hellen-agent=session,
+- identity из вызова (runtime=user, hellen-harness=session,
   tool=agent/tool);
 - токен на клиента/бота, scopes.
 

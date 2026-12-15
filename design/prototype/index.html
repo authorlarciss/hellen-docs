@@ -75,11 +75,15 @@
           <div id="composer-attachments" class="composer-attachments" hidden></div>
           <textarea id="input" rows="2" placeholder="Сообщение агенту…"></textarea>
           <div class="composer-footer">
-            <button id="attach-btn" class="composer-icon" type="button" aria-label="Прикрепить">+</button>
-            <span id="composer-stats" class="composer-stats">≈0 симв. · ≈0 токенов</span>
+            <div class="composer-tools">
+              <button id="attach-btn" class="composer-icon" type="button" aria-label="Прикрепить">+</button>
+              <button id="memory-btn" class="composer-icon" type="button" aria-label="Выжимка или компакция">≡</button>
+            </div>
+            <span id="composer-stats" class="composer-stats">0 / 400</span>
             <button id="send" class="composer-icon send" type="button" aria-label="Отправить">↑</button>
           </div>
           <div id="attach-menu" class="attach-menu" hidden></div>
+          <div id="summary-menu" class="attach-menu summary-menu" hidden></div>
         </div>
       </div>
       </section>
@@ -134,14 +138,8 @@
       <div id="session-body" class="session-body"></div>
     </aside>
 
-    <div class="bottom-panel">
-      <div class="settings-cell">
-        <button id="settings-link" type="button">Настройки</button>
-      </div>
-
-      <div class="info-cell">
-        <button id="memory-btn" class="chip" type="button">Выжимка</button>
-      </div>
+    <div class="settings-cell">
+      <button id="settings-link" type="button">Настройки</button>
     </div>
   </div>
   <div id="toast" class="toast" hidden></div>
