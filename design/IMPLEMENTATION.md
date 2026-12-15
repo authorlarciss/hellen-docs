@@ -517,3 +517,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 
 - `hellen-runtime`: removed X-Agora-Api fallback, RuntimeInfo/ready archive_url,
   unused archive_http.py; tests 41 passed, mypy 30.
+
+
+## Per-call approval metadata
+
+- `hellen-harness` `db58279`: Approval optional tool_name/tool_call_id/input_hash;
+  ApprovalRepository axes/request/find_pending; HarnessApprovalGate exact call
+  matching; context-only legacy; AgentRuntime approve/deny principal/by; tests.
+- HTTP approve/deny doesn't pass by/principal yet; runtime/UI fields next.
