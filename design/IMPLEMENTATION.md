@@ -64,3 +64,33 @@
 - bridge disconnect: long-lived жив;
 - auth/scopes, 403/404/409/lease_lost;
 - ready JSON/health/capabilities.
+
+## Модульные первые срезы (планы агентов)
+
+### `hellen-agent` (agent-orchestration)
+
+1. Identity integration: `beta/public/identity.py` resolver legacy role →
+   `AgentRole`/`SessionProfile`; новый prompt path без `model:`; reexports.
+   — **сделано**, коммит `c91a424`.
+2. Lease keeper/heartbeat: `ISessionLog.heartbeat`, `SessionLeaseKeeper`,
+   `SessionService` lease TTL + heartbeat.
+3. Parent session + orchestration DTO/service: `spawn/start/send/status/
+   wait/stop/review`, in-memory handles.
+4. Bootstrap/AgentRuntime wiring; tools/HTTP — позже.
+
+### `hellen-axis`/`hellen-alphabet` (axis-storage)
+
+1. `DateValue`/`AxisKind.DATE`, namespaced Kind/axis, AxisDefinition
+   metadata (display/required/unit), codec/validation/tests.
+2. `KindPolicy`/`StorageSchema.kind_policies`, append_only/immutable/delete
+   enforcement, contract bump.
+3. Только потом — `ArchiveTypeManifest`, Agora, actor/ACL.
+
+### `hellen-runtime` (runtime-clients)
+
+1. Dedicated asyncio event loop.
+2. `SessionLeaseManager` + heartbeat, один lease (не два).
+3. Runtime API `/health`, `/capabilities`, `/api/v1`, ready JSON.
+4. Agents API (in-memory) + ProjectScope; DSH bridge — временный adapter.
+
+**Правило:** не начинать tools/UI поверх неработающего runtime loop/lease.
