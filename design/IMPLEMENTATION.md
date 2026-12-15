@@ -274,3 +274,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   X-Hellen-Scopes; wait bounded 60s; runtime tests 16 passed, mypy 17.
 - Handles/inbox in-memory; subagent/reviewer POST sync; cwd validation records
   requested cwd but orchestrator child inherits parent cwd; per-client tokens later.
+
+
+## hellen.tool plugin layer
+
+- `hellen-harness` `eb451df`: ToolSpec/ToolManifest/ToolCall/ToolResult/
+  ToolContext/ITool + ToolRegistry discovery `hellen.tool` + ToolDispatcher
+  scope/policy/approval/audit/handler.
+- Builtin EchoTool tests; no production tools/entry point; input_schema/timeout/
+  idempotent пока metadata; policy/approval minimal; audit in-memory.
+- Next: model tool loop + archive/workspace tools + policy/approval integration.

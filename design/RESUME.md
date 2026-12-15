@@ -83,9 +83,10 @@ GitHub-репозитории `hellen-ledger` и `hellen-bridge` архивир�
 
 ## Что сейчас в работе / следующий шаг
 
-- `agent-orchestration` (running): tool plugin слой `hellen.tool` —
-  manifest, ToolRegistry discovery, ToolDispatcher/policy/scopes, builtin
-  test tool; без model tool loop/archive/workspace tools.
+- `hellen-harness` `eb451df`: tool plugin слой `hellen.tool` — manifest,
+  ToolRegistry, ToolDispatcher/policy/scopes/approval/audit, EchoTool.
+  Следующий шаг — model tool loop + archive/workspace tools + policy/approval
+  integration.
 - После него:
   1. подключить tool calls к model/harness loop;
   2. `archive`/`workspace` tools через Agora/storage;
