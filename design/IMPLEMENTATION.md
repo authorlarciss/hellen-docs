@@ -75,8 +75,9 @@
 2. Lease keeper/heartbeat: `ISessionLog.heartbeat`, `SessionLeaseKeeper`,
    `SessionService` lease TTL + heartbeat — **сделано** (`48949d9`).
 3. Parent session + orchestration DTO/service: `spawn/start/send/status/
-   wait/stop/review`, in-memory handles — **далее**.
-4. Bootstrap/AgentRuntime wiring; tools/HTTP — позже.
+   wait/stop/review`, in-memory handles — **сделано** (`b021866`).
+4. Bootstrap/AgentRuntime wiring — **сделано** там же; tools/HTTP — позже.
+5. `hellen-agent` AXIS_CONTRACT 11 — **сделано** (`e31f985`).
 
 ### `hellen-axis`/`hellen-alphabet` (axis-storage)
 
