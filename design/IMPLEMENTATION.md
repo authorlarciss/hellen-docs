@@ -511,3 +511,9 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `hellen-runtime` `f8b1c77`: build_app(runtime_url=api_url only).
 - UI 27 tests, node 6; runtime 41 tests.
 - X-Agora-Api alias in runtime and RuntimeInfo.archive_url still remain for compat.
+
+
+## Legacy archive alias cleanup
+
+- `hellen-runtime`: removed X-Agora-Api fallback, RuntimeInfo/ready archive_url,
+  unused archive_http.py; tests 41 passed, mypy 30.
