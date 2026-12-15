@@ -222,3 +222,16 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - Runtime full tests: 11 passed, 1 failed — legacy Agora `build_api(ledger_root)`
   read path не видит archive sessions (harness now archive storage).
 - Следующий срез: ArchiveApi поверх ArchiveEngine для runtime/UI archive.
+
+
+## Runtime archive path on ArchiveEngine/ArchiveApi
+
+- `hellen-harness` `cf71232`: build_runtime accepts shared archive_engine.
+- `hellen-runtime` `a6b6cd9`: runtime builds shared ArchiveEngine/storage
+  (harness manifest), serves ArchiveApi via archive_http; old build_api/serve_agora
+  removed from runtime path; no hellen_ledger/hellen_bridge imports.
+- runtime tests: 12 passed (test_runtime_health_and_archive fixed).
+- UI proxy receives archive_url; legacy Agora write/provider endpoints gone
+  from runtime path.
+- Next: remove legacy hellen-agora API/provider code and retire
+  hellen-ledger/hellen-bridge packages/deps; auth/runtime loop for archive HTTP.
