@@ -319,3 +319,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   saves steps after agent turn; AgentRuntime.steps; tests memory/JSON/reopen.
 - step_input/output JSON default=str; no own step id exposed; no transaction
   turn+steps; stream/edit/regenerate not yet; list_steps scans entities.
+
+
+## Model/tool registries in build_runtime
+
+- `hellen-harness` `582accb`: build_runtime discover_plugins/model_registry/
+  tool_registry; EchoModelProvider/ToolRegistry/ToolLoop wiring; fallback
+  IResponder when plugin mode off; tests.
+- Runtime/UI/agora/axis/storage untouched; runtime still needs pass
+  discover_plugins or registries explicitly.
