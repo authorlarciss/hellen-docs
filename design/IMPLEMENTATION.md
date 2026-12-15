@@ -347,3 +347,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   capabilities returns client_id/principal/scopes; master token compat;
   tests 19 passed, mypy 20.
 - Token store in-memory; approval scope reserved; exact scopes.
+
+
+## Builtin archive/workspace tools
+
+- `hellen-harness` `1d365bf`: ArchiveTool (get/list/search, archive.read) and
+  WorkspaceTool (workspace.read/write, write requires approval, path confinement);
+  fallback ToolRegistry includes Echo/Archive/Workspace; ToolLoop tests.
+- Runtime plugin discovery now sees archive/workspace/echo; test updated
+  (`hellen-runtime`).
