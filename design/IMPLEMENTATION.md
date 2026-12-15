@@ -502,3 +502,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   X-Agora-Api compatibility; runtime no separate archive server; tests 41.
 - archive.write reserved; archive_http remains unused; UI still X-Agora-Api
   until migration.
+
+
+## UI fully on unified runtime API
+
+- `hellen-ui` `b1a8e81`: removed agora_url/archive backend/X-Agora-Api/--agora;
+  all /api/v1/* including entities via runtime_url Bearer/X-Hellen-Api.
+- `hellen-runtime` `f8b1c77`: build_app(runtime_url=api_url only).
+- UI 27 tests, node 6; runtime 41 tests.
+- X-Agora-Api alias in runtime and RuntimeInfo.archive_url still remain for compat.
