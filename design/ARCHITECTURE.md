@@ -239,8 +239,9 @@ user → runtime → hellen-agent (capabilities + validation)
   special core; runtime держит session locks/lifecycle.
 - Lead-агент распределяет проекты/задачи между субагентами; контексты
   изолированы, результаты возвращаются как tool result/SummaryArtifact.
-- DSH 750k→160k — реальность текущего моста, не цель Hellen; целевая
-  компакция — своя 70:15:15; provider usage — для сверки.
+- DSH 750k→160k и 15-минутный turn-limit — реальность текущего моста, не
+  цель Hellen; целевая компакция — своя 70:15:15; runtime сам управляет
+  циклом сессии/turn-timeout/interrupt; provider usage — для сверки.
 
 ## 7. Tools и workspace
 

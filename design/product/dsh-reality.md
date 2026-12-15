@@ -4,6 +4,8 @@
 
 - текущий мост/DSH-сессия живёт в `~/.dsh/sessions/...`;
 - DSH auto-compaction сжал контекст примерно **750k → 160k**;
+- DSH-мост ограничивает turn ~15 минутами — это ограничение текущего
+  адаптера, не архитектуры Hellen;
 - это свойство текущего harness/моста, не целевая архитектура Hellen;
 - DSH usage приходит от API; наш pre-count сравнивается с server usage.
 
@@ -18,4 +20,7 @@
 
 - не тащить `session-log-deepseek`/DSH event format в Hellen;
 - не считать DSH auto-compaction частью архитектуры Hellen;
-- зафиксировать 750k→160k только как observation в research.
+- не считать 15-минутный лимит частью архитектуры Hellen;
+- зафиксировать 750k→160k и 15min только как observation текущего bridge;
+- в целевой модели runtime сам управляет циклом сессий, turn timeout,
+  interrupt и long-lived агентами.

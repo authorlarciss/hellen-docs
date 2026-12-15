@@ -117,12 +117,17 @@ agent.stop(handle)
   archive.type: agent;
 - runtime держит session lease/lock; parent не блокирует свой turn на
   всё время работы long-lived;
-- DSH-мост: turn ограничен ~15 минутами; `agent.start` возвращает handle
-  быстро, `agent.wait` — с bounded timeout; long-lived продолжает жить в
+- **DSH-мост сейчас** ограничивает turn ~15 минутами — это ограничение
+  текущего адаптера, не архитектуры Hellen. В целевой модели runtime сам
+  управляет циклом сессии, turn/timeout/interrupt и lease; long-lived
+  агент живёт до завершения задачи, прерывания или собственной политики
+  runtime.
+- Пока DSH используется как bridge: `agent.start` возвращает handle
+  быстро, `agent.wait` — с bounded timeout, long-lived продолжает жить в
   runtime после конца turn; parent получает результат в inbox/следующем
-  turn/notification;
-- если bridge прерывает turn, long-lived сохраняет состояние; не теряет
-  задачу;
+  turn/notification.
+- Если bridge прерывает turn, long-lived сохраняет состояние; после
+  отказа от DSH runtime-цикл не зависит от bridge-таймаута.
 - parent не может случайно разделить контекст с long-lived: только явные
   message/result.
 
