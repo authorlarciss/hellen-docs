@@ -328,3 +328,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   IResponder when plugin mode off; tests.
 - Runtime/UI/agora/axis/storage untouched; runtime still needs pass
   discover_plugins or registries explicitly.
+
+
+## Runtime plugin discovery
+
+- `hellen-runtime` `6253fe1`: build_runtime(discover_plugins=True) when no
+  explicit responder; Ready/RuntimeInfo/models/tools; capabilities models/tools;
+  /api/v1/capabilities additive models/tools; tests echo model/tool loop.
+- Runtime 17 tests passed, mypy 18 files.
+- Snapshot at bootstrap; only builtins currently; custom responder disables
+  discovery.
