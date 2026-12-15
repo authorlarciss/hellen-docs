@@ -169,3 +169,14 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - Пока не подключён к `SessionService`/bootstrap; ledger остаётся источником.
 - Следующий шаг: `ArchiveSessionLog`/адаптер ISessionLog или перенос
   SessionService; затем ledger/bridge retirement.
+
+
+## ArchiveSessionLog
+
+- `hellen-harness` `4219ae7`: `ArchiveSessionLog` implements `ISessionLog`
+  over `ArchiveSessionStore`.
+- create/session/sessions/read/append_turn; in-memory lease/dyn (temporary).
+- `read` synthetic LogRecord compatible with turns_from.
+- Не подключён к SessionService/bootstrap; ledger остаётся default.
+- Следующий шаг: переключить SessionService/bootstrap на ArchiveSessionLog,
+  затем удалить ledger/bridge.
