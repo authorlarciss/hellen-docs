@@ -365,3 +365,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   401/403/404/409 mapping; capabilities approvals; tests 22 passed.
 - API only reads/decides; approval request creation remains harness/agent;
   decided_by still "user"; no consume/UI yet.
+
+
+## Approval gate in ToolDispatcher
+
+- `hellen-harness` `a8e6289`: HarnessApprovalGate over ApprovalRepository;
+  ToolContext role/project/context_mode/approval_id; SessionService.send
+  approval_id; fallback dispatcher with gate; workspace.write approval flow
+  end-to-end (request→approve→consume→write).
+- Approval DTO unchanged; context-level approval not per tool/call; consume
+  before handler; stream/edit/regenerate not wired.
