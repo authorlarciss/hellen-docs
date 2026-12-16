@@ -750,3 +750,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   tests 63 passed, mypy 41.
 - Profile max_depth not clamped at create; workspace_scope type-only;
   context_limit no model check; env read at start.
+
+
+## UI session profile display
+
+- `hellen-ui` `de78477`: effectiveSessionProfile profile/legacy fallback;
+  params shows tools/capabilities/context_limit/max_depth/workspace/architecture;
+  model metadata vision/tools/provider; JS 15 tests, pytest 34.
+- Read-only; model matching role.model; capabilities snapshot; no DOM tests.
