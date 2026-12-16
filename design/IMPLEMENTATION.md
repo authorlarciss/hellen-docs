@@ -568,3 +568,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   into ChatRequest; tests fake HTTP server.
 - Payload history simplified; dotted tool names may need OpenAI aliasing; stream
   tool_calls emitted at end; usage final chunk.
+
+
+## OpenAI-safe tool aliases
+
+- `hellen-harness` `e772517`: HttpResponder maps dotted/invalid tool names to
+  OpenAI-safe aliases (64 chars, hash/counter collision-safe), reverse maps
+  parsed tool calls; tool messages use call_id; tests workspace.write/collision/
+  stream/ToolLoop.
+- Alias stable per request; unknown alias/dotted return left as is.
