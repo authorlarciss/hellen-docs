@@ -627,3 +627,14 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   ToolResultBlock; ChatRequest.content/blocks compatibility prompt; serialization
   helpers; no base64; tests roundtrip/validation/compat.
 - HTTP provider still uses legacy prompt; no vision payload; no blob existence check.
+
+
+## image.edit blob tool
+
+- `hellen-harness` `3f84bed`: ImageBackend protocol; ImageEditTool (image.edit,
+  risk execute, requires_approval, scope image.edit); init blob://sha256/BlobRef,
+  prompt/denoise/steps/seed; validates blob integrity; output BlobRef JSON/uri;
+  optional registration via build_runtime/ToolRegistry with blob_store+backend;
+  tests fake backend/MemoryBlobStore/ToolLoop/approval.
+- No real Forge/SDXL adapter; only blob://<sha256>; integrity recalculates sha;
+  auto registration can enable plugin mode with EchoModel.
