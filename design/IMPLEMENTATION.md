@@ -693,3 +693,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   user_turn/history/line/read/message.start; persistence; 400/SSE errors; tests 59.
 - Stream validation after SSE headers -> message.error; blocks extra fields not
   strict whitelist; SessionApiError default code bad_request.
+
+
+## UI image attachments
+
+- `hellen-ui` `f28b090`: uploadBlob/blobUrl; file input image/* multiple; previews
+  pendingAttachments; send attachments sync/stream; history/stream image previews
+  via /api/v1/blobs/{sha}; 10MB limit; proxy MAX_BODY 16MB; tests JS 11, pytest 30.
+- Text required; orphan blobs no delete; UI accepts images only; no DOM tests.
