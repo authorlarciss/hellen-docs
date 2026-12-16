@@ -684,3 +684,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   tests/JSON reopen/backcompat.
 - Attachments are refs only; blob existence/integrity checked by provider;
   stored as JSON text not archive refs; edit attachment set not API.
+
+
+## Runtime attachments API
+
+- `hellen-runtime` `9342577`: /messages and /messages/stream accept attachments/
+  blocks; BlobRef validated against blob_store; return attachments in ChatResult/
+  user_turn/history/line/read/message.start; persistence; 400/SSE errors; tests 59.
+- Stream validation after SSE headers -> message.error; blocks extra fields not
+  strict whitelist; SessionApiError default code bad_request.
