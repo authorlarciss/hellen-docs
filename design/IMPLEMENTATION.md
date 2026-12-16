@@ -593,3 +593,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   editor form all RoleSpec fields; create POST/update PUT; validation/403 errors;
   dropdown refresh; PUT proxy; JS 9 tests, pytest 28.
 - No rename/optimistic locking/DOM tests; RoleSpec still legacy role fields.
+
+
+## Model settings persistence/API
+
+- `hellen-runtime` `6405a7d`: ModelSettings/Store model.json 0600, atomic;
+  GET/PUT /api/v1/model-settings; scopes model.read/write/settings.read/write;
+  api_key redacted; restart_required; args > env > file > defaults; tests 51.
+- Live apply not implemented; GET shows persisted not effective override; api_key
+  plaintext in 0600 file; tools setting doesn't rebuild registry.
