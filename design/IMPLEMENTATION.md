@@ -665,3 +665,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   vision true if blob_store/vision; resolver args; tests fake HTTP.
 - base64 in memory; manifest.capabilities no vision; only Text/Blob blocks;
   runtime doesn't pass blob_store yet.
+
+
+## Runtime vision wiring
+
+- `hellen-runtime` `5255c4d`: ModelConfig.make_provider(blob_store) passed to
+  HttpModelProvider; runtime shared FileBlobStore -> manifest.vision/ModelInfo
+  vision true; /blobs + vision ChatRequest data URL; tests 57 passed.
+- Vision auto-enabled with blob_store; no model_vision flag; base64 data URL;
+  no runtime capability gate.
