@@ -123,6 +123,14 @@ GitHub-репозитории `hellen-ledger` и `hellen-bridge` архивир�
 - JS node tests + pytest; no DOM/headless tests; one approval banner only;
   approvals list not shown; N+1 `/steps`.
 
+## UI product backlog
+
+- `design/product/ui-product-backlog.md` — сбор сырых идей пользователя и
+  продуктовых зон (агенты/архив/редактор/approvals/изображения).
+- Прототип `design/prototype` — источник interaction/visual logic; не отдельный
+  продукт. Следующий UI-этап: перенести оболочку/логику в `hellen-ui`,
+  сохранить глобальную логику и заменить mock на runtime API.
+
 ## Что сейчас в работе / следующий шаг
 
 - Локальный VLM + SDXL scenario — будущий, не начат:
