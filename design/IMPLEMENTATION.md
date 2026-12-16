@@ -674,3 +674,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   vision true; /blobs + vision ChatRequest data URL; tests 57 passed.
 - Vision auto-enabled with blob_store; no model_vision flag; base64 data URL;
   no runtime capability gate.
+
+
+## Session turn blob attachments
+
+- `hellen-harness` `bcf4527`: Turn.attachments BlobRef tuple; axis
+  turn_attachments; send/send_stream blocks/attachments; ChatRequest blocks
+  text+image; persistence/history/line; HTTP attachments/blocks; edit preserves;
+  tests/JSON reopen/backcompat.
+- Attachments are refs only; blob existence/integrity checked by provider;
+  stored as JSON text not archive refs; edit attachment set not API.
