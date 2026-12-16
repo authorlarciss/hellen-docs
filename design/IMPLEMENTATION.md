@@ -602,3 +602,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   api_key redacted; restart_required; args > env > file > defaults; tests 51.
 - Live apply not implemented; GET shows persisted not effective override; api_key
   plaintext in 0600 file; tools setting doesn't rebuild registry.
+
+
+## UI model settings panel
+
+- `hellen-ui` `c16425c`: GET/PUT /api/v1/model-settings panel; url/model/
+  api_key clear/timeout/context/max/tokenizer/tools; api_key never shown;
+  restart_required notice; validation/403 errors; JS 10 tests, pytest 29.
+- Redacted URL not editable/clear without raw; empty numeric fields -> null 400.
