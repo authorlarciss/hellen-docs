@@ -167,3 +167,69 @@ review.request       # запросить review у reviewer-агента
 - lead управляет ими через tools;
 - один runtime/storage; отдельные session locks;
 - результаты собираются как summary/артефакты, не как общий prompt.
+
+## Глубина субагентов: где настраивается
+
+Три уровня, effective = минимум:
+
+```text
+runtime policy:   max_agent_depth        # абсолютный предел процесса/деплоя
+profile/session:  max_depth              # технический лимит профиля/сессии
+parent depth:     remaining = max_depth - current_depth - 1
+effective_child = min(runtime_policy, parent remaining, child profile.max_depth)
+```
+
+- **Runtime policy** — жёсткий предел, который нельзя обойти ролью/профилем;
+  задаётся конфигом runtime/администратором. DSH-мост с `maximum 1` — временное
+  ограничение адаптера, не архитектура Hellen.
+- **Profile** — видимый агенту технический лимит `max_depth`; родитель задаёт
+  профиль ребёнка как подмножество (не выше своего remaining).
+- **Session settings** — повышение глубины требует approval, понижение сразу;
+  изменение действует на будущие ходы.
+- **Role** — не владелец технического лимита; текущий legacy `RoleSpec.max_depth`
+  должен переехать в `SessionProfile`/`Profile` при split. Роль может задавать
+  только defaults/persona/LAR-команды.
+
+Итог: глубину настраивает **профиль + runtime policy + session approval**, а не
+модель и не персональная роль.
+
+## Tools: подключение, видимость и исполнение
+
+Три независимых слоя:
+
+1. **Plugin/adapter layer (runtime environment)**
+   - установленные `hellen.tool` plugins и их manifest;
+   - endpoint/backend/credentials/roots (например Forge URL/key, workspace root);
+   - credentials и adapter-конфиг НИКОГДА не попадают в profile/prompt.
+2. **Profile (видимость)**
+   - `tools`: какие tool descriptors/имена доступны агенту;
+   - capabilities/context_limit/workspace_scope/architecture;
+   - parent задаёт child profile как subset; ребёнок не расширяет права.
+3. **Role / policy / session (права и поведение)**
+   - Role: LAR/persona/allowed commands и поведенческие ограничения;
+   - Runtime policy и ToolDispatcher: scopes, risk, approval, audit;
+   - Session: добавить tool/root — только approval, убрать — сразу.
+
+Поток вызова:
+
+```text
+profile.tools + role/policy
+  → ChatRequest.tools (schemas, без секретов)
+  → model tool_call
+  → ToolDispatcher (scopes/policy/approval/audit)
+  → plugin handler/adapter
+  → ToolResult/ArtifactRef/Step
+```
+
+Пример:
+
+```text
+Runtime: max_agent_depth=3; image backend URL/key в env
+Profile: tools=[workspace.read, workspace.write, image.edit], max_depth=2
+Role: persona/LAR; allowed_commands; без model/API-ключей
+Model: hidden provider/model/credential_ref
+```
+
+То есть инструменты **подключаются отдельно** (plugin/adapter config), а
+**видимость** задаётся профилем; роль и policy определяют допустимость,
+approval и пределы.
