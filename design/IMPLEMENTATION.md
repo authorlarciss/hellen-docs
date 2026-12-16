@@ -577,3 +577,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   parsed tool calls; tool messages use call_id; tests workspace.write/collision/
   stream/ToolLoop.
 - Alias stable per request; unknown alias/dotted return left as is.
+
+
+## Role write API
+
+- `hellen-runtime` `5df32b5`: POST/PUT /api/v1/roles with RoleSpec fields,
+  validation/id_mismatch; scopes roles.read/write (+sessions.read GET compat);
+  tests 47 passed, mypy 33.
+- PUT full replacement; no delete/dry-run/patch; extends existence not checked.
