@@ -767,3 +767,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   dist/Hellen-0.3.0.AppImage (126 MB, sha256 1d9981ab...f32c10f); npm run smoke ok
   (capabilities=17).
 - Visual Electron/AppImage launch not yet verified; manual E2E pending.
+
+
+## Prototype shell matrix restored
+
+- `hellen-ui` `4827c04` (0.3.1): 3-column grid rail|main|session-panel,
+  params separate full-height column, mode-header 3 equal tabs with dynamic
+  Агент: title, settings bottom-left, chat-head removed; non-agent modes hide
+  params/composer; profile/model/context/agents sections preserved; headless
+  Firefox checks 900/1280/1706; pytest 35, JS 16.
+- `hellen-runtime`: pin hellen-ui 0.3.1.

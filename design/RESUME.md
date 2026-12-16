@@ -52,7 +52,7 @@ hellen-harness  645c0ed feat: feed image tool results back to VLM
 hellen-runtime   94bf388 fix: include sibling packages in sidecar build
 hellen-agora     a27accd refactor: retire legacy Agora read-only provider path
 hellen-storage   adbc098 feat: add content-addressed blob storage API
-hellen-ui        5bdcc8b feat: three-mode shell (agent/archive/editor) on runtime API
+hellen-ui        4827c04 fix: restore prototype shell matrix (rail | main | session-panel)
 hellen-desk      c9a1c6f release: desk 0.3.0 with UI three-mode shell
 hellen-axis      94daaf8 docs: update storage legacy shim status
 hellen-alphabet  60176fc feat: namespaced Kind identifiers
