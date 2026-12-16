@@ -541,3 +541,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   input_hash/session/role/cwd), decision (status/decided_by/reason), detail
   fetch fallback, stale-detail guard; JS 8 tests, pytest 27.
 - One banner only; no approvals list; N+1; no DOM tests.
+
+
+## HTTP model provider plugin
+
+- `hellen-harness` `9349835`: HttpModelProvider over OpenAI-compatible
+  HttpResponder; manifest/model metadata; complete/stream/count_tokens;
+  api_key redacted; AgentResolver factory; tests fake HTTP server.
+- tools/vision false; heuristic tokens; no entry point yet; runtime not wired.
