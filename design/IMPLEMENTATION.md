@@ -710,3 +710,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   blocks, dedupe; HttpModelProvider sends image_url; fake VLM + ImageEditTool test.
 - One image per result; invalid ignored; provider blob_store needed; images in
   user content next request, not tool message.
+
+
+## UI tool result image thumbnails
+
+- `hellen-ui` `9fae151`: extractImageRefs from output/result (blob_ref/flat/uri),
+  thumbnails via /api/v1/blobs/{sha}, history + streaming tool_result, dedupe,
+  ignore inline base64; JS 12 tests, pytest 30.
+- Heuristic extraction; no DOM tests; thumbnails via UI proxy auth.
