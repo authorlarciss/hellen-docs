@@ -610,3 +610,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   api_key clear/timeout/context/max/tokenizer/tools; api_key never shown;
   restart_required notice; validation/403 errors; JS 10 tests, pytest 29.
 - Redacted URL not editable/clear without raw; empty numeric fields -> null 400.
+
+
+## Blob storage API
+
+- `hellen-storage` `adbc098`: BlobRef (sha256/media_type/size), IBlobStore
+  put/get/has/stat/delete; MemoryBlobStore/FileBlobStore content-addressed
+  blobs/<sha> bin+json, atomic 0700/0600, quotas, integrity/path checks;
+  StorageResolver factories; tests 57.
+- No streaming, refcount/GC, cross-process lock; strict MIME; get verifies full sha.
