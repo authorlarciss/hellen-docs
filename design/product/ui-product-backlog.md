@@ -43,6 +43,12 @@
 - Выжимки и компакция T1/T2, sealed prefix, hard limit, предпросмотр.
 - Composer: вложения, изображения, токены/лимит, отправка, стоп/прерывание,
   очередь сообщений, команды.
+- **Отображение шагов в GUI** (запрос пользователя): в старом интерфейсе были
+  только сообщения; нужно показывать шаги агента/инструментов в ленте и
+  истории. В новом `hellen-ui` уже есть базовые tool steps
+  (`/steps`, `message.tool_call/result`, thumbnails), но нужен полноценный
+  продуктовый timeline: модель/итерации, tool name/args/output, ok/error,
+  latency, approvals, вложения, сворачивание/раскрытие, live-статус.
 - Tool calls/results: компактные шаги, статус running/ok/error, approvals,
   изображения/артефакты.
 - Streaming: delta, tool call/result, error, reconnect, индикатор генерации.

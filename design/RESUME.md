@@ -47,12 +47,13 @@
 ## Состояние репозиториев (на момент обновления)
 
 ```text
-hellen-docs     358179b docs: UI model settings panel c16425c
-hellen-harness   e772517 feat: map tool names to OpenAI-safe aliases
-hellen-runtime   6405a7d feat: model settings persistence and API
+hellen-docs     a3f828e docs: capture UI product backlog and ideas
+hellen-harness  645c0ed feat: feed image tool results back to VLM
+hellen-runtime   94bf388 fix: include sibling packages in sidecar build
 hellen-agora     a27accd refactor: retire legacy Agora read-only provider path
-hellen-storage   e9d581d ci: add release workflow for hellen-storage
-hellen-ui        c16425c feat: model settings panel
+hellen-storage   adbc098 feat: add content-addressed blob storage API
+hellen-ui        9fae151 feat: show image thumbnails in tool results
+hellen-desk      76362bd release: desk 0.2.0 unified runtime and E2E smoke
 hellen-axis      94daaf8 docs: update storage legacy shim status
 hellen-alphabet  60176fc feat: namespaced Kind identifiers
 ```
@@ -160,6 +161,18 @@ GitHub-репозитории `hellen-ledger` и `hellen-bridge` архивир�
   переиспользовать.
 - Sidecar build (`build/`, `dist/`) требует пересборки после cleanup.
 - DeepSeek/DSH bridge 15-минутный лимит — ограничение адаптера, не target.
+
+## Как отслеживать последний синхронизированный вариант
+
+Запусти:
+
+```bash
+~/Projects/Hellenic/hellen-docs/scripts/status.sh
+```
+
+Скрипт показывает head-коммит и dirty-state каждого репозитория и версии UI/desk.
+Канонический checkpoint — этот `RESUME.md`; последние изменения — в
+`IMPLEMENTATION.md` и `git log` соответствующих репозиториев.
 
 ## Как быстро проверить состояние
 
