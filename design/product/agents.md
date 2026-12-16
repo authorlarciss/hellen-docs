@@ -233,3 +233,23 @@ Model: hidden provider/model/credential_ref
 То есть инструменты **подключаются отдельно** (plugin/adapter config), а
 **видимость** задаётся профилем; роль и policy определяют допустимость,
 approval и пределы.
+
+## ToolCall.description и ToolStep.description
+
+Не объединять:
+
+- `ToolCall.description: str | None` — сырое намерение агента на конкретном
+  вызове (вход модели); может быть пустым; недоверенное значение.
+- `ToolStep.description: str | None` — нормализованная подпись сохранённого
+  шага для UI/истории/архива; может быть взята из вызова, сгенерирована,
+  заменена fallback или `без описания`.
+- `ToolStep.description_source`: `agent | generator | tool | none`.
+
+Политика:
+
+- по умолчанию `description` optional; fallback `без описания`;
+- `description_required` — per-tool/per-adapter (например, shell);
+- генератор описаний — opt-in, выбирается отдельная модель из `hellen.model`,
+  только при отсутствии agent description; предупреждение о токенах/API;
+- генератор не ломает tool call при ошибке/таймауте, args редактируются;
+- DSH-требование 100% description — специфика адаптера, не core Hellen.
