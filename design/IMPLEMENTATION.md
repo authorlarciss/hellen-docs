@@ -701,3 +701,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   pendingAttachments; send attachments sync/stream; history/stream image previews
   via /api/v1/blobs/{sha}; 10MB limit; proxy MAX_BODY 16MB; tests JS 11, pytest 30.
 - Text required; orphan blobs no delete; UI accepts images only; no DOM tests.
+
+
+## VLM tool-result image feedback
+
+- `hellen-harness` `645c0ed`: ToolLoop sync/stream extracts image blob refs from
+  ToolResult output (blob_ref/flat/uri), adds BlobRefBlock to next ChatRequest
+  blocks, dedupe; HttpModelProvider sends image_url; fake VLM + ImageEditTool test.
+- One image per result; invalid ignored; provider blob_store needed; images in
+  user content next request, not tool message.
