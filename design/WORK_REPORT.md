@@ -38,16 +38,15 @@ hellen-harness  645c0ed feat: feed image tool results back to VLM
 hellen-runtime   94bf388 fix: include sibling packages in sidecar build
 hellen-agora     a27accd refactor: retire legacy Agora read-only provider path
 hellen-storage   adbc098 feat: add content-addressed blob storage API
-hellen-ui        9fae151 feat: show image thumbnails in tool results
+hellen-ui        5bdcc8b feat: three-mode shell (agent/archive/editor) on runtime API
 hellen-desk      76362bd release: desk 0.2.0 unified runtime and E2E smoke
 hellen-axis      94daaf8 docs: update storage legacy shim status
 hellen-alphabet  60176fc feat: namespaced Kind identifiers
 ```
 
-На момент отчёта `prototype-ui` в процессе переноса оболочки
-`design/prototype` в `hellen-ui`; в `hellen-ui` есть незакоммиченные
-изменения `index.html/app.js/panels.js/style.css` и asset-тестов. Они не
-включены в перечисленные коммиты.
+На момент отчёта перенос оболочки `design/prototype` в `hellen-ui` завершён
+коммитом `5bdcc8b` (UI 0.3.0): три режима, дизайн-токены, чат/composer,
+параметры, архив, заглушка редактора, настройки.
 
 ## 3. Что сделано по слоям
 
@@ -131,8 +130,8 @@ hellen-alphabet  60176fc feat: namespaced Kind identifiers
 - role editor (create/update RoleSpec);
 - model settings panel (`api_key` скрыт, restart notice);
 - JS node tests + Python tests;
-- в процессе: перенос оболочки prototype (`Агент/Архив/Редактор`, токены,
-  дизайн, чат/composer/params) в `hellen-ui`.
+- three-mode shell из prototype (`Агент/Архив/Редактор`, токены,
+  дизайн, чат/composer/params) перенесён в `hellen-ui` (0.3.0).
 
 ### 3.6. Desk / E2E
 

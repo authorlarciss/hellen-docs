@@ -718,3 +718,14 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   thumbnails via /api/v1/blobs/{sha}, history + streaming tool_result, dedupe,
   ignore inline base64; JS 12 tests, pytest 30.
 - Heuristic extraction; no DOM tests; thumbnails via UI proxy auth.
+
+
+## Three-mode UI shell from prototype
+
+- `hellen-ui` `5bdcc8b` (0.3.0): matrix shell agent/archive/editor,
+  design tokens, chat/composer, params panel, archive inspector, editor
+  placeholder, settings; real runtime API; 34 pytest, JS 13, mypy 70,
+  headless Firefox fake-runtime run with 9 screenshots.
+- `hellen-runtime`: pin hellen-ui 0.3.0; tests 59.
+- TODO: editor workspace, context/depth write, archive collections/pagination,
+  branch continuation, real-runtime headless/E2E, DOM tests.
