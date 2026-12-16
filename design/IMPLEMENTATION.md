@@ -638,3 +638,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   tests fake backend/MemoryBlobStore/ToolLoop/approval.
 - No real Forge/SDXL adapter; only blob://<sha256>; integrity recalculates sha;
   auto registration can enable plugin mode with EchoModel.
+
+
+## Forge/A1111 image backend
+
+- `hellen-harness` `164a675`: ForgeImageBackend over /sdapi/v1/img2img;
+  base64 init_images/prompt/denoise/steps/seed; parse images[0] PNG;
+  ImageBackendError; api_key redacted; AgentResolver factory; fake HTTP tests.
+- img2img only; PNG fixed; in-memory base64; no retry/cancel; userinfo URL not
+  stripped.
