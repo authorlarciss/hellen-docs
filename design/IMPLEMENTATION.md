@@ -549,3 +549,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   HttpResponder; manifest/model metadata; complete/stream/count_tokens;
   api_key redacted; AgentResolver factory; tests fake HTTP server.
 - tools/vision false; heuristic tokens; no entry point yet; runtime not wired.
+
+
+## Runtime HTTP model configuration
+
+- `hellen-runtime` `9cc9d09`: ModelConfig env/args HELLEN_MODEL_*;
+  HttpModelProvider via AgentResolver; model_provider to build_runtime;
+  ModelRegistry metadata; secrets redacted; tests 45 passed, mypy 32.
+- Partial config falls back to Echo; config read at Runtime creation; range
+  summaries still fallback responder.
