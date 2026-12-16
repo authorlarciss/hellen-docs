@@ -558,3 +558,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   ModelRegistry metadata; secrets redacted; tests 45 passed, mypy 32.
 - Partial config falls back to Echo; config read at Runtime creation; range
   summaries still fallback responder.
+
+
+## HTTP model provider tool calls
+
+- `hellen-harness` `93850e0`: HttpResponder sends tools schemas, assistant
+  tool_calls, tool result messages; parses non-stream/stream tool_calls;
+  HttpModelProvider manifest tools=True (configurable); ToolLoop passes tool_calls
+  into ChatRequest; tests fake HTTP server.
+- Payload history simplified; dotted tool names may need OpenAI aliasing; stream
+  tool_calls emitted at end; usage final chunk.
