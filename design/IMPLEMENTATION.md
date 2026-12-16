@@ -585,3 +585,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   validation/id_mismatch; scopes roles.read/write (+sessions.read GET compat);
   tests 47 passed, mypy 33.
 - PUT full replacement; no delete/dry-run/patch; extends existence not checked.
+
+
+## UI role editor
+
+- `hellen-ui` `4956cc7`: createRole/updateRole API client; AgentPanel role
+  editor form all RoleSpec fields; create POST/update PUT; validation/403 errors;
+  dropdown refresh; PUT proxy; JS 9 tests, pytest 28.
+- No rename/optimistic locking/DOM tests; RoleSpec still legacy role fields.
