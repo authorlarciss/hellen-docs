@@ -729,3 +729,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `hellen-runtime`: pin hellen-ui 0.3.0; tests 59.
 - TODO: editor workspace, context/depth write, archive collections/pagination,
   branch continuation, real-runtime headless/E2E, DOM tests.
+
+
+## Profile-aware tools and spawn depth
+
+- `hellen-harness` `dfeae8c`: SessionProfile.max_depth + Session.profile;
+  session_profile axis/JSON; create_session/orchestrator pass narrowed child
+  profile; runtime cap default 4; profile tool visibility filtering in
+  SessionService/ToolLoop; hidden tool call denied; tests.
+- profile.tools empty = legacy unrestricted; RoleSpec.max_depth=0 -> None;
+  depth absolute from root; handles still in-memory.
