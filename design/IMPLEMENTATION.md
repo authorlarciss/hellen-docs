@@ -758,3 +758,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   params shows tools/capabilities/context_limit/max_depth/workspace/architecture;
   model metadata vision/tools/provider; JS 15 tests, pytest 34.
 - Read-only; model matching role.model; capabilities snapshot; no DOM tests.
+
+
+## Desk 0.3.0 build
+
+- `hellen-desk` `c9a1c6f`: version 0.3.0, UI 0.3.0 docs, smoke checks
+  chat/settings screens; sidecar rebuilt and packaged; AppImage built
+  dist/Hellen-0.3.0.AppImage (126 MB, sha256 1d9981ab...f32c10f); npm run smoke ok
+  (capabilities=17).
+- Visual Electron/AppImage launch not yet verified; manual E2E pending.
