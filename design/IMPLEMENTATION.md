@@ -647,3 +647,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   ImageBackendError; api_key redacted; AgentResolver factory; fake HTTP tests.
 - img2img only; PNG fixed; in-memory base64; no retry/cancel; userinfo URL not
   stripped.
+
+
+## Runtime blob API/image backend
+
+- `hellen-runtime` `190ecfe`: FileBlobStore in data_dir; POST /api/v1/blobs
+  (base64+media_type, blobs.write, 10MiB), GET /blobs/{sha} bytes, GET meta;
+  scopes blobs.read/write; dedupe/conflict/413; optional Forge backend env
+  HELLEN_IMAGE_* passed to build_runtime => image.edit registered; tests 55.
+- No streaming/delete/GC; metadata only sha/media/size; image config read at start.
