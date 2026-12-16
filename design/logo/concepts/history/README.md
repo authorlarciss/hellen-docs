@@ -23,3 +23,4 @@
 | 17 | `c788483` | docs: rounded deep logo variants and cleanup | s4a-mirror-w1-deep-round16.svg, s4a-mirror-w1-deep-round24.svg, s4a-mirror-w1-deep-round32.svg |
 | 18 | `040c976` | docs: curved-axis logo variants on deep base | s4a-mirror-w1-deep-curve-a.svg, s4a-mirror-w1-deep-curve-b.svg, s4a-mirror-w1-deep-curve-c.svg |
 | 19 | `9663f6b` | docs: keep selected curve-c lineage and inward background bases | s4a-mirror-w1-deep-curve-c-bg-deep.svg, s4a-mirror-w1-deep-curve-c-bg.svg |
+| 20 | current | fix: concave inward TOP bases of background triangles (`O-A'`) | s4a-mirror-w1-deep-curve-c-bg.svg, s4a-mirror-w1-deep-curve-c-bg-deep.svg |
