@@ -656,3 +656,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   scopes blobs.read/write; dedupe/conflict/413; optional Forge backend env
   HELLEN_IMAGE_* passed to build_runtime => image.edit registered; tests 55.
 - No streaming/delete/GC; metadata only sha/media/size; image config read at start.
+
+
+## Vision input in HTTP model provider
+
+- `hellen-harness` `f3d3ffc`: HttpResponder optional blob_store; BlobRefBlock
+  validates blob and sends OpenAI image_url data URL; text+image parts; manifest
+  vision true if blob_store/vision; resolver args; tests fake HTTP.
+- base64 in memory; manifest.capabilities no vision; only Text/Blob blocks;
+  runtime doesn't pass blob_store yet.
