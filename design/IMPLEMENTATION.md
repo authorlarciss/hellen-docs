@@ -739,3 +739,14 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   SessionService/ToolLoop; hidden tool call denied; tests.
 - profile.tools empty = legacy unrestricted; RoleSpec.max_depth=0 -> None;
   depth absolute from root; handles still in-memory.
+
+
+## Runtime session profiles and max depth
+
+- `hellen-runtime` `8934d47`: max_agent_depth Runtime arg/env
+  HELLEN_MAX_AGENT_DEPTH default 4, None/unlimited; capabilities/ready;
+  POST /sessions profile (tools/capabilities/context_limit/architecture/
+  workspace_scope/max_depth), validation/return/persistence; spawn depth 403;
+  tests 63 passed, mypy 41.
+- Profile max_depth not clamped at create; workspace_scope type-only;
+  context_limit no model check; env read at start.
