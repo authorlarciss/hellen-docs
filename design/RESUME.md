@@ -11,7 +11,8 @@
 4. `design/IMPLEMENTATION.md` — что уже сделано по коду и что дальше.
 5. `design/OPEN_QUESTIONS.md` — что решаем сейчас / что позже.
 6. `design/product/contract-details.md`, `facet-types.md`,
-   `object-model.md`, `agents.md`, `context-compaction.md`.
+   `object-model.md`, `agents.md`, `context-compaction.md`,
+   `model-provider-plugin.md`, `local-vlm-image.md`.
 7. `design/architecture/map.json` + `README.md` — карта.
 
 ## Текущие решения (кратко)
@@ -21,7 +22,7 @@
 - `hellen-axis` — обработка осей; `hellen-storage` — физическое хранилище;
   `hellen-agora` — archive engine (не legacy read-only gateway).
 - Сессии — `archive.type: agent` (Session/Exchange/Turn/Step/Pin/Note/
-  Summary/CompactionCheckpoint/ModelProfile/ProjectRef/ToolEffect).
+  Summary/CompactionCheckpoint/ModelProfile/ProjectRef/ToolEffect/Agent).
 - `hellen-harness` — бывший `hellen-agent` (agent loop/orchestration,
   model/tool plugin host); `hellen-agent` retired.
 - `hellen-runtime` — composition root/service, единый API; клиенты
@@ -33,32 +34,36 @@
 - Все поля — facets; scalars нет. Date — UTC ms; multi поддержан;
   reference targets canonical; kind policies (append_only/immutable/delete).
 - Role (LAR+persona), Profile (tools/context/architecture, видим), Model
-  (provider/model/params/credential, скрыт backend).
+  (provider/model/params/credential, скрыт backend). Текущий RoleSpec ещё
+  содержит legacy `model`; полный split — следующий слой.
 - Compaction: X:Y:Z = 70:15:15; b1=70, b2=85; send guard; только
   пользователь; sealed prefix; static без лимита компакций.
 - Pins/notes session-scoped, не сжимаются; Dyn — `hellen.agent.summary`
   (summary_kind=dyn) в archive storage.
 - Pending publishers на PyPI: `hellen-harness`, `hellen-storage` (созданы
   пользователем); `hellen-agora` — тот же проект; `hellen-harness`/
-  `hellen-storage` ещё не публиковались.
+  `hellen-storage` ещё не публиковались; тегов/релизов не было.
 
 ## Состояние репозиториев (на момент обновления)
 
 ```text
-hellen-docs     cb77c66 docs: runtime sessions API c45bdf1
-hellen-harness  da1a79f feat: pass approval_id through HTTP send flow
-hellen-runtime  c45bdf1 feat: unified runtime sessions and chat API
-hellen-agora    a27accd refactor: retire legacy Agora read-only provider path
-hellen-storage  e9d581d ci: add release workflow for hellen-storage
-hellen-axis     94daaf8 docs: update storage legacy shim status
-hellen-alphabet 60176fc feat: namespaced Kind identifiers
+hellen-docs     358179b docs: UI model settings panel c16425c
+hellen-harness   e772517 feat: map tool names to OpenAI-safe aliases
+hellen-runtime   6405a7d feat: model settings persistence and API
+hellen-agora     a27accd refactor: retire legacy Agora read-only provider path
+hellen-storage   e9d581d ci: add release workflow for hellen-storage
+hellen-ui        c16425c feat: model settings panel
+hellen-axis      94daaf8 docs: update storage legacy shim status
+hellen-alphabet  60176fc feat: namespaced Kind identifiers
 ```
 
 GitHub-репозитории `hellen-ledger` и `hellen-bridge` архивированы; локальные
 каталоги оставлены как история. `hellen-agent` переименован в
 `hellen-harness` (GitHub remote тоже).
 
-## Что уже сделано по коду (дополнительно)
+## Что уже сделано по коду
+
+### База
 
 - `hellen-alphabet`: namespaced Kind.
 - `hellen-axis`: DateValue/date query; AxisDefinition metadata; KindPolicy;
@@ -66,67 +71,93 @@ GitHub-репозитории `hellen-ledger` и `hellen-bridge` архивир�
 - `hellen-storage`: отдельный проект; порт, contract-kit, Memory/JSON/SQLite,
   StorageResolver, тесты.
 - `hellen-agora`: ArchiveTypeManifest/Registry/Engine; validation/actors/
-  scopes/disabled; manifest axes + kind policies sync в storage; ArchiveApi
-  read-only + HTTP server; legacy AgoraApi/IProvider/PluginRegistry удалены.
-- `hellen-harness`: role/profile/model DTO; identity integration; lease
-  keeper/heartbeat; orchestration service (spawn/start/send/wait/stop/review);
-  archive.type agent manifest (11 kinds, 84 axes, policies); ArchiveSessionStore;
-  ArchiveSessionLog; default runtime/bootstrap на archive path; dyn в archive
-  storage; DTO/helpers вынесены из ledger; shared ArchiveEngine; optional
-  runtime lease backend.
-- `hellen-runtime`: worker/event loop; SessionLeaseManager + heartbeat/status;
-  RuntimeApi health/capabilities/lease; ready JSON additive; lease backend
-  shared с harness; runtime archive path на ArchiveEngine/ArchiveApi;
-  legacy build_api/bridge/ledger удалены из runtime; Agents API
-  (`/api/v1/agents` create/list/get/inbox/send/wait/stop) + basic scopes;
-  Agents API handles/inbox in-memory.
+  scopes/disabled; manifest axes + kind policies sync в storage; ArchiveApi;
+  legacy AgoraApi/IProvider/PluginRegistry удалены; legacy read-only path retired.
+
+### hellen-harness
+
+- role/profile/model DTO; identity integration; lease keeper/heartbeat;
+  orchestration service; archive.type agent manifest (13 kinds incl. `agent`
+  checkpoint, axes policies); ArchiveSessionStore/ArchiveSessionLog; dyn in
+  archive storage; DTO/helpers extracted from ledger; shared ArchiveEngine.
+- Tool plugin layer `hellen.tool`: ToolSpec/Manifest/Call/Result/Context;
+  ToolRegistry discovery `hellen.tool`; ToolDispatcher scopes/policy/approval/
+  audit; EchoTool.
+- Model plugin layer `hellen.model`: ModelManifest/Profile/Registry/
+  EchoModelProvider; ModelBinding.profile; HttpModelProvider (OpenAI-compatible
+  HTTP, stream, usage, tools/tool_calls, OpenAI-safe aliases, api_key redacted).
+- Minimal ToolLoop sync+stream; SessionService.send/send_stream wiring;
+  ToolStreamEvent/StreamEvent; steps persisted as `hellen.agent.step`;
+  builtin ArchiveTool + WorkspaceTool; approval gate (per-call metadata);
+  HTTP approval_id/409 flow; AgentStore persistence (agent/inbox/result/report);
+  stream tool loop + approval flow; HTTP model provider.
+- Known: step input/output JSON default=str; streaming fatal errors don't save
+  agent turn/steps; no incremental tool-call args; no production `hellen.model`
+  entry point yet.
+
+### hellen-runtime
+
+- worker/event loop; SessionLeaseManager; runtime lease backend shared with
+  harness; RuntimeApi unified API:
+  - health/capabilities/ready;
+  - sessions/chat (sync + SSE stream tool loop/approval), agents (persistent),
+    approvals (per-call metadata/principal), roles CRUD, line/range summaries,
+    archive entities, events SSE, model-settings;
+  - per-client token registry/scopes (sessions/agents/approval/archive/events/
+    roles/model/settings);
+  - agent persistence via ArchiveStore; runtime archive/agent HTTP servers
+    removed (unified API only); archive alias/legacy cleanup;
+  - HTTP model configuration via env/args/model.json 0600 (restart required);
+  - RuntimeEventBus/SSE; UI served via unified runtime_url.
+- Known: lease/agent async task state after restart; model settings live apply
+  not implemented; GET model-settings shows persisted not effective override;
+  api_key plaintext in 0600 file; tools setting doesn't rebuild registry.
+
+### hellen-ui
+
+- Fully on unified runtime API (no archive backend/agora/legacy agent path);
+- sessions/chat/stream, approvals metadata/decisions, agents list+cards, tool
+  steps in history, runtime SSE events, debounced reloads;
+- role editor (create/update RoleSpec), model settings panel (api_key hidden,
+  restart notice);
+- JS node tests + pytest; no DOM/headless tests; one approval banner only;
+  approvals list not shown; N+1 `/steps`.
 
 ## Что сейчас в работе / следующий шаг
 
-- `hellen-harness` `eb451df`/`da87f3f`/`0b9af2e`/`374a5de`/`771e83a`/
-  `1d365bf`/`a8e6289`/`da1a79f`: tool/model plugins, minimal ToolLoop,
-  SessionService.send wiring, ToolStep archive storage, builtin archive/workspace
-  tools, approval gate, HTTP approval_id/409 flow.
-- `hellen-runtime` `7fc217a`/`6253fe1`/`133875e`/`ec8a5fb`/`c45bdf1`: Agents API
-  (in-memory), plugin discovery, per-client token scopes, Approval API,
-  unified sessions/chat API; runtime archive path.
-- **Сделано:** `hellen-runtime` `91585dd` — RuntimeEventBus + `/api/v1/events`
-  SSE (approvals/agents/sessions, events.read).
-- Следующее: streaming POST/UI migration, approval enforcement на send,
-  production tool/model plugins, local VLM + SDXL future.
-- После него:
-  1. подключить tool calls к model/harness loop;
-  2. `archive`/`workspace` tools через Agora/storage;
-  3. per-client token registry/scopes в runtime;
-  4. UI/agents/archive panels;
-  5. `hellen.tool` page/Agent API integration;
-  6. release `hellen-harness`/`hellen-storage` после pending publishers и тегов;
-  7. local VLM + SDXL scenario — будущее, см. `design/product/local-vlm-image.md`.
+- Локальный VLM + SDXL scenario — будущий, не начат:
+  multimodal ContentBlocks, blob API storage, local VLM provider, image.edit
+  tool, GPU/model manager (см. `design/product/local-vlm-image.md`).
+- Role/Profile/Model split (RoleSpec больше не должен хранить model в идеале).
+- UI approvals queue/list, batch `/steps`, DOM tests.
+- Production `hellen.model`/`hellen.tool` entry points (HttpModelProvider
+  сейчас доступен через resolver/runtime config, не entry point).
+- Release: bump metadata, tag, publish `hellen-harness`/`hellen-storage` после
+  pending publishers; обновить `ECOSYSTEM`/PYPI docs; sidecar rebuild.
 
 ## Известные ограничения / риски
 
 - Lease in-memory в runtime/harness; не переживает рестарт.
-- Agents API handles/inbox in-memory; subagent/reviewer POST синхронный;
-  wait cap 60s; SSE/push нет.
-- Archive HTTP server: ThreadingHTTPServer + asyncio.run; shared engine без
-  runtime-owned loop для write/long operations; auth на ArchiveApi нет.
-- `ArchiveSessionStore.history()`/`list_dyn()` сканируют entities; query/index
-  позже.
-- DTO/совместимые имена: `ledger_root`, `LEDGER_CONTRACT`, authority
-  `ledger` остаются; пакет ledger больше не зависимость.
-- `hellen-storage` remote/CI есть; pending publisher/тег ещё нужны;
-  `hellen-harness` release workflow нужно проверить и опубликовать.
-- Sidecar build (`build/`, `dist/`) требует пересборки после retirement.
-- `hellen-ledger`/`hellen-bridge` PyPI проекты retired; не удалять/не
-  переиспользовать имена.
+- Restored long-lived agent не имеет orchestrator handle; mailbox/async state
+  не восстанавливается; stale running → stopped.
+- ArchiveSessionStore history/list_steps/list_dyn сканируют entities; нужен
+  query/index.
+- Approval context-only legacy сохраняется; per-call metadata добавлена.
+- `ArchiveApi`/Agora read-only; `archive.write` scope зарезервирован.
+- UI EventSource через proxy; нет replay/Last-Event-ID.
+- Runtime model settings требуют restart; секрет в model.json 0600.
 - `hellen-storage` extraction: legacy axis storage shim ещё в axis до
   полной чистки; bridge/ledger локальные каталоги оставлены историей.
+- `hellen-ledger`/`hellen-bridge` PyPI проекты retired; имена не
+  переиспользовать.
+- Sidecar build (`build/`, `dist/`) требует пересборки после cleanup.
+- DeepSeek/DSH bridge 15-минутный лимит — ограничение адаптера, не target.
 
 ## Как быстро проверить состояние
 
 ```bash
 cd ~/Projects/Hellenic
-for d in hellen-docs hellen-harness hellen-runtime hellen-agora hellen-storage hellen-axis hellen-alphabet; do
+for d in hellen-docs hellen-harness hellen-runtime hellen-agora hellen-storage hellen-ui hellen-axis hellen-alphabet; do
   echo "## $d"; git -C "$d" status --short | head -5; git -C "$d" log --oneline -1
 done
 ```
@@ -138,4 +169,5 @@ cd ~/Projects/Hellenic/hellen-harness && .venv/bin/python -m pytest -q
 cd ~/Projects/Hellenic/hellen-runtime && .venv/bin/python -m pytest -q
 cd ~/Projects/Hellenic/hellen-agora && .venv/bin/python -m pytest -q
 cd ~/Projects/Hellenic/hellen-storage && .venv/bin/python -m pytest -q
+cd ~/Projects/Hellenic/hellen-ui && .venv/bin/python -m pytest -q
 ```
