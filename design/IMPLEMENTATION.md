@@ -619,3 +619,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   blobs/<sha> bin+json, atomic 0700/0600, quotas, integrity/path checks;
   StorageResolver factories; tests 57.
 - No streaming, refcount/GC, cross-process lock; strict MIME; get verifies full sha.
+
+
+## Multimodal content blocks
+
+- `hellen-harness` `5f2e384`: TextBlock/BlobRefBlock/ToolCallBlock/
+  ToolResultBlock; ChatRequest.content/blocks compatibility prompt; serialization
+  helpers; no base64; tests roundtrip/validation/compat.
+- HTTP provider still uses legacy prompt; no vision payload; no blob existence check.
