@@ -49,6 +49,7 @@
 ## Архитектура
 
 - [`RESUME.md`](RESUME.md) — checkpoint после сжатия контекста.
+- [`WORK_REPORT.md`](WORK_REPORT.md) — отдельный отчёт по работе и текущему состоянию.
 
 - [`ARCHITECTURE.md`](ARCHITECTURE.md) — итоговая 4-кластерная модель.
 - [`OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md) — подробные открытые вопросы.
