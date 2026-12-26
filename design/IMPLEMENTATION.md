@@ -1021,3 +1021,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   integration/from_mcp; fake server tests; mypy 199.
 - Minimal stdio only; no HTTP/OAuth/resources/prompts; annotations/trusted don't
   relax policy; discovery fail-closed.
+
+
+## MCP teardown/bwrap probe/result budget
+
+- `hellen-harness` `d3bca5d`: MCP timeout/error terminates process group and
+  closes client; restart; idempotent close; bwrap probe checks namespaces and
+  shell fail-closed sandbox_unavailable; build_runtime max_result_tokens;
+  tests; mypy 200.
+- MCP closes on any RPC error; probe per shell call no cache; POSIX teardown.
