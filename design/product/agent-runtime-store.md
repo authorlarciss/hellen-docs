@@ -6,9 +6,11 @@
 
 - **hellen-harness / agent runtime** — цикл агента: model, tools, context
   assembly, approvals, compaction, wraps.
-- **archive.type: agent** — schema объектов: Session, Exchange, Turn, Step,
-  Pin, Summary, CompactionCheckpoint, ModelProfile, ProjectRef; связи и
-  инварианты.
+- **archive.type: agent** — schema объектов: Session, Participant, Exchange,
+  Turn, Step, InboxItem, Pin, Summary (`manual|dyn|compaction`),
+  CompactionCheckpoint, ModelProfile, ProjectRef; связи и инварианты
+  (ADR-0011: инъекции как `Step(kind=user_input)`, owner/visibility,
+  статусы Turn, range DynSummary vs compaction).
 - **agora** — archive engine: типы, команды, scopes.
 - **storage** — физическое хранилище; ревизии/CAS/lease/append-only.
 - **hellen.model** — LLM provider plugin.

@@ -40,6 +40,13 @@
   пользователь; sealed prefix; static без лимита компакций.
 - Pins/notes session-scoped, не сжимаются; Dyn — `hellen.agent.summary`
   (summary_kind=dyn) в archive storage.
+- ADR-0011: turn-инъекции — `InboxItem` → `Step(kind=user_input)` в
+  активном Turn'е (не top-level Turn); Turn статусы
+  `complete|partial|interrupted|failed`; range `DynSummary` (целые Turn'ы,
+  owner/branch/source_hash) vs `CompactionCheckpoint` (sealed prefix по
+  exchange); multi-agent shared/participant owner/visibility и раздельные
+  выжимки/компакция. Текущий код: `DynTurn` per-turn, `write_summary` только
+  ручной.
 - Pending publishers на PyPI: `hellen-harness`, `hellen-storage` (созданы
   пользователем); `hellen-agora` — тот же проект; `hellen-harness`/
   `hellen-storage` ещё не публиковались; тегов/релизов не было.

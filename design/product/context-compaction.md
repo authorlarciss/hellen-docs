@@ -1,12 +1,17 @@
 # Выжимки, компакция контекста и ветки
 
-Два разных объекта, их нельзя смешивать:
+Три разных вида производных записей, их нельзя смешивать (канон — ADR-0011):
 
-1. **Summary artifact** — ручная выжимка диапазона. Не заменяет сообщения;
-   лежит в архиве, может быть прикреплена к любому диалогу.
-2. **Compaction checkpoint** — компакция линии по запросу пользователя для prompt.
-   Не удаляет turn-ы; хранится как отдельный артефакт и подставляется в
-   prompt вместо покрытого префикса.
+1. **Summary artifact** (`summary_kind=manual`) — ручная выжимка диапазона.
+   Не заменяет сообщения; лежит в архиве, может быть прикреплена к любому
+   диалогу.
+2. **DynSummary** (`summary_kind=dyn`) — динамическая проекция range/Exchange
+   в dynamic-режиме: покрывает целые Turn'ы (включая Steps/инъекции), не
+   seal-ит Turn'ы, заменяется через `supersedes`; в static автоматически не
+   применяется.
+3. **Compaction checkpoint** — компакция prefix линии по запросу пользователя
+   для prompt. Не удаляет turn-ы; хранится как отдельный артефакт и
+   подставляется в prompt вместо покрытого префикса.
 
 ## 1. Ручные выжимки
 
@@ -21,6 +26,27 @@
 Cross-session attachment — это ссылка/контекст, а не слияние историй.
 Открепил — блок исчез; исходный диалог не изменился.
 
+### 1a. Range DynSummary (dynamic-проекция)
+
+См. ADR-0011 (раздел 6). Кратко:
+
+- покрывает произвольный непрерывный диапазон **целых Turn'ов** (Steps и
+  инъекции входят в Turn; один Turn нельзя расщепить);
+- границы range не обязаны совпадать с Exchange; для обычного закрытого
+  Exchange на ветке по умолчанию одна dyn-запись на закрытие Exchange
+  (инициирующий user Turn + agent attempt(s) + Steps; regenerate создаёт
+  новую ветку со своей записью);
+- хранит `owner`, `covers`, branch snapshot (`line_hash`/`tip`),
+  `source_mode`, `source_hash` raw-диапазона, `author`, `supersedes`,
+  `status` (`active|superseded|orphaned|partial`);
+- генерируется из **raw** целевого диапазона (существующие выжимки не
+  источник покрытия), контекст до диапазона — только ориентация;
+- применяется только в `dynamic` при совпадении mode/owner/line_hash/
+  source_hash и непрерывности; stale/partial/конфликт → raw fallback;
+- `partial`/открытый Turn не входит в применённую active-выжимку;
+  закрытый `partial/interrupted/failed` Turn входит как raw-событие со
+  своим статусом.
+
 ## 2. Компакция по запросу
 
 Компакция — это **projection для prompt**, не мутация чата.
@@ -30,8 +56,14 @@ Cross-session attachment — это ссылка/контекст, а не сл�
 - в prompt вместо него идёт `C = f(1..N)`;
 - хвост `N+1..M` остаётся сырым;
 - turn-ы в archive/storage остаются, UI может показать «сжато» и раскрыть;
-- компакция привязана к `tip`, `line_hash`, `mode`, `model`;
-- смена ветки/правка внутри префикса делает компакцию невалидной.
+- компакция привязана к `owner`, `tip`, `line_hash`, `mode`, `model`,
+  `source_hash` raw-покрытия и `input_hash` фактического входа суммаризатора
+  (ADR-0011);
+- вход суммаризатора: `static` — raw prefix; `dynamic` — эффективный
+  контекст prefix в текущем режиме (active DynSummary/range + raw Turn'ы,
+  не покрытые ими; stale/partial → raw для этого Turn'а);
+- смена ветки/правка внутри префикса/смена `mode` делает компакцию
+  невалидной (raw fallback/пересборка).
 
 ### Нумерация
 
@@ -107,11 +139,15 @@ user message
 
 - скрытые шаги считаются в токены;
 - UI показывает шаги (свернуто), но контекст считает их;
-- резать можно только по границе exchange;
+- **компакция и `tail` режут только по границе exchange** (не разрывают
+  user-промпт и его ответ/tool-цепочку); явная range-DynSummary может
+  пересекать границы exchange, но только по целым Turn'ам (ADR-0011);
 - `tail` содержит целые exchange, а не отдельные turn-ы;
 - нельзя сжать user-промпт без ответа/tool-цепочки.
 
-Иначе tool call или ответ отрываются от своего exchange.
+Иначе tool call или ответ отрываются от своего exchange. Инъекции
+пользователя внутри agent Turn — Steps этого Turn'а, поэтому сжимаются
+вместе с ним и не образуют отдельный top-level turn.
 
 ### Три зоны: X : Y : Z
 
@@ -198,12 +234,16 @@ new <= 75.2 < 85
 
 `static` не означает «без компакции».
 
-- нет per-pair `DynTurn`-выжимок на каждом шаге;
+- нет автоматических per-pair `DynTurn`/DynSummary-выжимок на каждом шаге;
+- range-выжимка в static — это `SummaryArtifact`/явный attach, не
+  автоматическая проекция;
 - жёлто-красные пороги работают так же;
-- компакция запускается только пользователем;
+- компакция запускается только пользователем; checkpoint привязан к `mode`
+  (checkpoint из dynamic в static не применяется — raw fallback/пересборка);
 - **лимита на количество компакций нет** — не заставляем уходить в новую
   сессию;
-- после компакции сессия продолжается в том же чате.
+- после компакции сессия продолжается в том же чате; переключение
+  dynamic↔static не ретроактивно и не мутирует существующие записи.
 
 ### Следующий цикл
 
@@ -271,7 +311,13 @@ prompt = C2 + raw cut2+1..tip
   excerpt или просим пользователя;
 - `C` не влезла в target — map-reduce/retry, не молчаливое усечение;
 - правка/продолжение внутри sealed prefix запрещены; компакция line-bound;
-- текущий user/agent turn никогда не сжимается.
+- открытый (ещё идущий) user/agent turn никогда не сжимается и не
+  seal-ится;
+- закрытый `partial/interrupted/failed` Turn может входить в prefix как
+  raw-событие с сохранённым статусом/ошибкой; отсутствие финального ответа
+  не маскируется под успех;
+- `partial`-выжимка по незакрытому/усечённому источнику не применяется
+  автоматически — только raw fallback или явный attach.
 
 ## 2a. Компакция ≠ turn budget
 
@@ -292,13 +338,35 @@ Turn budget в UI не показываем; если он есть внутри
 SummaryArtifact:
   id, source_session, turns, snapshot, text, tags, created_at
 
+DynSummary:
+  id, session_id, owner, covers, branch/line_hash/tip, coverage_kind,
+  source_mode, source_hash, context_hash?, author, created_at,
+  supersedes, status, token_count?
+
 CompactionCheckpoint:
-  id, session, tip, line_hash, covers, previous_id,
-  text, token_count, mode, model, created_at, orphaned
+  id, owner, session, tip, line_hash, covers, source_mode,
+  source_hash, input_hash, previous_id, text, token_count, mode, model,
+  created_at, orphaned
 ```
 
 `SummaryArtifact` — attachable, cross-dialog.
-`CompactionCheckpoint` — line-bound, internal prompt projection.
+`DynSummary` — owner/branch-bound динамическая проекция range/Exchange;
+не seal-ит raw; проверяется по `source_hash`/`line_hash`.
+`CompactionCheckpoint` — line-bound, sealed prefix prompt projection.
+
+### Multi-agent (shared/participant)
+
+См. ADR-0011 (раздел 8). У shared и participant-владельцев раздельные
+DynSummary/checkpoint/ветки:
+
+- shared DynSummary/checkpoint покрывают только shared Turn'ы/Steps и
+  видны всем участникам;
+- participant DynSummary/checkpoint покрывают только private Turn'ы/Steps
+  участника, не содержат shared Turn'ов и не видны другим;
+- у каждого владельца свои `owner`, `line_hash`, `mode`; чужой private
+  контекст не попадает в shared summary/compaction и не смешивается с ним;
+- память (`Pin`/`Note`) session-scoped с owner/visibility; private memory
+  не входит в shared компакцию.
 
 ## 4. UI
 

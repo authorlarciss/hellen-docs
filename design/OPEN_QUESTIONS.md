@@ -93,7 +93,11 @@ tool  → agent.type append_turn    (только append)
 - memory block внутри сортируется priority/order/created_at;
 - branch-specific — exchanges/summary/tail; необратимые session-объекты
   включены во всех ветках;
-- cross-session только явный attach/copy с provenance.
+- cross-session только явный attach/copy с provenance;
+- ADR-0011: range `DynSummary` (целые Turn'ы, owner/branch/source_hash) и
+  multi-agent shared/participant проекции уточнены; инъекции —
+  `InboxItem` → `Step(kind=user_input)`; compaction — sealed prefix по
+  exchange с mode-эффективным входом.
 
 Осталось решить:
 

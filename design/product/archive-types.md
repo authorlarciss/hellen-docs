@@ -11,12 +11,18 @@
 а не физическое хранилище:
 
 - `archive.type: agent`:
-  - Session, Exchange, Turn, Step, ToolCall, Approval;
-  - Pin, Summary, CompactionCheckpoint;
+  - Session, Participant, Exchange, Turn, Step, InboxItem, ToolCall,
+    Approval;
+  - Pin, Summary (`manual|dyn|compaction`), CompactionCheckpoint;
   - ModelProfile, ProjectRef;
-  - связи: session→exchanges, exchange→steps, parent/branch, pin→target,
-    summary→covered exchanges;
-  - инварианты append-only и права акторов.
+  - связи: session→participants/exchanges, exchange→turns/steps,
+    parent/branch, pin→target, summary→covered turns; owner/visibility
+    (`shared|participant:<id>`);
+  - инварианты append-only и права акторов. Turn/Step неизменяемы; инъекция
+    — `InboxItem` → `Step(kind=user_input)` в активном Turn'е; Turn имеет
+    статус `complete|partial|interrupted|failed` и может не иметь финала;
+    range DynSummary — целые Turn'ы, compaction — prefix по exchange
+    (ADR-0011).
 - `archive.type: skills`: Skill, Bonus, Tree, Requirement.
 - `archive.type: notes`: Note, Collection, Template, Link.
 

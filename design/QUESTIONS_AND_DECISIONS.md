@@ -128,6 +128,29 @@
 - exchange = user + все steps/tools/approvals + финальный ответ;
 - graceful stop: per-step guard, сигнал «без tools», tool_choice=none,
   budget_exhausted, финальный ответ без молчаливой обрезки.
+- turn-инъекции (ADR-0011): durable inbox `queued` → неизменяемый
+  `Step(kind=user_input)` в активном agent Turn на безопасной точке; не
+  top-level Turn; hard interrupt закрывает Turn `interrupted/partial`,
+  недоставленное остаётся в inbox для следующей попытки;
+- Turn статусы: `complete|partial|interrupted|failed` + `finish_reason`;
+  отсутствие финального ответа — пустой `text` у не-`complete` Turn;
+  закрытые partial/interrupted/failed входят в raw/выжимки со статусом,
+  открытый Turn не сжимается и не seal-ится;
+- производные записи (ADR-0011): `SummaryArtifact` (manual/attach),
+  `DynSummary` (range/Exchange, owner/branch, `source_mode`, `source_hash`,
+  `supersedes`, `status`; raw источник), `CompactionCheckpoint` (sealed
+  prefix по exchange, mode-эффективный вход);
+- dynamic: active DynSummary/range + raw tail; static: без авто-dyn,
+  range только artifact/attach; смена mode не ретроактивна, checkpoint
+  привязан к mode;
+- multi-agent (ADR-0011): участники/owner `shared|participant:<id>`,
+  shared timeline vs private run'ы, раздельные DynSummary/checkpoint и
+  ветки; private не попадает в shared summary/compaction; один активный
+  agent run на сессию (turn-taking); subagent-сессии (`agent.spawn`)
+  остаются отдельными сессиями;
+- текущий код: `DynTurn` пока per-turn, `write_summary` только ручной
+  (CLI/HTTP), range `Summary` есть, Exchange/`user_input`/статусы Turn
+  ещё не реализованы.
 
 ### Редактирование архива
 

@@ -88,12 +88,19 @@ core, может описывать несколько object kinds.
 
 `archive.type: agent` — плагин Agora, который описывает:
 
-- `Session`, `Exchange`, `Turn`, `Step`, `ToolCall`, `Approval`;
-- `Pin`, `Summary`, `CompactionCheckpoint`;
+- `Session`, `Participant`, `Exchange`, `Turn`, `Step`, `InboxItem`,
+  `ToolCall`, `Approval`;
+- `Pin`, `Summary` (`manual|dyn|compaction`), `CompactionCheckpoint`;
 - `ModelProfile`, `ProjectRef`;
-- связи: session→exchanges, exchange→steps, parent/branch, pin→target,
-  summary→covered exchanges;
-- инварианты append-only и правила смены настроек.
+- связи: session→participants/exchanges, exchange→turns/steps,
+  parent/branch, pin→target, summary→covered turns; owner/visibility
+  (`shared|participant:<id>`) для Turn/Step/Summary/Checkpoint/Pin/Note;
+- инварианты append-only и правила смены настроек. Turn/Step неизменяемы;
+  вброшенный ввод — `InboxItem` → `Step(kind=user_input)` в активном
+  Turn'е, не top-level Turn; у Turn есть статус
+  (`complete|partial|interrupted|failed`) и допустимо отсутствие
+  финального ответа; range DynSummary покрывает целые Turn'ы, compaction —
+  prefix по exchange (см. ADR-0011).
 
 `storage` обеспечивает физическую запись, ревизии/CAS/lease и проверку
 immutable kinds. Отдельного `ledger` нет; история turn-ов — это сами
@@ -104,7 +111,9 @@ turn-ы, история изменяемых объектов — ревизии
 `Pin` (пользователь) и `Note` (агент) — session-scoped объекты
 `archive.type: agent`; они не сжимаются. Пользователь создаёт/меняет/
 удаляет pins, читает и чистит notes; агент создаёт/меняет notes, читает
-pins; агент не пишет pins.
+pins; агент не пишет pins. В multi-agent у pins/notes есть owner/visibility
+(`shared | participant:<id>`): private memory участника не входит в shared
+summary/compaction и не видна другим участникам.
 
 Workspace notes — отдельная сущность: живут в workspace/ProjectRef, не
 приписываются автоматически к контексту; доступны агенту только через
@@ -115,17 +124,22 @@ workspace scope. Session pins/notes не привязаны к ветке и п�
 
 ```text
 system/role
-→ summary / compaction checkpoint
-→ raw tail
-→ pins/notes block (не сжимается)
+→ compaction checkpoint (owner/mode/line_hash)
+→ active DynSummary/range (только dynamic) → raw tail
+→ attachments (explicit SummaryArtifact)
+→ pins/notes block (shared + own private; не сжимается)
 → текущий prompt
 ```
+
+Для multi-agent между checkpoint и tail добавляется shared-проекция и
+private-проекция участника; они не смешиваются (ADR-0011).
 
 Pins/notes идут после raw context, чтобы изменение памяти не ломало
 префикс system/summary/tail; внутри блока — priority/order/created_at.
 Не сортируем весь prompt по времени: summary/tail — отдельная проекция,
 memory block — отдельный timeline. Необратимые session-объекты остаются
-во всех ветках; branch-specific — только exchanges/summary/tail.
+во всех ветках; branch-specific — только exchanges/turns/steps/summary/
+compaction/private runs.
 
 Cross-session transfer: только явный `attach`/`copy` с provenance (как
 SummaryArtifact); автоматически pins/notes в другой чат не переходят.
@@ -138,7 +152,7 @@ Static не делает per-pair dyn, но допускает ручную ко
 |---|---|
 | **user** | менять название/настройки сессии, model profile, создавать ветки; не перезаписывать turn-ы |
 | **agent** | читать сессию/контекст, append turn; не менять настройки и старые turn-ы |
-| **agent tool** | редактировать другие архивы в пределах scope; в `archive.type.agent` только append dynamic turns |
+| **agent tool** | редактировать другие архивы в пределах scope; в `archive.type.agent` только append dynamic turns/summaries в пределах owner/visibility |
 
 Проверка — в `archive engine`/`storage`/типе, не в коде агента.
 
