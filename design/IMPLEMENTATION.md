@@ -1237,3 +1237,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - Uses private harness services; profile_key only role fallback; context full
   owner-visible history; dyn/pins owner visibility needs harness support;
   inbox participant fields not covered.
+
+
+## Participant-targeted inbox
+
+- `hellen-runtime` `8fddf0e`: InboxItem participant_id/target/owner; API
+  validation active agent/target consistency; run tracker target routing;
+  SSE fields; tests 129 passed, mypy 62.
+- Targeted items wait matching active run; UserInputStep DTO lacks participant
+  fields; direct store bypasses participant validation; disabled after queue
+  rechecked only via selected run.
