@@ -1142,3 +1142,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   tests 110 passed, mypy 55.
 - No inbox/queue or SSE user_input event; attachments not blob-verified; tool_steps
   remains tool-only.
+
+
+## ToolLoop safe-point input injection
+
+- `hellen-harness` `172b083`: input_source/pending_inputs provider; safe-point
+  user_input injection before model calls/after tool batch; mixed trajectory,
+  USER_INPUT event, cancellation/partial, runtime archive persistence; tests;
+  mypy 208.
+- No runtime inbox/UI; provider drains whole batch; cancelled inputs not in prompt.
