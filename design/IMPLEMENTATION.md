@@ -1030,3 +1030,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   shell fail-closed sandbox_unavailable; build_runtime max_result_tokens;
   tests; mypy 200.
 - MCP closes on any RPC error; probe per shell call no cache; POSIX teardown.
+
+
+## Runtime max_result_tokens
+
+- `hellen-runtime` `58a3daf`: HELLEN_TOOL_MAX_RESULT_TOKENS/CLI/Runtime
+  max_result_tokens default 4000/off; metadata ready/capabilities/config;
+  tests truncation full archive; custom responder blob_store compatibility
+  adjustment; 86 passed, mypy 49.
