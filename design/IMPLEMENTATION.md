@@ -1083,3 +1083,10 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `hellen-harness` `b8845ae`: build_runtime mcp_adapters/browser_tool;
   plugin mode, builtin registry, auto-discover non-discovered MCP, closeable
   registry/idempotent aclose, cleanup on discovery failure; tests; mypy 203.
+
+
+## Runtime browser/MCP config
+
+- `hellen-runtime` `4fb5629`: opt-in browser allowlist/allow_private; MCP
+  servers JSON/file/env config, allowlist fail-closed, fake server registration,
+  cleanup registry close on stop; metadata redaction; tests 100 passed, mypy 52.
