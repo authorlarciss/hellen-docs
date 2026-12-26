@@ -1076,3 +1076,10 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   BwrapSandbox probe fail-closed; shell.exec registration/capabilities;
   metadata; tests 92 passed, mypy 50.
 - Sync probe at start; shell_root not validated until call; path exposed.
+
+
+## build_runtime MCP/browser wiring
+
+- `hellen-harness` `b8845ae`: build_runtime mcp_adapters/browser_tool;
+  plugin mode, builtin registry, auto-discover non-discovered MCP, closeable
+  registry/idempotent aclose, cleanup on discovery failure; tests; mypy 203.
