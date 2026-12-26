@@ -6,6 +6,25 @@
 Границы работы: production-код не изменялся; локальные DSH-файлы читались
 read-only; секреты/токены не копировались.
 
+Решения ревью оформлены отдельными ADR:
+
+- **ADR-0005** — tool contract hardening: `ok`/`status`/`error_code`,
+  observation policy, reserved `description`, profile visibility в
+  dispatcher, audit, quota/rate/concurrency, token-aware truncation,
+  разделение P0a/P0b.
+- **ADR-0006** — MCP naming: `mcp.<server>.<tool>`, нормализация в
+  `[a-z0-9-]`, metadata оригиналов, hash-suffix при коллизии; `TOOL_NAME_RE`
+  сохранён.
+- **ADR-0007** — sandbox: матрица platform/kernel → sandbox → default,
+  fail-closed, обязательный shell env scrub/workdir/confinement,
+  Windows/macOS restricted/unavailable.
+- **ADR-0008** — web policy: SSRF/`web.fetch`, allowlist-first approval,
+  `web.search` как отдельный provider, token-aware truncation; провайдер
+  поиска не выбран (отдельное решение, `web.fetch` не блокирует).
+- **ADR-0009** — approval fatigue: turn/session grants для read-only, cap
+  на escalation-попытки, audit fail-closed для опасных / best-effort для
+  read.
+
 ## Краткое резюме
 
 1. **DSH — зрелый ориентир по tool-контракту, но не источник архитектуры
@@ -41,8 +60,9 @@ read-only; секреты/токены не копировались.
    XDG-порталы/AT-SPI/X11 и платформенные провайдеры (P2).
 7. **MCP — предпочтительный внешний адаптер,** но имя `mcp__server__tool` из
    DSH/Claude/Codex не проходит текущий `TOOL_NAME_RE` Hellen (нет `_`).
-   Нужно либо `mcp.<server>.<tool>`, либо осознанное расширение regex с
-   нормализацией и защитой от коллизий.
+   Решение — ADR-0006: `mcp.<server>.<tool>`, нормализация сегментов в
+   `[a-z0-9-]`, metadata оригиналов, детерминированный hash-suffix при
+   коллизии; `TOOL_NAME_RE` не расширяется.
 8. **Описания:** `ToolCall.description` остаётся необязательным по умолчанию;
    `description_required` — per-tool (shell/browser/desktop), а не глобальное
    требование; сырое описание — untrusted, `description` не должен попадать
@@ -585,6 +605,11 @@ allowlist доменов на уровне навигации/подзапрос
 
 ### 4.2. Пробелы и несоответствия
 
+Часть пробелов ниже уже закрыта в P0a (`hellen-harness 0ea1b14`, `277ba12`,
+`f1c9ff2`; `hellen-runtime c60954d`; `hellen-ui 762d097`); итоговые решения
+и разделение P0a/P0b — в ADR-0005. Раздел сохранён как исходный срез
+исследования.
+
 | Пробел | Факт | Последствие | Приоритет |
 |---|---|---|---|
 | Нет валидации `input_schema` | `_validate_schema` только проверяет, что это Mapping | модель может прислать мусор; ошибки уходят в handler | P0 |
@@ -816,6 +841,10 @@ ARIA-подобное дерево с ref-идентификаторами; `act
 
 ### 4.4. Изменения контракта (совместимые, без ломки ABI 1)
 
+Итоговый контракт, таблица `ok`/`status`/`error_code`, observation policy,
+audit и лимиты зафиксированы в **ADR-0005**; ниже — исходное предложение
+полей.
+
 Предлагаемые поля — с безопасными дефолтами, чтобы существующие plugins
 не ломались; новые поля не обязательны для старых manifest:
 
@@ -913,7 +942,8 @@ ARIA-подобное дерево с ref-идентификаторами; `act
 - Для MCP: scope на сервер + риск по аннотациям (untrusted) — консервативно
   `execute`/`network` по умолчанию, если сервер не доверенный.
 
-**Approvals.**
+**Approvals.** Итог — **ADR-0009** (grants для read-only, escalation cap,
+audit durability).
 
 - По умолчанию `requires_approval=True` для write/edit/patch/shell/image.edit
   и desktop.input; read/glob/grep/web.fetch (если политика разрешает) —
@@ -979,7 +1009,8 @@ ARIA-подобное дерево с ref-идентификаторами; `act
 - `workspace_scope` из profile — реально применять при создании
   `ToolContext`/dispatcher.
 
-**Sandboxing.**
+**Sandboxing.** Итоговая матрица platform/kernel → sandbox → default,
+fail-closed и обязательный shell-контур — **ADR-0007**.
 
 - `shell.exec` — без sandbox не выпускать в прод: Linux bwrap + Landlock
   + seccomp; режимы `read-only` / `workspace-write` / `danger-full-access`
@@ -1028,52 +1059,80 @@ ARIA-подобное дерево с ref-идентификаторами; `act
 
 ## 6. Roadmap
 
-### P0 — MVP (контракт + базовые tools)
+### P0a — контрактный минимум (сделано)
 
-Цель: агент безопасно работает с workspace, shell, web (read) и изображениями
-через единый контракт; всё видимое/разрешённое/аудируемое.
+Решения и инварианты — ADR-0005. Уже в коде:
 
-1. **Контракт v1.x (совместимо):**
-   - JSON Schema 2020-12 валидация входа и (опционально) выхода;
-   - `ToolResult` envelope: `error_code`, `status`, `artifacts`,
-     `content_blocks`, `truncated`/`spill_ref`, `metrics`;
-   - `ToolContext`: deadline/cancel, roots, sandbox_mode, model capabilities;
-   - dispatcher: timeout enforcement, profile/capability visibility,
-     per-call approval binding, audit enrichment/redaction;
-   - `description_required` per-tool.
-2. **`workspace.*`:**
-   - `workspace.read` с `offset/limit` и caps;
-   - `workspace.list`, `workspace.glob`, `workspace.grep` (поиск без shell,
-     hidden/ignored как в DSH, caps/spill);
-   - `workspace.edit` (literal, unique match, read-before-write/version);
-   - `workspace.apply_patch` (preflight, partial/unknown, diff metadata);
-   - `workspace.write` — атомарная запись, наблюдение/approval.
-3. **`shell.exec`:**
-   - свежий shell, `description` required, `workdir`, `timeout_s`,
-     `run_in_background` (можно отложить до P1, но заложить поле),
-     `sandbox_permissions`/`justification`;
-   - Linux sandbox (bwrap+Landlock+seccomp), env scrub, process-group kill;
-   - exit code как данные, tail+spill, sandbox-denial маркер.
-4. **`web.search`/`web.fetch`:**
-   - HTML→markdown, untrusted-маркер, лимиты/таймауты, SSRF-политика,
-     редиректы, кэш/дедуп;
-   - policy/approval для `web.fetch` (в отличие от DSH — не «без всего»).
-5. **`image.read` + artifacts:**
-   - PNG/JPEG/WebP/GIF, MIME/сигнатура/размер/пиксели, blob store,
-     vision-capability gate, `BlobRefBlock` в следующий запрос.
-6. **Тесты/документация:** unit на schema/validation/approval/audit,
-   интеграционные на shell sandbox и SSRF, тест на скрытый tool, тест на
-   description extraction/required, обновление `PLUGINS.md`/`agents.md`.
+1. **Контракт и dispatcher:**
+   - subset JSON Schema preflight входа и enforcement `timeout_s`
+     (`hellen-harness 277ba12`);
+   - `ToolResultStatus/status/error_code`, маппинг dispatcher, raw-валидация
+     reserved `description`, profile/`allowed_tools` visibility в
+     dispatcher, `partial` у `apply_patch` (`0ea1b14`);
+   - персистенция и сериализация `step_status`/`step_error_code`:
+     `hellen-harness f1c9ff2`, `hellen-runtime c60954d`,
+     `hellen-ui 762d097`.
+2. **Workspace foundation:** `workspace.list/glob/grep/edit` (`4f44682`),
+   `workspace.apply_patch` (`3dc0527`), `workspace.read/write`.
+3. **Web foundation:** SSRF-safe `web.fetch` и `web.search` поверх
+   injectable provider (`c928bbe`), пока не авторегистрируются.
+4. **Observability:** `ToolCall/ToolStep.description`, генератор описаний,
+   runtime/UI wiring (`d5e0f47`, `56042f3`, `b504b50`, `c70cd2f`,
+   `1ed1b86`).
 
-Критерии готовности P0:
+### P0b — оставшееся укрепление P0 (не сделано)
+
+Цель: закрыть оставшиеся пробелы контракта и включить shell/web/image
+безопасно; всё видимое/разрешённое/аудируемое.
+
+1. **Tool contract hardening (ADR-0005):**
+   - observation policy по матрице create/delete/move/symlink/binary/spill
+     и общий session-scoped observation store;
+   - `description_required` per-tool и окончательный порядок валидации;
+   - fail-closed видимость опасных семейств и capability-gating;
+   - audit: `redacted_input`, полный набор полей, append-only sink;
+   - quota/rate/concurrency и token-aware truncation/spill;
+   - инвариант `ok`/`status`/`error_code` и нормализация терминальных
+     исключений на границе loop/runtime.
+2. **`workspace.*` hardening:** атомарная запись `workspace.write`,
+   несколько roots и race-safe перепроверка, symlink/binary/spill-политика,
+   недостающие caps/тесты.
+3. **`shell.exec` + sandbox (ADR-0007):**
+   - свежий shell, `description_required`, `workdir`, `timeout_s`,
+     `run_in_background`, `sandbox_permissions`/`justification`;
+   - матрица Linux (bwrap+Landlock+seccomp), env scrub, workdir confinement,
+     process-group kill, fail-closed при недоступном sandbox;
+   - достижимые уровни macOS/Windows (restricted/unavailable), exit code
+     как данные, tail+spill, sandbox-denial маркер.
+4. **Web policy (ADR-0008):**
+   - HTML→markdown, явный untrusted-маркер в model-facing рендере,
+     лимиты/таймауты, SSRF-политика, редиректы, кэш/дедуп;
+   - allowlist-first approval и turn/session grants для хостов
+     (ADR-0009), token-aware truncation/spill;
+   - `web.search` — отдельный provider; выбор провайдера (API/ключ/ToS/
+     стоимость/приватность) — отдельное решение, не блокирующее
+     `web.fetch`.
+5. **`image.read` + artifacts:** PNG/JPEG/WebP/GIF, MIME/сигнатура/размер/
+   пиксели, blob store, vision-capability gate, `BlobRefBlock` в следующий
+   запрос.
+6. **Approval fatigue (ADR-0009):** обязательная привязка approval к
+   call/input и одноразовое потребление, turn/session grants для read-only,
+   cap escalation-попыток, audit fail-closed для опасных / best-effort для
+   read.
+
+Критерии готовности P0 (P0a + P0b):
 
 - ни один tool не исполняется без валидации входа;
 - `timeout_s` реально обрывает вызов и процесс;
 - скрытый profile tool нельзя вызвать в обход dispatcher;
 - approval нельзя переиспользовать на другой call/input;
-- audit содержит решение/длительность/артефакты без секретов/base64;
+- audit содержит решение/длительность/артефакты/redacted input без
+  секретов/base64; опасные действия не исполняются при недоступном audit;
+- observation policy покрывает create/delete/move/symlink/binary/spill;
 - shell не может писать вне разрешённых roots и не имеет сети по умолчанию;
-- web не может обратиться к loopback/private/metadata;
+  при недоступном sandbox — fail-closed;
+- web не может обратиться к loopback/private/metadata; approval —
+  allowlist-first, не «без всего»;
 - image не уходит в историю base64.
 
 ### P1 — расширение возможностей
@@ -1084,14 +1143,18 @@ ARIA-подобное дерево с ref-идентификаторами; `act
 2. **`shell.job_*` + `terminal_*`**: фоновые задания, persistent PTY,
    owner isolation, kill process group, `job_output` wait; аккуратно с
    «inferred idle».
-3. **MCP-адаптер:** конфиг серверов (stdio/streamable-http), namespacing
-   `mcp.<server>.<tool>`, schema pass-through + лимиты, risk/approval по
-   аннотациям, timeouts, reconnect, credentials, redaction, opt-in
-   instructions.
+3. **MCP-адаптер (ADR-0006):** конфиг серверов (stdio/streamable-http),
+   namespacing `mcp.<server>.<tool>` с нормализацией `[a-z0-9-]`, metadata
+   оригиналов и hash-suffix при коллизии, schema pass-through + лимиты,
+   risk/approval по аннотациям, timeouts, reconnect, credentials, redaction,
+   opt-in instructions.
 4. **`lsp.query`**: definition/references/implementation/hover/diagnostics
    через провайдер; 1-based UTF-16; read-only.
+   **Поисковый provider для `web.search`:** отдельное продуктовое решение
+   (API/ключ/ToS/стоимость/приватность) — см. ADR-0008; не блокирует
+   `web.fetch`.
 5. **Idempotency/dedupe** для write/network; `parallel_safe` scheduler;
-   `description_required` для shell/browser.
+   `description_required` для shell/browser (см. ADR-0005).
 6. **Image artifacts hardening:** явные artifacts вместо эвристики,
    retention/GC, UI thumbnails по контракту.
 
@@ -1131,27 +1194,35 @@ ARIA-подобное дерево с ref-идентификаторами; `act
 
 ## 7. Открытые вопросы
 
-1. **Формат MCP-имён:** принять `mcp.<server>.<tool>` (совместимо с
-   `TOOL_NAME_RE`) или расширить regex до `_` и использовать
-   `mcp__server__tool` как в DSH/Claude/Codex? Нужно решение до P1.
-2. **Observation policy по умолчанию:** включать read-before-write для
-   `workspace.write` всегда или только для `edit`/`apply_patch`?
-   (DSH по умолчанию выключен; для Hellen предлагаю включить.)
-3. **Approval для `web.fetch`:** разрешать по политике (read-only) или
-   требовать approval на каждый домен вне allowlist?
-4. **Sandbox-режимы Hellen:** использовать имена DSH (`read-only`,
-   `workspace-write`, `danger-full-access`) или свои
-   (`workspace_ro`/`workspace_rw`/`full`)? Нужна совместимость с
-   permission-presets UI.
+Закрыто ADR:
+
+1. ~~**Формат MCP-имён**~~ — **ADR-0006**: `mcp.<server>.<tool>`,
+   нормализация `[a-z0-9-]`, metadata оригиналов, hash-suffix; `TOOL_NAME_RE`
+   сохранён.
+2. ~~**Observation policy по умолчанию**~~ — **ADR-0005**: read-before-write
+   обязателен для мутаций; матрица create/delete/move/symlink/binary/spill.
+3. ~~**Approval для `web.fetch`**~~ — **ADR-0008**: allowlist-first approval,
+   turn/session grant на хост (ADR-0009), SSRF hard deny.
+4. ~~**Sandbox-режимы Hellen**~~ — **ADR-0007**: DSH-имена `read-only`,
+   `workspace-write`, `danger-full-access`; default `workspace-write` при
+   доступном sandbox, иначе fail-closed.
+
+Остаются открытыми:
+
 5. **Платформенный приоритет desktop:** Linux-first (порталы/AT-SPI) или
    macOS-first (как DSH CUA)? Зависит от целевых пользователей Hellen.
 6. **Артефакты:** один blob-store на все tools или отдельные artifact
    store с типами (diff/screenshot/office)? Нужны retention/GC правила.
 7. **MCP trust model:** считать все MCP-серверы недоверенными по
-   умолчанию (allowlist + approval) или разрешать помечать trusted?
+   умолчанию (allowlist + approval) или разрешать помечать trusted? В
+   ADR-0006 зафиксирован консервативный default; механизм trusted-метки
+   ещё не решён.
 8. **Description generator:** оставлять opt-in или включать для tools с
    `description_required` при отсутствии описания (с предупреждением о
    токенах)? Сейчас generator корректно не ломает вызов.
+9. **Поисковый provider для `web.search`:** выбор провайдера и его
+   API/ключа/ToS/стоимости/приватности — отдельное решение (критерии в
+   ADR-0008); `web.fetch` от него не зависит и не блокируется.
 
 ---
 
