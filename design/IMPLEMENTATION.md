@@ -1273,3 +1273,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   pins owner-scoped supersedes, context shared+own private; public
   update_participant status/metadata with redaction; tests; mypy 214.
 - Pin id global; metadata update replaces; legacy implicit user not updatable.
+
+
+## Runtime public participant updates
+
+- `hellen-runtime` `74a799f`: participant service uses public harness
+  get/participants/append/update; private redaction/helper removed; tests 132
+  passed, mypy 61.
+- Requires harness 2d6e6b0+; participant_store param removed; legacy archive
+  metadata not re-redacted on read.
