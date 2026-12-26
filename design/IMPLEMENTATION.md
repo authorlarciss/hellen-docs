@@ -953,3 +953,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   missing; reserved args description; stream error_code; tests.
 - Direct dispatcher no generator; generator before validation; failure continues
   loop; source generator with original call description None.
+
+
+## Tool quota/rate/concurrency limits
+
+- `hellen-harness` `895fda3`: optional in-memory ToolQuotaPolicy sliding window
+  per tool/session/actor + concurrency limits, injectable clock; dispatcher
+  acquire before policy/handler, release finally; error codes rate_limited/
+  quota_exceeded/tool_busy; default off; tests.
+- Window count not rolled back on failure; no global concurrency; in-memory only;
+  sync timeout thread may continue.
