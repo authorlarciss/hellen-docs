@@ -1098,3 +1098,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   plugin mode, fallback dispatchers, custom override preserved; tests
   success/validation/policy/handler; mypy 204.
 - custom dispatcher/tool_loop not reconfigured; sink errors/durability owner.
+
+
+## Durable tool audit log
+
+- `hellen-runtime` `a18dd5b`: JsonlToolAuditSink append-only JSONL, fsync,
+  0600, rotation max_bytes/max_files, async/thread-safe; Runtime/env/CLI
+  HELLEN_TOOL_AUDIT_*; audit_sink via build_runtime; metadata/capabilities;
+  tests 107 passed, mypy 54.
+- Sync fsync may block loop; input_redacted trusted; custom dispatcher/sink
+  close caveats.
