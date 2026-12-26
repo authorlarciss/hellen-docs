@@ -1011,3 +1011,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   EscalationPolicy caps 1/call-turn,3/session; escalation_limit; tests.
 - Grants/deny-cache in-memory; grant audit separate from call audit;
   escalation detection heuristic; no sandbox-mode API; runtime/UI not wired.
+
+
+## MCP stdio adapter
+
+- `hellen-harness` `dee5b40`: MCP stdio JSON-RPC client + McpToolAdapter;
+  allowlist, normalize mcp.<server>.<tool>, collision hash, metadata untrusted,
+  inputSchema passthrough, execute risk/approval, cleanup; ToolRegistry
+  integration/from_mcp; fake server tests; mypy 199.
+- Minimal stdio only; no HTTP/OAuth/resources/prompts; annotations/trusted don't
+  relax policy; discovery fail-closed.
