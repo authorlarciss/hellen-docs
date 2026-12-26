@@ -990,3 +990,15 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   guards, deny reason reset, dedupe, selected preservation, client limit 20
   with "more"; JS 22 tests, pytest 35.
 - Limit client-side; sequence doesn't cancel requests; no DOM tests.
+
+
+## shell.exec fail-closed sandbox
+
+- `hellen-harness` `5d1fc9e`: SandboxBackend + BwrapSandbox; ShellExecTool
+  command/cwd/timeout/max_output, env scrub, workdir confinement, process group
+  kill; risk execute/scope shell.exec/approval; nonzero exit ok=true; sandbox
+  unavailable fail-closed; timeout unknown; opt-in non-default; tests including
+  bwrap smoke.
+- bwrap only mount/pid/ipc/uts/net namespaces; no Landlock/seccomp/rlimits;
+  host root ro-bind still readable; namespace init failure may look nonzero
+  exit not sandbox_unavailable.
