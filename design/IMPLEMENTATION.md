@@ -982,3 +982,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   blob_store; tests.
 - anyOf not validated by schema dispatcher; malformed images dims null;
   duplicate tool name rejection if custom builtins collide.
+
+
+## UI approvals queue stabilization
+
+- `hellen-ui` `68a5d0f`: debounce SSE refetch 250ms, load/detail sequence
+  guards, deny reason reset, dedupe, selected preservation, client limit 20
+  with "more"; JS 22 tests, pytest 35.
+- Limit client-side; sequence doesn't cancel requests; no DOM tests.
