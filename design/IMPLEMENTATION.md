@@ -1176,3 +1176,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   run_id tracking, post-complete stays queued (no silent injection); POSIX
   flock/reload; blob attachment existence; tests 120 passed, mypy 57.
 - Lazy reconcile; ack not transactional with archive; no auto top-level turn.
+
+
+## DynSummary owner visibility
+
+- `hellen-harness` `a1b4879`: DynOwner shared/participant; archive summary_owner;
+  write/list owner filters; owner-scoped overlaps/supersedes; context owner
+  filter/raw fallback; tests; mypy 209.
+- Multi-agent runtime/UI participant contexts not wired.
