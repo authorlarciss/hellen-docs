@@ -832,3 +832,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   runtime step payload includes description/source; tests 70 passed, mypy 44.
 - Existing turn/step mutations not applied; partial steps appended; injected
   filtered; zstd fallback.
+
+
+## Tool research
+
+- `hellen-docs` `31ea96d`: research report `design/product/tool-research.md`:
+  local DSH tool inventory/mechanics, web best practices (apply_patch,
+  Playwright MCP, browser-use, XDG portals/AT-SPI, VLM blobs, sandboxing, MCP),
+  gap analysis vs hellen ToolRegistry/Dispatcher/Profile and P0-P3 roadmap.
