@@ -1247,3 +1247,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - Targeted items wait matching active run; UserInputStep DTO lacks participant
   fields; direct store bypasses participant validation; disabled after queue
   rechecked only via selected run.
+
+
+## Public participant-selected harness API
+
+- `hellen-harness` `2c706c7`: SessionService/AgentRuntime send/stream/regenerate
+  participant_id+exchange; validation errors; role/profile; owner-visible
+  history/pins/dyn; turn fields; public participant delegates; tests; mypy 213.
+- Pin.owner DTO/context only no pin store API; shared/participant dyn conflicts
+  may raw fallback.
