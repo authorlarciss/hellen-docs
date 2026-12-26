@@ -1184,3 +1184,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   write/list owner filters; owner-scoped overlaps/supersedes; context owner
   filter/raw fallback; tests; mypy 209.
 - Multi-agent runtime/UI participant contexts not wired.
+
+
+## Participant model/store
+
+- `hellen-harness` `039edd0`: ParticipantKind/Status/DTO; Session.participants
+  additive; archive participant kind/axes/store append/get/list/update status;
+  legacy implicit user; tests; mypy 210.
+- Runtime/UI participant APIs and Turn owner/sender not wired.
