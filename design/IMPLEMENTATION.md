@@ -1201,3 +1201,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   mypy 211.
 - Context visible-history indexing vs private turns needs owner-aware range
   handling; target doesn't affect visibility.
+
+
+## Runtime participants API
+
+- `hellen-runtime` `e24f323`: participants GET/POST/PATCH/PUT, implicit user,
+  metadata redaction, session create participants, capability/events; tests
+  123 passed, mypy 58.
+- Metadata update uses private harness helpers; participant create not atomic;
+  disabled not enforced yet.
