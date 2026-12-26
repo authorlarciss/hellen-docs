@@ -1124,3 +1124,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   for non-complete; archive axes/legacy defaults; context/summarizer metadata;
   non-complete raw fallback; tests; mypy 206.
 - Agent turn frame_id still required; archive text facet omitted if empty.
+
+
+## Immutable user_input step
+
+- `hellen-harness` `45b8b75`: StepKind/UserInputStatus/UserInputStep; archive axes
+  and mixed steps; append/list user inputs, owner/duplicate checks; runtime
+  SessionService/AgentRuntime append_user_input; HTTP minimal; tests; mypy 207.
+- Runtime inbox/UI/multi-agent owner not yet; runtime serialization needs
+  union handling.
