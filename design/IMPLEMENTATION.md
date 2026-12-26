@@ -919,3 +919,10 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `hellen-harness` `f1c9ff2`: archive axes step_status/step_error_code; ToolStep
   derived status/error_code; sync/stream/HTTP step payloads; legacy default
   OK/None; tests/reopen. Runtime/UI not yet wired.
+
+
+## UI step status/error_code
+
+- `hellen-ui` `762d097`: tool status badge ok/partial/unknown/error,
+  error_code detail, streaming/history fallback; JS 21 tests, pytest 35.
+- Runtime not yet serializing status/error_code; UI legacy fallback.
