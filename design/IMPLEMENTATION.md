@@ -886,3 +886,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   description_max_chars/description_timeout; partial PUT, safe metadata,
   priority args > env > file; restart required; tests 79 passed, mypy 47.
 - PUT doesn't validate model in registry until Runtime start; hot reload absent.
+
+
+## web.fetch / web.search
+
+- `hellen-harness` `c928bbe`: SSRF-safe web.fetch (DNS/IP checks, redirect
+  revalidation, pinned IP, limits, content-type, HTML text extraction, network
+  risk/scope); web.search injectable WebSearchProvider, provider absent/error
+  handling; tests. Not auto-registered; policy/approval configurable.
+- Provider choice/API key/ToS/rate limits/allowlist-first still product decisions.
