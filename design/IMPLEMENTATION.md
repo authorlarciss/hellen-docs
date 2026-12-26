@@ -814,3 +814,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   source badge agent/tool/generator/none, tool name secondary, args/output
   details, escaping/truncation, image previews; JS 20 tests, pytest 35.
 - Runtime/harness not yet serializing description/source; UI fallback name/none.
+
+
+## ToolDescriptionGenerator
+
+- `hellen-harness` `56042f3`: opt-in description generator via IModelProvider/
+  ModelRegistry; prompt/redaction/cache/timeout/no-retry/usage/audit; ToolLoop
+  integration only when agent description missing; build_runtime arg; tests.
+- Runtime/UI not wired; runtime must serialize step descriptions and expose
+  generator/model config; fallback tool/name.
