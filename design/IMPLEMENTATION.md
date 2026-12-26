@@ -1168,3 +1168,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   inline user_input steps, SSE queued/delivered/cancelled, cancel; JS 25
   tests, pytest 36.
 - Old runtime fallback; no attachments preview in queue; no DOM tests.
+
+
+## Inbox hardening
+
+- `hellen-runtime` `4b50940`: pending/ack/reconcile crash recovery; active-run
+  run_id tracking, post-complete stays queued (no silent injection); POSIX
+  flock/reload; blob attachment existence; tests 120 passed, mypy 57.
+- Lazy reconcile; ack not transactional with archive; no auto top-level turn.
