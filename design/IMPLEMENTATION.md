@@ -1160,3 +1160,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   delivered; SSE events; tests 116 passed, mypy 57.
 - Run-complete keeps queued (differs ADR top-level turn); claim before archive
   persist crash window; private ToolLoop hook; no cross-process lock.
+
+
+## UI inbox/user_input
+
+- `hellen-ui` `ca869c3`: inbox API client, composer queue during run,
+  inline user_input steps, SSE queued/delivered/cancelled, cancel; JS 25
+  tests, pytest 36.
+- Old runtime fallback; no attachments preview in queue; no DOM tests.
