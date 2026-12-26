@@ -1151,3 +1151,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   USER_INPUT event, cancellation/partial, runtime archive persistence; tests;
   mypy 208.
 - No runtime inbox/UI; provider drains whole batch; cancelled inputs not in prompt.
+
+
+## Durable session inbox
+
+- `hellen-runtime` `5b34991`: durable per-session inbox JSON atomic/0600;
+  queue/list/cancel API; safe-point delivery via ToolLoop input_source; claim
+  delivered; SSE events; tests 116 passed, mypy 57.
+- Run-complete keeps queued (differs ADR top-level turn); claim before archive
+  persist crash window; private ToolLoop hook; no cross-process lock.
