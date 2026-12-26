@@ -878,3 +878,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   tests.
 - Unknown/advanced JSON Schema keywords ignored; sync timeout leaves thread
   running; integer strict; timeout not retried.
+
+
+## Description generator settings
+
+- `hellen-runtime` `c70cd2f`: model.json/API description_model/
+  description_max_chars/description_timeout; partial PUT, safe metadata,
+  priority args > env > file; restart required; tests 79 passed, mypy 47.
+- PUT doesn't validate model in registry until Runtime start; hot reload absent.
