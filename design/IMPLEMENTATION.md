@@ -972,3 +972,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   truncated marker; full result stays step/archive/events; sync/stream/tests.
 - Preview is text prefix; fallback estimate; HTTP tool message carries
   status/error_code; runtime/UI not wired to new budget setting.
+
+
+## image.read
+
+- `hellen-harness` `9ac6e80`: image.read over IBlobStore; blob/sha/uri/blob_ref
+  args, image/* + integrity/size checks, PNG/JPEG/WebP dimensions, no base64,
+  token/dim metadata; optional registry/build_runtime registration when
+  blob_store; tests.
+- anyOf not validated by schema dispatcher; malformed images dims null;
+  duplicate tool name rejection if custom builtins collide.
