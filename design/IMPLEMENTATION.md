@@ -963,3 +963,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   quota_exceeded/tool_busy; default off; tests.
 - Window count not rolled back on failure; no global concurrency; in-memory only;
   sync timeout thread may continue.
+
+
+## Token-aware result truncation
+
+- `hellen-harness` `219558c`: ToolLoop max_result_tokens default 4000/None;
+  model.count_tokens or chars/4; model gets bounded ToolResult copy with JSON
+  truncated marker; full result stays step/archive/events; sync/stream/tests.
+- Preview is text prefix; fallback estimate; HTTP tool message carries
+  status/error_code; runtime/UI not wired to new budget setting.
