@@ -840,3 +840,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   local DSH tool inventory/mechanics, web best practices (apply_patch,
   Playwright MCP, browser-use, XDG portals/AT-SPI, VLM blobs, sandboxing, MCP),
   gap analysis vs hellen ToolRegistry/Dispatcher/Profile and P0-P3 roadmap.
+
+
+## Runtime description generator/serialization
+
+- `hellen-runtime` `b504b50`: /steps, /history, /line, ChatResult carry
+  description/source; SSE tool events carry description; opt-in generator via
+  HELLEN_DESCRIPTION_MODEL/MAX_CHARS/TIMEOUT, Runtime args/CLI; metadata in
+  capabilities/ready; explicit error for missing model; tests 75 passed, mypy 46.
+- Generator mode delays message.tool_call until result; /history now steps per
+  agent turn; model id in metadata.
