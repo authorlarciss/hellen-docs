@@ -1192,3 +1192,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   additive; archive participant kind/axes/store append/get/list/update status;
   legacy implicit user; tests; mypy 210.
 - Runtime/UI participant APIs and Turn owner/sender not wired.
+
+
+## Turn participant ownership fields
+
+- `hellen-harness` `df14aab`: TurnKind/owner/sender/target/exchange; archive
+  axes/legacy defaults; context owner filtering (shared + own private); tests;
+  mypy 211.
+- Context visible-history indexing vs private turns needs owner-aware range
+  handling; target doesn't affect visibility.
