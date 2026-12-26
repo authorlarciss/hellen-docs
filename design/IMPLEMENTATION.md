@@ -944,3 +944,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   input_hash unchanged; tests; mypy 186.
 - Raw preview includes reserved description; redaction heuristic; truncated
   wrapper; fixed 512/120 limits.
+
+
+## description_required policy
+
+- `hellen-harness` `36e4b77`: ToolSpec.description_required; ToolLoop agent→
+  generator→description_required error/no fallback; direct dispatcher rejects
+  missing; reserved args description; stream error_code; tests.
+- Direct dispatcher no generator; generator before validation; failure continues
+  loop; source generator with original call description None.
