@@ -903,3 +903,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   timeout, configured state, cost warning, GET/PUT, defaults, 400/403; JS 20
   tests, pytest 35.
 - Restart required; no client-side model format validation; static warning.
+
+
+## P0a contract hardening
+
+- `hellen-harness` `0ea1b14`: ToolResultStatus/status/error_code additive;
+  dispatcher mappings; reserved description raw validation; profile/allowed_tools
+  visibility in ToolDispatcher; apply_patch partial status; tests.
+- status/error_code not yet archive-step axes; exceptions still raised;
+  multi-file apply_patch not transactional.
