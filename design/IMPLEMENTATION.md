@@ -1256,3 +1256,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   history/pins/dyn; turn fields; public participant delegates; tests; mypy 213.
 - Pin.owner DTO/context only no pin store API; shared/participant dyn conflicts
   may raw fallback.
+
+
+## Runtime public participant API integration
+
+- `hellen-runtime` `d1cf714`: removed private participant runner; send/stream/
+  regenerate use harness public participant API; Participant*Error mapping
+  HTTP/SSE; regenerate endpoints; tests 131 passed, mypy 61.
+- Branch-only context; regenerate no ToolLoop/inbox; metadata update still
+  private helper.
