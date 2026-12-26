@@ -823,3 +823,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   integration only when agent description missing; build_runtime arg; tests.
 - Runtime/UI not wired; runtime must serialize step descriptions and expose
   generator/model config; fallback tool/name.
+
+
+## DSH incremental import/reasoning
+
+- `hellen-runtime` `2fde9f9`: incremental/resume by deterministic turn IDs
+  and (iteration,callId) steps; partial backfill; --with-reasoning steps;
+  runtime step payload includes description/source; tests 70 passed, mypy 44.
+- Existing turn/step mutations not applied; partial steps appended; injected
+  filtered; zstd fallback.
