@@ -1207,22 +1207,20 @@ fail-closed и обязательный shell-контур — **ADR-0007**.
    `workspace-write`, `danger-full-access`; default `workspace-write` при
    доступном sandbox, иначе fail-closed.
 
-Остаются открытыми:
+Закрыто ADR-0010:
 
-5. **Платформенный приоритет desktop:** Linux-first (порталы/AT-SPI) или
-   macOS-first (как DSH CUA)? Зависит от целевых пользователей Hellen.
-6. **Артефакты:** один blob-store на все tools или отдельные artifact
-   store с типами (diff/screenshot/office)? Нужны retention/GC правила.
-7. **MCP trust model:** считать все MCP-серверы недоверенными по
-   умолчанию (allowlist + approval) или разрешать помечать trusted? В
-   ADR-0006 зафиксирован консервативный default; механизм trusted-метки
-   ещё не решён.
-8. **Description generator:** оставлять opt-in или включать для tools с
-   `description_required` при отсутствии описания (с предупреждением о
-   токенах)? Сейчас generator корректно не ломает вызов.
-9. **Поисковый provider для `web.search`:** выбор провайдера и его
-   API/ключа/ToS/стоимости/приватности — отдельное решение (критерии в
-   ADR-0008); `web.fetch` от него не зависит и не блокируется.
+5. ~~**Платформенный приоритет desktop**~~ — **Linux-first** для P0/P1;
+   macOS/Windows restricted/unavailable до отдельного этапа.
+6. ~~**Артефакты**~~ — один content-addressed blob-store + artifact
+   metadata/refs; retention/GC по ссылкам/TTL.
+7. ~~**MCP trust model**~~ — все MCP-серверы недоверенные по умолчанию;
+   allowlist + approval; metadata untrusted; trusted только явно админом.
+8. ~~**Description generator**~~ — глобально opt-in; для
+   `description_required` без agent description и без generator вызов
+   отклоняется `description_required`.
+9. ~~**Поисковый provider для `web.search`**~~ — встроенного провайдера
+   по умолчанию нет; только явный `WebSearchProvider`; `web.fetch` не
+   зависит.
 
 ---
 
