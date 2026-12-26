@@ -1068,3 +1068,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   mypy 202.
 - Sync DNS in route handler; DNS pinning still absent; data/blob/about blocked;
   session closes after violation.
+
+
+## Runtime shell sandbox config
+
+- `hellen-runtime` `8affd64`: HELLEN_SHELL_SANDBOX/ROOT, CLI/args;
+  BwrapSandbox probe fail-closed; shell.exec registration/capabilities;
+  metadata; tests 92 passed, mypy 50.
+- Sync probe at start; shell_root not validated until call; path exposed.
