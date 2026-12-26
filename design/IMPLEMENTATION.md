@@ -895,3 +895,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   risk/scope); web.search injectable WebSearchProvider, provider absent/error
   handling; tests. Not auto-registered; policy/approval configurable.
 - Provider choice/API key/ToS/rate limits/allowlist-first still product decisions.
+
+
+## UI description generator settings
+
+- `hellen-ui` `1ed1b86`: model settings panel description_model/max_chars/
+  timeout, configured state, cost warning, GET/PUT, defaults, 400/403; JS 20
+  tests, pytest 35.
+- Restart required; no client-side model format validation; static warning.
