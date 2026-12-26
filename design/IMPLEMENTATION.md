@@ -777,3 +777,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   params/composer; profile/model/context/agents sections preserved; headless
   Firefox checks 900/1280/1706; pytest 35, JS 16.
 - `hellen-runtime`: pin hellen-ui 0.3.1.
+
+
+## UI approvals queue
+
+- `hellen-ui` `dd82b22`: right-panel approvals queue/detail (list/select/
+  approve/deny reason, counters, SSE refresh, error mapping) + single-banner
+  fallback; JS 18 tests, pytest 35.
+- Queue only in agent mode; no pagination; race/dedup caveats; no DOM tests.
