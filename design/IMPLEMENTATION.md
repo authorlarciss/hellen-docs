@@ -1090,3 +1090,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `hellen-runtime` `4fb5629`: opt-in browser allowlist/allow_private; MCP
   servers JSON/file/env config, allowlist fail-closed, fake server registration,
   cleanup registry close on stop; metadata redaction; tests 100 passed, mypy 52.
+
+
+## build_runtime audit_sink
+
+- `hellen-harness` `fed6d44`: optional audit_sink in build_runtime;
+  plugin mode, fallback dispatchers, custom override preserved; tests
+  success/validation/policy/handler; mypy 204.
+- custom dispatcher/tool_loop not reconfigured; sink errors/durability owner.
