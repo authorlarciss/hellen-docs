@@ -1048,3 +1048,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   tests; mypy 202.
 - allowed_domains None permits all; no SSRF/private-network block; minimal API
   subset; screenshot PNG fixed; session state in-memory; not auto-registered.
+
+
+## Browser allowlist/SSRF hardening
+
+- `hellen-harness` `b8be103`: default allowlist deny-all, explicit wildcard
+  opt-in; SSRF/private IP checks/DNS/credentials; validate navigate/redirect/
+  click/type final URL; close session on policy rejection; allow_private tests
+  only; tests/mypy 202.
+- DNS rebinding/pinning not implemented; redirect request may occur before
+  post-check; sync DNS; default allowlist breaks old callers.
