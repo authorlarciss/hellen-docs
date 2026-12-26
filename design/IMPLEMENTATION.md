@@ -1265,3 +1265,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   HTTP/SSE; regenerate endpoints; tests 131 passed, mypy 61.
 - Branch-only context; regenerate no ToolLoop/inbox; metadata update still
   private helper.
+
+
+## Pin.owner archive + public participant updates
+
+- `hellen-harness` `2d6e6b0`: pin_owner/author/supersedes axes, append/get/list
+  pins owner-scoped supersedes, context shared+own private; public
+  update_participant status/metadata with redaction; tests; mypy 214.
+- Pin id global; metadata update replaces; legacy implicit user not updatable.
