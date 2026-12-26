@@ -1038,3 +1038,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   max_result_tokens default 4000/off; metadata ready/capabilities/config;
   tests truncation full archive; custom responder blob_store compatibility
   adjustment; 86 passed, mypy 49.
+
+
+## Browser direct Playwright adapter
+
+- `hellen-harness` `1ffb23c`: BrowserTool navigate/snapshot/click/type/
+  read_text/screenshot/close; owner/domain allowlist, approval, screenshot
+  BlobRef; lazy Playwright/fake driver; fail-closed browser_unavailable;
+  tests; mypy 202.
+- allowed_domains None permits all; no SSRF/private-network block; minimal API
+  subset; screenshot PNG fixed; session state in-memory; not auto-registered.
