@@ -850,3 +850,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   capabilities/ready; explicit error for missing model; tests 75 passed, mypy 46.
 - Generator mode delays message.tool_call until result; /history now steps per
   agent turn; model id in metadata.
+
+
+## Workspace tools P0
+
+- `hellen-harness` `4f44682`: workspace.list/glob/grep(regex)/edit
+  (read-before-write, atomic, stale version, approval) + existing read/write;
+  limits/truncation/VCS excludes; tests/ruff/mypy 175.
+- No apply_patch; grep regex only; read-before-write in-memory per tool
+  instance; write not atomic; no pagination; edit UTF-8 only.
