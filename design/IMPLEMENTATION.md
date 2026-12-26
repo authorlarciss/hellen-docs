@@ -795,3 +795,14 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   HTTP steps/turns include descriptions; tests.
 - description key removed from handler args; untrusted text (UI must escape);
   raw call description not separately archived; GET /turns steps N+1.
+
+
+## DSH v4 dialog import
+
+- `hellen-runtime` `ace635b`: dsh_import parser/stream reader (.zstd via
+  zstandard or system zstd, plain jsonl); DSH session/turns/tool steps into
+  ArchiveSessionStore; user/assistant text, tool results/errors, description
+  fallback; reasoning/injected skipped; deterministic idempotent session id
+  dsh-<source>; CLI import-dsh; fixture/tests; runtime 65 passed, mypy 43.
+- DSH format observed not contract; no incremental resume/partial recovery;
+  reasoning skipped; zstandard may be absent.
