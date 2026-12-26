@@ -1058,3 +1058,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   only; tests/mypy 202.
 - DNS rebinding/pinning not implemented; redirect request may occur before
   post-check; sync DNS; default allowlist breaks old callers.
+
+
+## Browser route guard
+
+- `hellen-harness` `231fb92`: BrowserRouteGuard + Playwright page.route for
+  all requests; allowlist/SSRF/DNS per request; fail-closed drivers without
+  route API; session close on denial; tests subresource/redirect/click/type;
+  mypy 202.
+- Sync DNS in route handler; DNS pinning still absent; data/blob/about blocked;
+  session closes after violation.
