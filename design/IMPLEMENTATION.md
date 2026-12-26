@@ -1108,3 +1108,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   tests 107 passed, mypy 54.
 - Sync fsync may block loop; input_redacted trusted; custom dispatcher/sink
   close caveats.
+
+
+## Range DynSummary
+
+- `hellen-harness` `aeb3fed`: range DynSummary with start/end turn/status/
+  supersedes, archive axes, write_summary range API, context assembly raw
+  fallback; tests; mypy 205.
+- HTTP/CLI legacy summary only; overlap validation linear; no multi-agent owner.
