@@ -1217,3 +1217,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `hellen-harness` `5e6887e`: range positions/validation in owner-visible
   history; interleaved private turns fixed; legacy full-history covers fallback;
   context by TurnId; tests; mypy 212.
+
+
+## UI participants roster/mentions
+
+- `hellen-ui` `6c468c1`: participants roster, sender/target identity,
+  @mention picker, participant_id/target_participant_id send fields, SSE
+  participant events, legacy fallback; JS 27 tests, pytest 36.
+- Runtime send doesn't consume participant fields yet; inbox mention fallback
+  drops mention; no DOM tests.
