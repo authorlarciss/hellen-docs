@@ -785,3 +785,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   approve/deny reason, counters, SSE refresh, error mapping) + single-banner
   fallback; JS 18 tests, pytest 35.
 - Queue only in agent mode; no pagination; race/dedup caveats; no DOM tests.
+
+
+## ToolCall/ToolStep descriptions
+
+- `hellen-harness` `d5e0f47`: ToolCall.description, ToolStep.description +
+  DescriptionSource; extraction/normalization from arguments; ToolLoop fallback;
+  HTTP complete/stream description; archive axes step_description(_source);
+  HTTP steps/turns include descriptions; tests.
+- description key removed from handler args; untrusted text (UI must escape);
+  raw call description not separately archived; GET /turns steps N+1.
