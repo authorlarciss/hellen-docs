@@ -868,3 +868,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   approval/scope/confinement, diff output; tests.
 - No multi-file transaction; in-memory observation; strict hunk uniqueness;
   no binary/EOF markers; write unchanged.
+
+
+## Tool schema validation and timeout
+
+- `hellen-harness` `277ba12`: subset JSON Schema preflight in ToolDispatcher
+  (required/type/enum/limits/pattern/items/additionalProperties) before
+  policy/scopes/approval; audit invalid; ToolSpec.timeout_s via wait_for/to_thread;
+  tests.
+- Unknown/advanced JSON Schema keywords ignored; sync timeout leaves thread
+  running; integer strict; timeout not retried.
