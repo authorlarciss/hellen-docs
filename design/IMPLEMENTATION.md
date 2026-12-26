@@ -806,3 +806,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   dsh-<source>; CLI import-dsh; fixture/tests; runtime 65 passed, mypy 43.
 - DSH format observed not contract; no incremental resume/partial recovery;
   reasoning skipped; zstandard may be absent.
+
+
+## UI step descriptions
+
+- `hellen-ui` `d52b8d9`: tool steps/streaming show `tool: <description>` +
+  source badge agent/tool/generator/none, tool name secondary, args/output
+  details, escaping/truncation, image previews; JS 20 tests, pytest 35.
+- Runtime/harness not yet serializing description/source; UI fallback name/none.
