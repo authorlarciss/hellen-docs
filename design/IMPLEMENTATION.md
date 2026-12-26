@@ -1226,3 +1226,14 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   participant events, legacy fallback; JS 27 tests, pytest 36.
 - Runtime send doesn't consume participant fields yet; inbox mention fallback
   drops mention; no DOM tests.
+
+
+## Participant-selected agent runs
+
+- `hellen-runtime` `f327fc1`: POST/stream participant_id/target alias;
+  validation disabled/non-agent/unknown; user/agent turn sender/target/exchange;
+  participant-scoped context/role/profile; stream errors; tests 127 passed,
+  mypy 61.
+- Uses private harness services; profile_key only role fallback; context full
+  owner-visible history; dyn/pins owner visibility needs harness support;
+  inbox participant fields not covered.
