@@ -912,3 +912,10 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   visibility in ToolDispatcher; apply_patch partial status; tests.
 - status/error_code not yet archive-step axes; exceptions still raised;
   multi-file apply_patch not transactional.
+
+
+## Step status/error_code persistence
+
+- `hellen-harness` `f1c9ff2`: archive axes step_status/step_error_code; ToolStep
+  derived status/error_code; sync/stream/HTTP step payloads; legacy default
+  OK/None; tests/reopen. Runtime/UI not yet wired.
