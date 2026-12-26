@@ -1133,3 +1133,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   SessionService/AgentRuntime append_user_input; HTTP minimal; tests; mypy 207.
 - Runtime inbox/UI/multi-agent owner not yet; runtime serialization needs
   union handling.
+
+
+## Runtime mixed steps/user-input serialization
+
+- `hellen-runtime` `fa9ed81`: polymorphic step payloads; /steps,/history,/line,
+  ChatResult, endpoints append/list user_input; mixed ordering; legacy tool;
+  tests 110 passed, mypy 55.
+- No inbox/queue or SSE user_input event; attachments not blob-verified; tool_steps
+  remains tool-only.
