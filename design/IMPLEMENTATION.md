@@ -935,3 +935,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   normalized partially (error.code/name fallback handler_error); legacy defaults;
   Runtime tool_dispatcher pass-through; tests 82 passed, mypy 48.
 - DSH error_code not normalized to harness taxonomy; tool_call unknown until result.
+
+
+## Audit redacted input
+
+- `hellen-harness` `bf3d6d7`: shared redaction helper; ToolAuditEvent
+  input_redacted/preview bounded JSON; dispatcher fills all audit events;
+  input_hash unchanged; tests; mypy 186.
+- Raw preview includes reserved description; redaction heuristic; truncated
+  wrapper; fixed 512/120 limits.
