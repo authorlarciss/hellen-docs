@@ -1116,3 +1116,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   supersedes, archive axes, write_summary range API, context assembly raw
   fallback; tests; mypy 205.
 - HTTP/CLI legacy summary only; overlap validation linear; no multi-agent owner.
+
+
+## Turn lifecycle/status
+
+- `hellen-harness` `9552701`: TurnStatus/FinishReason/error_code; empty text
+  for non-complete; archive axes/legacy defaults; context/summarizer metadata;
+  non-complete raw fallback; tests; mypy 206.
+- Agent turn frame_id still required; archive text facet omitted if empty.
