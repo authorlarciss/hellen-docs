@@ -926,3 +926,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `hellen-ui` `762d097`: tool status badge ok/partial/unknown/error,
   error_code detail, streaming/history fallback; JS 21 tests, pytest 35.
 - Runtime not yet serializing status/error_code; UI legacy fallback.
+
+
+## Runtime step status/error_code
+
+- `hellen-runtime` `c60954d`: /steps, /history, /line, ChatResult, SSE
+  tool_call/tool_result expose status/error_code (top + nested); DSH errors
+  normalized partially (error.code/name fallback handler_error); legacy defaults;
+  Runtime tool_dispatcher pass-through; tests 82 passed, mypy 48.
+- DSH error_code not normalized to harness taxonomy; tool_call unknown until result.
