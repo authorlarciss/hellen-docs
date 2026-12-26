@@ -1210,3 +1210,10 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   123 passed, mypy 58.
 - Metadata update uses private harness helpers; participant create not atomic;
   disabled not enforced yet.
+
+
+## Owner-aware range dyn/coverage
+
+- `hellen-harness` `5e6887e`: range positions/validation in owner-visible
+  history; interleaved private turns fixed; legacy full-history covers fallback;
+  context by TurnId; tests; mypy 212.
