@@ -1002,3 +1002,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - bwrap only mount/pid/ipc/uts/net namespaces; no Landlock/seccomp/rlimits;
   host root ro-bind still readable; namespace init failure may look nonzero
   exit not sandbox_unavailable.
+
+
+## Tool grants/escalation limits
+
+- `hellen-harness` `a6e6848`: ToolGrant/GrantStore read-only turn/session
+  grants, revoke/expiry/audit; dispatcher grant bypass/record; deny-cache;
+  EscalationPolicy caps 1/call-turn,3/session; escalation_limit; tests.
+- Grants/deny-cache in-memory; grant audit separate from call audit;
+  escalation detection heuristic; no sandbox-mode API; runtime/UI not wired.
