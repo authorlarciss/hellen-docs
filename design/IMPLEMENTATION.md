@@ -859,3 +859,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   limits/truncation/VCS excludes; tests/ruff/mypy 175.
 - No apply_patch; grep regex only; read-before-write in-memory per tool
   instance; write not atomic; no pagination; edit UTF-8 only.
+
+
+## workspace.apply_patch
+
+- `hellen-harness` `3dc0527`: Codex/DSH apply_patch Add/Update/Delete/Move,
+  hunks, preflight validation, read-before-write/version, atomic writes,
+  approval/scope/confinement, diff output; tests.
+- No multi-file transaction; in-memory observation; strict hunk uniqueness;
+  no binary/EOF markers; write unchanged.
