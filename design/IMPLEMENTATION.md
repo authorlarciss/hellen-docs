@@ -1413,3 +1413,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   spawn; cleanup/reopen; tests 149 passed, mypy 70.
 - Scope lsp.read required; one server; paths in metadata; command repr may
   contain secrets.
+
+
+## Background shell jobs
+
+- `hellen-harness` `f9aa82d`: JobManager/ShellJob/status; shell.job_start/
+  status/output/kill/list; Bwrap run_stream/process-group kill; owner/session
+  isolation; bounded output/TTL/cleanup; registry/build_runtime auto register;
+  fake+real bwrap tests; mypy 228.
+- In-memory jobs; streaming only default Bwrap; all job tools approval/scope;
+  no PTY/stdin.
