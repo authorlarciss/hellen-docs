@@ -150,3 +150,18 @@ hellen-desk      c9a1c6f release: desk 0.3.0
 Финальный прогон: Python all passed, UI JS 36/36, desk smoke ok (capabilities=17).
 
 Осталось: desktop P2 providers, DNS pinning/TOCTOU, shell Landlock/seccomp/rlimits/sandbox modes/PTY, MCP HTTP2/proxy/CA/SSE server requests, multi-agent parallel leases/private memory, UI SSE/pagination/DOM tests, release/AppImage.
+
+
+## Дополнительно после финального прогона
+
+- MCP: OAuth token provider, TLS ca_bundle/tls_verify, HTTP proxy;
+- Browser: async DNS validation (DNS pinning residual);
+- Workspace: shared observation store, write atomicity/symlink guards;
+- Tool contract: output_schema, idempotency cache, annotations/parallel_safe,
+  max_result_bytes, spill artifacts + runtime blob sink, audit fail-closed;
+- web.fetch runtime config + allowlist-first policy;
+- runtime shell jobs HTTP API + UI, blob stats/GC API, compaction SSE event;
+- desktop tool family foundation + optional runtime backend (real OS providers
+  still pending);
+- tool_max_result_tokens persisted + UI; auto DynSummary persisted + UI;
+- Turn lifecycle runtime/UI; MCP resources/prompts; LSP config.
