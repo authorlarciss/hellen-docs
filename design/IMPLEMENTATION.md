@@ -1548,3 +1548,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `hellen-ui` `5078de1`: turn status/finish_reason/error_code badges in
   history/streaming, empty non-complete placeholder; JS 35 tests, pytest 38.
 - Runtime turn payload not yet serialized lifecycle (fallback complete); no DOM.
+
+
+## Runtime Turn lifecycle serialization
+
+- `hellen-runtime` `4384db2`: _turn_payload status/finish_reason/error_code
+  across messages/history/line/ChatResult/SSE/edit/regenerate; legacy defaults;
+  tests partial/interrupted/failed/reopen; pytest 168, mypy 79.
+- error_code not redacted; message.start generally complete.
