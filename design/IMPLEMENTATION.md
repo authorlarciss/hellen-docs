@@ -1370,3 +1370,10 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `hellen-ui` `9a4a591`: compactions API client, right-panel list/form,
   owner/status/sealed/coverage/tip/hash/time; JS 31 tests, pytest 37.
 - No SSE updates/pagination; heuristic prefix parser; no DOM tests.
+
+
+## Strict owner validation writes
+
+- `hellen-runtime` `1992617`: summary/compaction POST owner requires active
+  agent; user/disabled 400, unknown 404, shared ok; reads remain soft; tests
+  144 passed, mypy 66.
