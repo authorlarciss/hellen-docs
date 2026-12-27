@@ -1776,3 +1776,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   tests HTTPS OAuth/invalid CA 185 passed, mypy 87.
 - CA checked at start/TLS; duplicate warnings; tls_verify=false downgrade;
   path exposed; relative alias conflict possible.
+
+
+## MCP HTTP proxy support
+
+- `hellen-harness` `1282132`: McpServerConfig proxy_url aliases/validation/
+  safe repr/secrets; HTTP absolute proxy, HTTPS CONNECT+TLS, proxy auth,
+  redirects, timeout/redaction; fake proxy tests; mypy 247.
+- Plain HTTP proxy sees target headers; HTTPS proxy config limited; OAuth token
+  endpoint not proxied; no connection reuse/HTTP2.
