@@ -1525,3 +1525,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   unshare-user/disable-userns fallback; help/probe detection; fail-closed
   warnings; real bwrap smoke; tests; mypy 234.
 - Fallback without disable-userns/cap-drop possible with warnings.
+
+
+## Runtime shell jobs HTTP API
+
+- `hellen-runtime` `73cf4b1`: session-scoped shell-jobs list/get/output/kill;
+  owner/session isolation; sessions.read/write scopes; capabilities/metadata;
+  tests 167 passed, mypy 78.
+- Owner filter not per-principal auth; in-memory jobs/reopen lost; output
+  slices chars; command exposed.
