@@ -1707,3 +1707,10 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   capabilities; spill_failed fallback; tests 176 passed, mypy 83.
 - Tiny token budgets may fail spill_ref; orphan blobs; private store no ACL;
   full archive output remains.
+
+
+## UI tool max result tokens
+
+- `hellen-ui` `d8d2581`: model panel tool_max_result_tokens 4000/off/null,
+  state/fallback old runtime; JS 36 tests, pytest 38.
+- Runtime persistence pending; no DOM tests.
