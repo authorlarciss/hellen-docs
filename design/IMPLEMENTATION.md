@@ -1282,3 +1282,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   passed, mypy 61.
 - Requires harness 2d6e6b0+; participant_store param removed; legacy archive
   metadata not re-redacted on read.
+
+
+## agent.invoke tool
+
+- `hellen-harness` `7a2b058`: ParticipantInvocation/Invoker DTO/protocol;
+  agent.invoke ToolSpec/validation/result normalization/approval scope/dedupe;
+  build_runtime participant_invoker; tests; mypy 217.
+- Invoker resolution runtime still absent; default approval required.
