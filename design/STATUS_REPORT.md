@@ -174,3 +174,10 @@ hellen-desk      c9a1c6f release: desk 0.3.0
 - Desktop: tool family + runtime backend + Linux/X11 backend (real input smoke opt-in only);
 - shell.job HTTP API + UI, blob stats/GC API, compaction SSE;
 - full pytest: all passed (1 opt-in X11 smoke skipped); UI JS 36/36; desk smoke ok.
+
+
+## Release 0.4.0
+
+- UI 0.4.0; desk 0.4.0; fresh sidecar UI 0.4.0;
+- AppImage `Hellen-0.4.0.AppImage` sha256 `647c2228108f861daa0be3b65be7dcd2bad42e422b02967810000d1aec15b845`;
+- desk smoke capabilities=30.
