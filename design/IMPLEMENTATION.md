@@ -1672,3 +1672,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   sync/async sink; metadata/properties/tests; mypy 237.
 - Extra preflight ALLOWED event; final sink failure after side effect can't
   rollback; audit_sink=None legacy.
+
+
+## Tool output_schema validation
+
+- `hellen-harness` `7b5eda8`: ToolSpec/ToolManifest output_schema; subset
+  validator root label output; dispatcher invalid_output status UNKNOWN/audit;
+  tests; mypy 238.
+- Only successful handler result validated; unsupported JSON Schema keywords
+  ignored; side effects may have occurred on invalid output.
