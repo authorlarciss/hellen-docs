@@ -1811,3 +1811,10 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `hellen-ui` `d317d9e`: subscribe session.compaction.created, optimistic
   upsert/debounced reload, aliases/fallback; JS 36 tests, pytest 38.
 - Runtime event pending; no DOM tests.
+
+
+## Compaction created SSE event
+
+- `hellen-runtime` `8cd94c6`: session.compaction.created after successful POST;
+  safe payload no text/secrets; tests event/owner/error/reopen 189 passed,
+  mypy 90.
