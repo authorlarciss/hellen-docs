@@ -1663,3 +1663,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   guards; edit/apply_patch same store; tests; mypy 236.
 - Public manifest specs not extended; symlink post-replace error can't rollback;
   binary delete/move allowed; ACL/xattrs not preserved.
+
+
+## Audit fail-closed/best-effort policy
+
+- `hellen-harness` `f5f7ee4`: dangerous preflight audit before policy/approval/
+  handler; sink failure audit_unavailable; read best-effort audit_degraded;
+  sync/async sink; metadata/properties/tests; mypy 237.
+- Extra preflight ALLOWED event; final sink failure after side effect can't
+  rollback; audit_sink=None legacy.
