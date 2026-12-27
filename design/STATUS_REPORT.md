@@ -165,3 +165,12 @@ hellen-desk      c9a1c6f release: desk 0.3.0
   still pending);
 - tool_max_result_tokens persisted + UI; auto DynSummary persisted + UI;
 - Turn lifecycle runtime/UI; MCP resources/prompts; LSP config.
+
+
+## Последнее обновление
+
+- MCP: OAuth, TLS/custom CA, HTTP proxy, resources/prompts;
+- Browser: async DNS validation;
+- Desktop: tool family + runtime backend + Linux/X11 backend (real input smoke opt-in only);
+- shell.job HTTP API + UI, blob stats/GC API, compaction SSE;
+- full pytest: all passed (1 opt-in X11 smoke skipped); UI JS 36/36; desk smoke ok.
