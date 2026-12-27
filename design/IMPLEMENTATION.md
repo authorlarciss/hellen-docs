@@ -1325,3 +1325,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   cross-owner overlap raw fallback; tests; mypy 218.
 - Separate CompactionCheckpoint store/DTO absent; RangeSummary owner contiguity
   not strict; runtime/UI not wired.
+
+
+## Edit/regenerate through ToolLoop
+
+- `hellen-harness` `dc03214`: edit/regenerate use ToolLoop when configured;
+  request/profile/tools/participant context, input_source/injected steps,
+  mixed archive steps, usage/tool_loop results; legacy responder fallback;
+  approval_id additive; tests; mypy 219.
+- ChatResult.tool_steps tool-only; no per-call tool_loop override; edit no
+  participant selection.
