@@ -1502,3 +1502,9 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   mypy 76.
 - blobs.write allows real GC; explicit dry_run=false dangerous; no cross-process
   GC lock; legacy stores no-op; no UI.
+
+
+## Full test sweep
+
+- Python pytest: alphabet, axis, storage, agora, harness, runtime, ui — all passed.
+- UI JS: 31/31; desk smoke ok: capabilities=17.
