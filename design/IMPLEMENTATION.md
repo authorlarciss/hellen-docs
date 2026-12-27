@@ -1517,3 +1517,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   approval/scope; fake server tests; mypy 233.
 - Content tools only when capabilities; base64 blob not decoded; content not
   secret-redacted; no auto prompt injection.
+
+
+## Bwrap hardening
+
+- `hellen-harness` `650ab90`: home/root tmpfs + workspace re-bind; cap-drop;
+  unshare-user/disable-userns fallback; help/probe detection; fail-closed
+  warnings; real bwrap smoke; tests; mypy 234.
+- Fallback without disable-userns/cap-drop possible with warnings.
