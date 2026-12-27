@@ -195,3 +195,10 @@ hellen-desk      c9a1c6f release: desk 0.3.0
 - AppImage `Hellen-0.4.2.AppImage` sha256 `9f3a8e5fce1d0c888e58ab6c43670e55fdfbfd203bc78e6d8ff8410bfc896a07`;
 - sidecar `694f97bbc4baedd8dca3d26717cb25083a1a37cf17c40d05e2e15ad999435534`;
 - X11 screenshot ffmpeg fallback; smoke capabilities=30.
+
+
+## Release 0.4.3
+
+- AppImage `Hellen-0.4.3.AppImage` sha256 `717a84c38a178d30a9255fe04db9ae4c064331f68308bd0608beb9b4620e99e6`;
+- sidecar `d810c2b10ca37f1e11b53fb7a98971da341a228ef1075cbd48233baca04773c3`;
+- shell modes/read-only/workspace-write/danger opt-in/rlimits; smoke capabilities=30.
