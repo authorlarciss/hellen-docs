@@ -1804,3 +1804,10 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   mypy 250.
 - No real OS backend yet; allowlist None permissive; screenshot approval;
   untrusted window data.
+
+
+## UI compactions SSE
+
+- `hellen-ui` `d317d9e`: subscribe session.compaction.created, optimistic
+  upsert/debounced reload, aliases/fallback; JS 36 tests, pytest 38.
+- Runtime event pending; no DOM tests.
