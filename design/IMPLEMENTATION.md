@@ -1508,3 +1508,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 
 - Python pytest: alphabet, axis, storage, agora, harness, runtime, ui — all passed.
 - UI JS: 31/31; desk smoke ok: capabilities=17.
+
+
+## MCP resources/prompts
+
+- `hellen-harness` `fd367b5`: DTOs/content tools resource-read/prompt-get for
+  stdio+http; pagination/validation/errors/timeouts; untrusted metadata;
+  approval/scope; fake server tests; mypy 233.
+- Content tools only when capabilities; base64 blob not decoded; content not
+  secret-redacted; no auto prompt injection.
