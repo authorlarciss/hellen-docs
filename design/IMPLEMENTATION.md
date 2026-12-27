@@ -1307,3 +1307,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   from→target/hop/status/error, links to turns/exchange, message badges;
   JS 29 tests, pytest 36.
 - No pagination; scroll resets possible; turn links limited to loaded line; no DOM tests.
+
+
+## Idempotent invocation recovery
+
+- `hellen-runtime` `5f545ec`: exchange_id=invocation_id; archive check before
+  target send; crash-after-send completed without duplicate; partial exchange
+  failed; metadata redaction; max_invocation_hops; tests 139 passed, mypy 63.
+- Partial exchange not retried; failed invocations no auto retry; exchange
+  prefix inv- instead of ex-; old raw JSON sanitized on next mutation.
