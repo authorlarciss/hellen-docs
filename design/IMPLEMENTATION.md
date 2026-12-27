@@ -1299,3 +1299,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   crash recovery; tests 136 passed, mypy 63.
 - agent.invoke registered approval=False in runtime; at-least-once crash can
   duplicate target run; scheduler polling 50ms; metadata not redacted.
+
+
+## UI agent invocations
+
+- `hellen-ui` `53ae0c5`: invocations API/SSE, right-panel section,
+  from→target/hop/status/error, links to turns/exchange, message badges;
+  JS 29 tests, pytest 36.
+- No pagination; scroll resets possible; turn links limited to loaded line; no DOM tests.
