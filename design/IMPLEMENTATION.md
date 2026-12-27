@@ -1645,3 +1645,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   blocked priority, malformed/scheme deny, base policy composition; build_runtime
   web_fetch_tool/allowed_hosts/blocked_hosts; tests; mypy 235.
 - Runtime config/registration not yet wired; SSRF stays in WebFetchTool.
+
+
+## Runtime web.fetch config
+
+- `hellen-runtime` `f31cacb`: HELLEN_WEB_ALLOWED_HOSTS/BLOCKED/MAX_BYTES/
+  TIMEOUT; WebFetchTool + policy wiring; allowlist-first; metadata/capabilities;
+  tests 173 passed, mypy 81.
+- Outside allowlist approval; SSRF private denied; wildcard suffix behavior;
+  scope web.read required; UI not wired.
