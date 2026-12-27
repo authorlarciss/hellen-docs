@@ -1534,3 +1534,10 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   tests 167 passed, mypy 78.
 - Owner filter not per-principal auth; in-memory jobs/reopen lost; output
   slices chars; command exposed.
+
+
+## UI shell jobs
+
+- `hellen-ui` `a660f4a`: shell jobs panel list/filter/owner/output/kill,
+  API client, fallback; JS 33 tests, pytest 38.
+- No SSE refresh; output pagination manual; no DOM tests.
