@@ -1468,3 +1468,10 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   inbox wake; outcomes/202/SSE/metadata; stop/reopen; tests 158 passed, mypy 74.
 - interruptible implies wake_on_input; seen ids in-memory; queued input not
   consumed; 50ms polling fallback.
+
+
+## UI dyn summary settings
+
+- `hellen-ui` `91a75a4`: model panel dyn summary model/max_chars/timeout,
+  configured state, token warning, fallback old runtime; JS 31 tests, pytest 37.
+- Runtime persistence pending; no DOM tests; empty values default.
