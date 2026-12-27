@@ -1404,3 +1404,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   workspace confinement; cancel/timeout/cleanup; registry/build_runtime;
   fake server tests; mypy 226.
 - stdio only; trusted language server; one explicit config; timeout keeps server.
+
+
+## Runtime LSP config
+
+- `hellen-runtime` `f6c4562`: HELLEN_LSP_CONFIG/CLI/Runtime lsp_server;
+  validation; LspQueryTool build_runtime; capabilities/safe metadata; lazy
+  spawn; cleanup/reopen; tests 149 passed, mypy 70.
+- Scope lsp.read required; one server; paths in metadata; command repr may
+  contain secrets.
