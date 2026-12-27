@@ -1460,3 +1460,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   repeated wait, cancellation/stop; public AgentRuntime wrappers; tests;
   mypy 232.
 - Runtime/UI not wired; wake only interrupts wait not subagent.
+
+
+## Runtime interruptible agent wait
+
+- `hellen-runtime` `2d130aa`: agents wait interruptible/wake_on_input; parent
+  inbox wake; outcomes/202/SSE/metadata; stop/reopen; tests 158 passed, mypy 74.
+- interruptible implies wake_on_input; seen ids in-memory; queued input not
+  consumed; 50ms polling fallback.
