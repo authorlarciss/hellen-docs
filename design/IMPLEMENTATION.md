@@ -1484,3 +1484,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   required; metadata redaction; tests 162 passed, mypy 75.
 - Requires restart; settings-only PUT on empty store rejected; "off" string
   treated disabled; missing persisted model ValueError at start.
+
+
+## Blob inventory/stats/GC
+
+- `hellen-storage` `9c0ef39`: BlobStats/BlobGcReport; additive
+  IBlobStore.list_refs/stats/gc; memory/file implementations; protected/dry_run;
+  atomic delete/tombstone; quota/reopen tests; pytest 66, mypy 91.
+- No GC roots/refcount; caller supplies protected; default legacy store empty;
+  corrupt blob fail-closed; no streaming.
