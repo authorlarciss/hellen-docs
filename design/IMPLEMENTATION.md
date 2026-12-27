@@ -1290,3 +1290,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   agent.invoke ToolSpec/validation/result normalization/approval scope/dedupe;
   build_runtime participant_invoker; tests; mypy 217.
 - Invoker resolution runtime still absent; default approval required.
+
+
+## Durable agent.invoke scheduler
+
+- `hellen-runtime` `8e83329`: InvocationStore/service; target/from validation,
+  loop/max hops; sequential scheduler after active run; active context; API/SSE;
+  crash recovery; tests 136 passed, mypy 63.
+- agent.invoke registered approval=False in runtime; at-least-once crash can
+  duplicate target run; scheduler polling 50ms; metadata not redacted.
