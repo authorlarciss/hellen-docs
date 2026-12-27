@@ -1681,3 +1681,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   tests; mypy 238.
 - Only successful handler result validated; unsupported JSON Schema keywords
   ignored; side effects may have occurred on invalid output.
+
+
+## Tool idempotency cache
+
+- `hellen-harness` `8ece058`: optional ToolIdempotencyCache TTL/LRU canonical
+  key tool+input+context; dispatcher lookup after policy/approval/quota; success
+  only; replay audit; default off; tests; mypy 239.
+- No in-flight coalescing; mutable output ref; lazy TTL; per-dispatcher memory;
+  runtime/UI not wired.
