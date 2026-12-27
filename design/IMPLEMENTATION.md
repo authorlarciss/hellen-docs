@@ -1785,3 +1785,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   redirects, timeout/redaction; fake proxy tests; mypy 247.
 - Plain HTTP proxy sees target headers; HTTPS proxy config limited; OAuth token
   endpoint not proxied; no connection reuse/HTTP2.
+
+
+## Runtime MCP proxy config
+
+- `hellen-runtime` `4c162e9`: mcp_servers proxy aliases/validation/stdio
+  conflict; metadata safe proxy_url/capability mcp.proxy; fake proxy tests
+  188 passed, mypy 89.
+- OAuth token endpoint direct; one alias only; path secrets visible; config
+  raw URL retains credentials.
