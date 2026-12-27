@@ -1837,3 +1837,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - Incident: earlier manual XTest motion triggered OS remote-control prompt;
   stopped; real smoke now requires HELLEN_DESKTOP_X11_REAL_SMOKE=1 and no
   input/capture; ImageMagick import screenshot currently fail-closed.
+
+
+## X11 screenshot ffmpeg fallback
+
+- `hellen-harness` `510af99`: import first then ffmpeg x11grab fallback;
+  screenshot_timeout_s; PNG validation/env DISPLAY; fail-closed; fake tests;
+  real smoke opt-in skipped; mypy 251.
+- ffmpeg fallback captures root display (not target window); no real capture in tests.
