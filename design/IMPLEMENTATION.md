@@ -1395,3 +1395,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   stdio/http lifecycle cleanup; tests 147 passed, mypy 68.
 - stdio metadata shape unchanged; path secrets visible; HTTPS server not tested;
   no allowlist list support.
+
+
+## lsp.query tool
+
+- `hellen-harness` `07be2f8`: stdio LSP client/config; lsp.query
+  definition/references/hover/diagnostics/workspace symbol; 1-based API;
+  workspace confinement; cancel/timeout/cleanup; registry/build_runtime;
+  fake server tests; mypy 226.
+- stdio only; trusted language server; one explicit config; timeout keeps server.
