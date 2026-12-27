@@ -1732,3 +1732,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   preserved; tests; mypy 243.
 - Bytes cap applies to output wrapper not full envelope; tiny limits degrade;
   annotations strict JSON-safe.
+
+
+## Browser async DNS validation
+
+- `hellen-harness` `d90419d`: async validate_browser_url/route guard via
+  loop.getaddrinfo/to_thread; sync API preserved; async route handler;
+  fail-closed DNS; no-blocking tests; mypy 244.
+- DNS pinning/TOCTOU residual documented; sync default resolver still blocking
+  in sync API; browser connection resolves DNS separately.
