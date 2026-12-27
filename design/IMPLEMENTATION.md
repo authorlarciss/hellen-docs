@@ -1855,3 +1855,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   fail-closed; tests; mypy 252.
 - Danger bypasses bwrap with explicit allow; prlimit required inside sandbox;
   Landlock/seccomp still absent.
+
+
+## Runtime shell modes/rlimits
+
+- `hellen-runtime` `49ec4dc`: HELLEN_SHELL_MODE/ALLOW_DANGER/RLIMITS
+  validation/precedence; build_runtime controls only sandbox on; metadata/
+  capabilities; danger denied default; tests 199 passed, mypy 92.
+- Danger config allowed until probe/tool; partial rlimits mapping resets other
+  limits; metadata additive; no UI.
