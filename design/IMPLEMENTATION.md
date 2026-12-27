@@ -1363,3 +1363,10 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   tests 144 passed, mypy 66.
 - Owner not active/kind validated; GET all owners default; prefix optional
   full line; POST 201; no UI.
+
+
+## UI compaction checkpoints
+
+- `hellen-ui` `9a4a591`: compactions API client, right-panel list/form,
+  owner/status/sealed/coverage/tip/hash/time; JS 31 tests, pytest 37.
+- No SSE updates/pagination; heuristic prefix parser; no DOM tests.
