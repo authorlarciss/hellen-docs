@@ -188,3 +188,10 @@ hellen-desk      c9a1c6f release: desk 0.3.0
 - Исправлен запуск на существующем data_dir: additive evolution strict categorical axis values (step_kind user_input) в hellen-agora `13fedb5`;
 - desk 0.4.1, AppImage `Hellen-0.4.1.AppImage`;
 - smoke capabilities=30; old data copy successfully мигрировал и runtime стартовал.
+
+
+## Release 0.4.2
+
+- AppImage `Hellen-0.4.2.AppImage` sha256 `9f3a8e5fce1d0c888e58ab6c43670e55fdfbfd203bc78e6d8ff8410bfc896a07`;
+- sidecar `694f97bbc4baedd8dca3d26717cb25083a1a37cf17c40d05e2e15ad999435534`;
+- X11 screenshot ffmpeg fallback; smoke capabilities=30.
