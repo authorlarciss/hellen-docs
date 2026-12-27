@@ -1690,3 +1690,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   only; replay audit; default off; tests; mypy 239.
 - No in-flight coalescing; mutable output ref; lazy TTL; per-dispatcher memory;
   runtime/UI not wired.
+
+
+## Tool result spill artifacts
+
+- `hellen-harness` `d1c459c`: ToolLoop spill_sink/provider for truncated
+  results; spill_ref/spill in model copy; spill_failed fallback; full step
+  preserved; sync/stream tests; mypy 240.
+- Sync sink inline; runtime blob wiring not done; spill only model copy.
