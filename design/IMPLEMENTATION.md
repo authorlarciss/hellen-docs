@@ -1451,3 +1451,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   passed, mypy 73.
 - on fallback Echo; raw prompt includes tool args/output; model settings
   model.json not extended; sync-only provider via custom generator.
+
+
+## Interruptible subagent wait
+
+- `hellen-harness` `97390d4`: AgentWaitOutcome/Result; wait_interruptible with
+  wake_event/input_event, timeout/completed/interrupted, subagent continues,
+  repeated wait, cancellation/stop; public AgentRuntime wrappers; tests;
+  mypy 232.
+- Runtime/UI not wired; wake only interrupts wait not subagent.
