@@ -1741,3 +1741,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   fail-closed DNS; no-blocking tests; mypy 244.
 - DNS pinning/TOCTOU residual documented; sync default resolver still blocking
   in sync API; browser connection resolves DNS separately.
+
+
+## MCP OAuth token support
+
+- `hellen-harness` `0ea70d2`: McpOAuthConfig/OAuthTokenProvider
+  client_credentials/refresh_token; token cache/lock/expiry; 401 refresh retry;
+  secure repr/redaction; fake OAuth server tests; mypy 245.
+- No auth-code/PKCE/device; client creds sent both Basic+form; runtime config not
+  wired; cross-origin auth removed.
