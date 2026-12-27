@@ -1714,3 +1714,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `hellen-ui` `d8d2581`: model panel tool_max_result_tokens 4000/off/null,
   state/fallback old runtime; JS 36 tests, pytest 38.
 - Runtime persistence pending; no DOM tests.
+
+
+## Runtime tool max result settings
+
+- `hellen-runtime` `db534eb`: model.json tool_max_result_tokens default 4000;
+  API partial/clear/standalone PUT; priority args>env>file; restart required;
+  spill off when null; tests 179 passed, mypy 84.
+- API numeric strings rejected; env empty unset; off disables spill; invalid
+  model.json start error; UI wired.
