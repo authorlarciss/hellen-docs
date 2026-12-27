@@ -124,3 +124,29 @@ hellen-desk      c9a1c6f release: desk 0.3.0
 - UI: SSE для всех панелей, pagination, DOM/E2E.
 - Desktop P2: Linux portals/AT-SPI, macOS/Windows providers, release/AppImage
   с актуальным UI.
+
+
+## Обновление после финализации
+
+Добавлено после первой версии отчёта:
+
+- workspace observation store + atomic write/symlink guards;
+- audit fail-closed для опасных tools / best-effort read;
+- output_schema validation и idempotency cache;
+- spill artifacts (ToolLoop + runtime blob sink);
+- ToolSpec annotations/parallel_safe/max_result_bytes;
+- web.fetch runtime config + allowlist-first WebFetchPolicy;
+- browser async DNS validation (DNS pinning residual);
+- shell bwrap hardening (home masking/cap-drop/userns);
+- runtime shell jobs HTTP API + UI shell jobs panel;
+- blob stats/GC API;
+- runtime Turn lifecycle serialization + UI;
+- MCP HTTP OAuth tokens + runtime config; MCP resources/prompts;
+- LSP query + runtime config;
+- runtime model-backed auto DynSummary + persistent settings + UI;
+- persistent tool_max_result_tokens + UI;
+- ADR-0005..0011 synced with code status.
+
+Финальный прогон: Python all passed, UI JS 36/36, desk smoke ok (capabilities=17).
+
+Осталось: desktop P2 providers, DNS pinning/TOCTOU, shell Landlock/seccomp/rlimits/sandbox modes/PTY, MCP HTTP2/proxy/CA/SSE server requests, multi-agent parallel leases/private memory, UI SSE/pagination/DOM tests, release/AppImage.
