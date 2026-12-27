@@ -1698,3 +1698,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   results; spill_ref/spill in model copy; spill_failed fallback; full step
   preserved; sync/stream tests; mypy 240.
 - Sync sink inline; runtime blob wiring not done; spill only model copy.
+
+
+## Runtime spill sink
+
+- `hellen-runtime` `259b149`: RuntimeSpillSink over blob_store application/json;
+  spill_ref in truncated model copy; disabled off/no blob store; metadata/
+  capabilities; spill_failed fallback; tests 176 passed, mypy 83.
+- Tiny token budgets may fail spill_ref; orphan blobs; private store no ACL;
+  full archive output remains.
