@@ -1767,3 +1767,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   SSL context/OAuth token endpoint; explicit insecure warning; metadata/repr;
   tests TLS/OAuth; mypy 246.
 - No proxy/HTTP2; CA path visible; tls_verify=false insecure opt-in.
+
+
+## Runtime MCP TLS config
+
+- `hellen-runtime` `6ec61fc`: mcp_servers ca_bundle/tls_verify aliases;
+  validation/stdio conflict; metadata/capabilities mcp.tls; warning insecure;
+  tests HTTPS OAuth/invalid CA 185 passed, mypy 87.
+- CA checked at start/TLS; duplicate warnings; tls_verify=false downgrade;
+  path exposed; relative alias conflict possible.
