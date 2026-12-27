@@ -1377,3 +1377,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `hellen-runtime` `1992617`: summary/compaction POST owner requires active
   agent; user/disabled 400, unknown 404, shared ok; reads remain soft; tests
   144 passed, mypy 66.
+
+
+## MCP HTTP transport
+
+- `hellen-harness` `8ce275b`: McpServerConfig HTTP/headers/bearer/redirects;
+  stdlib async McpHttpClient JSON/SSE/chunked/session/cancel/close; adapter
+  mixed stdio+http; secret redaction; fake server tests; mypy 223.
+- No OAuth; minimal HTTP/1.1 no HTTP2/proxy/custom CA; server-initiated
+  requests in SSE not supported.
