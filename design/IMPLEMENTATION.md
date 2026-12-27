@@ -1654,3 +1654,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   tests 173 passed, mypy 81.
 - Outside allowlist approval; SSRF private denied; wildcard suffix behavior;
   scope web.read required; UI not wired.
+
+
+## Shared workspace observation/write hardening
+
+- `hellen-harness` `f201226`: WorkspaceObservationStore shared; read/stat
+  observe; write existing requires version/atomic mode; new file create; symlink
+  guards; edit/apply_patch same store; tests; mypy 236.
+- Public manifest specs not extended; symlink post-replace error can't rollback;
+  binary delete/move allowed; ACL/xattrs not preserved.
