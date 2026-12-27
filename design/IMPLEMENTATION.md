@@ -1475,3 +1475,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `hellen-ui` `91a75a4`: model panel dyn summary model/max_chars/timeout,
   configured state, token warning, fallback old runtime; JS 31 tests, pytest 37.
 - Runtime persistence pending; no DOM tests; empty values default.
+
+
+## Runtime persist dyn summary settings
+
+- `hellen-runtime` `50696b0`: model.json/API dyn_summary_model/max_chars/
+  timeout/configured; partial PUT/clear; priority args>env>file; restart
+  required; metadata redaction; tests 162 passed, mypy 75.
+- Requires restart; settings-only PUT on empty store rejected; "off" string
+  treated disabled; missing persisted model ValueError at start.
