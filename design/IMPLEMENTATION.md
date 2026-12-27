@@ -1386,3 +1386,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   mixed stdio+http; secret redaction; fake server tests; mypy 223.
 - No OAuth; minimal HTTP/1.1 no HTTP2/proxy/custom CA; server-initiated
   requests in SSE not supported.
+
+
+## Runtime MCP HTTP config
+
+- `hellen-runtime` `a0c479d`: mcp_servers transport/url/headers/bearer/
+  max_redirects validation; safe metadata; allowlist fail-closed; mixed
+  stdio/http lifecycle cleanup; tests 147 passed, mypy 68.
+- stdio metadata shape unchanged; path secrets visible; HTTPS server not tested;
+  no allowlist list support.
