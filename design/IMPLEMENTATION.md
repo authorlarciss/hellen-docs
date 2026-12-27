@@ -1759,3 +1759,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   server tests 183 passed, mypy 86.
 - Tokens in-memory; path secrets in token_url remain; discovery fails on bad
   token; runtime alias strictness.
+
+
+## MCP HTTP TLS config
+
+- `hellen-harness` `c1295b6`: McpServerConfig ca_bundle/tls_verify; HTTPS
+  SSL context/OAuth token endpoint; explicit insecure warning; metadata/repr;
+  tests TLS/OAuth; mypy 246.
+- No proxy/HTTP2; CA path visible; tls_verify=false insecure opt-in.
