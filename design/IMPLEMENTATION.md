@@ -1750,3 +1750,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   secure repr/redaction; fake OAuth server tests; mypy 245.
 - No auth-code/PKCE/device; client creds sent both Basic+form; runtime config not
   wired; cross-origin auth removed.
+
+
+## Runtime MCP OAuth config
+
+- `hellen-runtime` `2670f9e`: mcp_servers oauth aliases/validation;
+  McpOAuthConfig wiring; metadata/redaction/capability mcp.oauth; fake OAuth
+  server tests 183 passed, mypy 86.
+- Tokens in-memory; path secrets in token_url remain; discovery fails on bad
+  token; runtime alias strictness.
