@@ -1794,3 +1794,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   188 passed, mypy 89.
 - OAuth token endpoint direct; one alias only; path secrets visible; config
   raw URL retains credentials.
+
+
+## Desktop tool family first slice
+
+- `hellen-harness` `c8fb6ce`: DesktopBackend/Unavailable; desktop list/
+  screenshot/click/type/key; owner/session, allowlists, consent, approval,
+  timeout/abort, blob screenshots; build_runtime desktop_backend; tests;
+  mypy 250.
+- No real OS backend yet; allowlist None permissive; screenshot approval;
+  untrusted window data.
