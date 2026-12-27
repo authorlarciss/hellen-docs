@@ -1423,3 +1423,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   fake+real bwrap tests; mypy 228.
 - In-memory jobs; streaming only default Bwrap; all job tools approval/scope;
   no PTY/stdin.
+
+
+## Runtime shell jobs integration
+
+- `hellen-runtime` `1273ea9`: JobManager passed to build_runtime; shell.job_*
+  capabilities/tools/metadata; stop cleanup without closing sandbox; reopen;
+  tests 151 passed, mypy 71.
+- Jobs in-memory; custom registry metadata may differ; job output exposes
+  command/cwd; UI not wired.
