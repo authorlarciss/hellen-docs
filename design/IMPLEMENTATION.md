@@ -1541,3 +1541,10 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `hellen-ui` `a660f4a`: shell jobs panel list/filter/owner/output/kill,
   API client, fallback; JS 33 tests, pytest 38.
 - No SSE refresh; output pagination manual; no DOM tests.
+
+
+## UI Turn lifecycle
+
+- `hellen-ui` `5078de1`: turn status/finish_reason/error_code badges in
+  history/streaming, empty non-complete placeholder; JS 35 tests, pytest 38.
+- Runtime turn payload not yet serialized lifecycle (fallback complete); no DOM.
