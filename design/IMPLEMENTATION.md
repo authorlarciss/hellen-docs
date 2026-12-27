@@ -1354,3 +1354,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   mypy 221.
 - New checkpoints separate kind; no mutation/delete API for sealed; runtime/UI
   not wired.
+
+
+## Runtime compaction API
+
+- `hellen-runtime` `efabf60`: POST/GET compactions; prefix turn list/count;
+  owner/status/sealed/supersedes; validation/404/400; capabilities/reopen;
+  tests 144 passed, mypy 66.
+- Owner not active/kind validated; GET all owners default; prefix optional
+  full line; POST 201; no UI.
