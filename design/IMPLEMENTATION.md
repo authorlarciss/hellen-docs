@@ -1818,3 +1818,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `hellen-runtime` `8cd94c6`: session.compaction.created after successful POST;
   safe payload no text/secrets; tests event/owner/error/reopen 189 passed,
   mypy 90.
+
+
+## Desktop runtime wiring
+
+- `hellen-runtime` `e66a4c5`: optional desktop_backend -> build_runtime;
+  tools/capabilities/metadata/cleanup/reopen; default off; tests 192 passed,
+  mypy 91.
+- Partial protocol validation; backend name class; no env/UI config; desktop
+  sessions in-memory.
