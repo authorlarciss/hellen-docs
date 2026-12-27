@@ -1493,3 +1493,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   atomic delete/tombstone; quota/reopen tests; pytest 66, mypy 91.
 - No GC roots/refcount; caller supplies protected; default legacy store empty;
   corrupt blob fail-closed; no streaming.
+
+
+## Runtime blob stats/GC API
+
+- `hellen-runtime` `91f1649`: GET blobs/stats, POST blobs/gc dry_run default;
+  scopes blobs.read/write/admin; validation/report; metadata; tests 165 passed,
+  mypy 76.
+- blobs.write allows real GC; explicit dry_run=false dangerous; no cross-process
+  GC lock; legacy stores no-op; no UI.
