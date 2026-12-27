@@ -1637,3 +1637,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   across messages/history/line/ChatResult/SSE/edit/regenerate; legacy defaults;
   tests partial/interrupted/failed/reopen; pytest 168, mypy 79.
 - error_code not redacted; message.start generally complete.
+
+
+## WebFetchPolicy allowlist-first approval
+
+- `hellen-harness` `846a7d4`: WebFetchPolicy host allowlist/subdomain,
+  blocked priority, malformed/scheme deny, base policy composition; build_runtime
+  web_fetch_tool/allowed_hosts/blocked_hosts; tests; mypy 235.
+- Runtime config/registration not yet wired; SSRF stays in WebFetchTool.
