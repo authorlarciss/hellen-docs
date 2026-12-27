@@ -1344,3 +1344,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   inbox ack; tests 142 passed, mypy 65.
 - GET without owner all; owner not active/kind validated; no summary SSE;
   regenerate sync only.
+
+
+## CompactionCheckpoint
+
+- `hellen-harness` `d4e6b96`: DTO/status/owner/sealed/source_hash; repository
+  create/list/get legacy compaction summaries; context owner-scoped sealed
+  prefix replacement/raw fallback; SessionService/AgentRuntime API; tests;
+  mypy 221.
+- New checkpoints separate kind; no mutation/delete API for sealed; runtime/UI
+  not wired.
