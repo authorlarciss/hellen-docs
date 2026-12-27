@@ -1441,3 +1441,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   DynTurn source/usage axes; build_runtime dyn_generator; tests; mypy 231.
 - Inline under lease (adds latency); participant auto summary private;
   sync timeout thread continues; runtime model generator config not wired.
+
+
+## Runtime auto DynSummaryGenerator
+
+- `hellen-runtime` `d5fed6b`: model-backed DynSummaryGenerator; env/CLI/Runtime
+  HELLEN_DYN_SUMMARY_MODEL/MAX_CHARS/TIMEOUT; raw turn/steps prompt;
+  sync/async/stream provider; active/partial; metadata/redaction; tests 154
+  passed, mypy 73.
+- on fallback Echo; raw prompt includes tool args/output; model settings
+  model.json not extended; sync-only provider via custom generator.
