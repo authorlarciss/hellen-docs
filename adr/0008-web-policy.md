@@ -110,6 +110,38 @@ web.search»). Нужно зафиксировать политику `web.fetch
 - (−) Выбор поискового provider, его ключ, стоимость и ToS остаются
   открытым продуктовым решением; до него `web.search` недоступен.
 
+## Текущее состояние / что осталось (2026-12-26)
+
+Реализовано:
+
+- `WebFetchTool` (`hellen-harness c928bbe`): SSRF-проверка всех resolved IP
+  (private/loopback/link-local/metadata), проверка на каждом редиректе,
+  pinned IP для HTTPS, запрет credentials в URL, scheme/content-type/
+  max_bytes/timeout/max_redirects, HTML→text, `untrusted: True`;
+- `WebSearchTool`: injectable `WebSearchProvider`, нормализация источников,
+  таймаут/ошибки, отсутствие provider → явная ошибка;
+- опциональный `web_search_provider` в `build_runtime` (только search);
+  `web.fetch` в `build_runtime`/runtime не регистрируется.
+
+Осталось реально:
+
+- **`web.fetch` не подключён к `build_runtime`/runtime**: нет runtime
+  конфига/регистрации, только ручной registry; `web.search` — только
+  injectable provider, runtime/UI-конфига нет;
+- **allowlist-first approval не реализован**: `requires_approval=False` в
+  манифесте, `allowed_hosts`/`blocked_hosts` статические; нет динамического
+  policy по хосту, approval/grant на хост и редирект-на-новый-хост;
+  `allowed_schemes` по умолчанию включает `http` и `https` (в ADR `https`
+  default), порт-allowlist отсутствует (только валидный порт);
+- нет явного model-facing untrusted-маркера (только поле `untrusted: true`)
+  и рендера пометки в ToolLoop/UI;
+- token-aware truncation для web не выделен: есть байтовый cap и общий
+  ToolLoop-просмотр, но нет `spill_ref`/artifact и web-специфичного бюджета;
+- поисковый provider не выбран и не настроен в runtime/UI; выбор
+  API/ключа/ToS/стоимости/приватности остаётся отдельным решением;
+- не покрыты тестами: DNS rebinding в реальном HTTP-клиенте, approval/grant
+  по хостам, runtime-интеграция web.fetch, untrusted-маркер/UI.
+
 ## Альтернативы
 
 - **Как в DSH: `web_fetch` без approval и SSRF-проверок.** Отклонено:
@@ -123,15 +155,15 @@ web.search»). Нужно зафиксировать политику `web.fetch
 
 ## Проверка
 
-- `hellen-harness`: `hellen_harness/beta/public/web_tools.py:173` (SSRF
-  fetch, redirect re-validation, pinned IP, allowlist/content-type/limits),
-  `:311` (`untrusted: True`), `:496` (`WebSearchTool` + injectable
-  provider), `:578` (`provider is not configured`).
-- `design/IMPLEMENTATION.md`, «web.fetch / web.search» (`c928bbe`):
-  «Provider choice/API key/ToS/rate limits/allowlist-first still product
-  decisions».
+- `hellen-harness`: `beta/public/web_tools.py` (`WebFetchTool`,
+  `_PinnedHTTPSConnection`, `_validate_url`, `WebSearchTool`),
+  `psi/bootstrap/__init__.py` (`web_search_provider`; `web.fetch` не
+  регистрируется).
+- `design/IMPLEMENTATION.md`, «web.fetch / web.search» (`c928bbe`),
+  «build_runtime MCP/browser wiring».
 - `design/product/tool-research.md`: 2.6, 3.7, 4.3, 4.5, 7 (открытый
-  вопрос 3 — закрыт этим ADR; выбор provider — отдельный открытый вопрос).
-- Будущие тесты: SSRF (loopback/private/metadata, IPv6-mapped, redirect на
-  private, DNS rebinding), allowlist/approval/grant, untrusted-маркер,
-  token-aware усечение и spill, `web.search` без provider.
+  вопрос 3 — закрыт этим ADR; выбор provider — отдельный открытый вопрос)
+  и раздел 6 (статус).
+- Покрыто тестами: SSRF/redirect/content-type/limits/search provider;
+  не покрыты allowlist-first approval/grant, runtime-интеграция fetch,
+  untrusted-маркер в model-facing выводе, spill.

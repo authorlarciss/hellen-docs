@@ -24,6 +24,11 @@ read-only; секреты/токены не копировались.
 - **ADR-0009** — approval fatigue: turn/session grants для read-only, cap
   на escalation-попытки, audit fail-closed для опасных / best-effort для
   read.
+- **ADR-0010** — открытые вопросы tool-слоя: desktop Linux-first,
+  blob-store + artifact metadata, MCP trust, description generator,
+  поисковый provider.
+- **ADR-0011** — контекст: Turn/Step/Exchange, `user_input`-инъекции,
+  range DynSummary vs CompactionCheckpoint, multi-agent owners/visibility.
 
 ## Краткое резюме
 
@@ -1059,6 +1064,73 @@ fail-closed и обязательный shell-контур — **ADR-0007**.
 
 ## 6. Roadmap
 
+### Текущее состояние / что осталось (2026-12-26)
+
+Сверено с последними коммитами `hellen-harness` (`650ab90`),
+`hellen-runtime` (`4384db2`), `hellen-ui` (`5078de1`) и
+`hellen-storage` (`9c0ef39`); подробности — `design/IMPLEMENTATION.md` и
+ADR-0005..0011.
+
+- **P0a — сделано.** status/error_code, schema preflight, timeout,
+  profile/`allowed_tools` visibility, reserved description, apply_patch
+  partial, персистенция/UI status/error_code.
+- **P0b — частично.** Сделаны `description_required`/порядок валидации,
+  redacted audit + durable JSONL sink, in-memory quota/rate/concurrency,
+  token-aware truncation (без spill-артефакта), grants/deny-cache/
+  escalation caps, fail-closed shell/bwrap. Остались: полная observation
+  policy (per-instance `_observed`, write без наблюдения, нет
+  create/delete/move/symlink/binary/spill и общего store), fail-closed
+  видимость опасных семейств/capability-gating, audit fail-closed/best-
+  effort policy, spill_ref/artifact, `output_schema`/annotations/
+  `parallel_safe`/`max_result_bytes`, enforcement `idempotent`,
+  runtime/UI token-budget.
+- **MCP — реализовано частично, но шире P1-плана:** stdio + HTTP/
+  Streamable HTTP, resources/prompts content tools, naming/hash/allowlist/
+  metadata/redaction, runtime config. Остались OAuth, HTTP/2/proxy/custom
+  CA, server-initiated SSE, HTTPS-тест, trusted-метка (адаптер всегда
+  untrusted/`EXECUTE`/approval), stdio path secrets, base64 content без
+  декодирования/redaction, allowlist list/UI.
+- **LSP — реализовано частично:** `lsp.query` stdio (definition/
+  references/hover/diagnostics/workspace symbols), confinement, timeout/
+  cancel/cleanup, runtime `lsp_server`. Остались stdio-only, один
+  доверенный сервер, timeout оставляет сервер, metadata path/секреты, нет
+  UI/мультисерверности.
+- **Shell jobs / bwrap hardening — реализовано частично:** `shell.exec`
+  fail-closed bwrap с env scrub/workdir confinement/process-group kill;
+  hardening home/root tmpfs, cap-drop, userns fallback; `shell.job_*`,
+  runtime HTTP API, UI-панель. Остались Landlock/seccomp/rlimits, режимы
+  `read-only`/`workspace-write`/`danger-full-access`, macOS/Windows
+  unavailable, PTY/stdin, in-memory jobs (теряются при reopen), probe на
+  каждый вызов, раскрытие command/cwd, owner filter не per-principal.
+- **Blob GC — базово реализовано:** storage stats/list_refs/gc
+  (`protected_hashes`, `dry_run`, tombstone), runtime API/scopes. Остались
+  автоматические GC roots/refcount/TTL, cross-process lock, legacy store
+  no-op, реальный GC доступен при `blobs.write`+`dry_run=false`, UI.
+- **Multi-agent / inbox / participants / invocations — реализовано
+  частично:** Participant model/API/UI roster/@mentions, owner-scoped
+  Turn/DynSummary/Pin, durable runtime inbox JSON + safe-point `user_input`
+  Steps + targeted routing, `agent.invoke` scheduler/idempotent recovery,
+  UI invocations/compactions. Остались `InboxItem` как archive kind,
+  транзакционный claim/ack с архивом, расхождение queued-after-complete
+  (не становится top-level Turn), параллельные run'ы/per-participant
+  lease, private memory права/UI, часть owner/disabled проверок,
+  invocation partial/failed retry, пагинация/SSE/DOM.
+- **Auto DynSummary — реализовано opt-in:** harness generator +
+  model-backed runtime, model.json/env/UI settings, только complete turns,
+  inline под lease, raw fallback. Остались inline latency, sync timeout
+  thread, restart required, raw prompt с tool args/output, отдельный job/
+  бюджет/наблюдаемость.
+- **UI panels — реализовано частично:** approvals queue, participants/
+  mentions, inbox/inline user_input, invocations, compactions, shell jobs,
+  dyn summary settings, turn lifecycle badges. Остались SSE-обновления
+  части панелей, пагинация, эвристический prefix parser, DOM-тесты,
+  fallback-пути.
+- **Web/browser:** `web.fetch` SSRF-safe + `web.search` provider +
+  browser direct Playwright/route guard реализованы, но `web.fetch` не
+  зарегистрирован в runtime, allowlist-first approval/grant не сделан,
+  search provider не выбран/не конфигурируется в runtime, browser DNS
+  pinning/async DNS не закрыты.
+
 ### P0a — контрактный минимум (сделано)
 
 Решения и инварианты — ADR-0005. Уже в коде:
@@ -1080,7 +1152,7 @@ fail-closed и обязательный shell-контур — **ADR-0007**.
    runtime/UI wiring (`d5e0f47`, `56042f3`, `b504b50`, `c70cd2f`,
    `1ed1b86`).
 
-### P0b — оставшееся укрепление P0 (не сделано)
+### P0b — укрепление P0 (частично сделано; статус items — см. выше)
 
 Цель: закрыть оставшиеся пробелы контракта и включить shell/web/image
 безопасно; всё видимое/разрешённое/аудируемое.
@@ -1135,30 +1207,45 @@ fail-closed и обязательный shell-контур — **ADR-0007**.
   allowlist-first, не «без всего»;
 - image не уходит в историю base64.
 
-### P1 — расширение возможностей
+### P1 — расширение возможностей (статус на 2026-12-26)
 
 1. **`browser.*`** (Playwright-провайдер): сессии, navigate/snapshot/
-   act/screenshot/tabs/close; accessibility refs; isolated profile;
-   domain allowlist; timeouts; owner isolation; screenshots → blobs.
-2. **`shell.job_*` + `terminal_*`**: фоновые задания, persistent PTY,
-   owner isolation, kill process group, `job_output` wait; аккуратно с
-   «inferred idle».
-3. **MCP-адаптер (ADR-0006):** конфиг серверов (stdio/streamable-http),
-   namespacing `mcp.<server>.<tool>` с нормализацией `[a-z0-9-]`, metadata
-   оригиналов и hash-suffix при коллизии, schema pass-through + лимиты,
-   risk/approval по аннотациям, timeouts, reconnect, credentials, redaction,
-   opt-in instructions.
-4. **`lsp.query`**: definition/references/implementation/hover/diagnostics
-   через провайдер; 1-based UTF-16; read-only.
+   click/type/read_text/screenshot/close; route guard/allowlist/SSRF;
+   screenshots → blobs; runtime-конфиг — **частично реализовано**
+   (`1ffb23c`, `b8be103`, `231fb92`, runtime `4fb5629`). Остались
+   accessibility refs/tabs, DNS pinning/async DNS, profile isolation,
+   UI/пагинация.
+2. **`shell.job_*` + `terminal_*`**: фоновые задания — **реализованы**
+   (`f9aa82d`, runtime `1273ea9`, HTTP `73cf4b1`, UI `a660f4a`), но
+   in-memory/no PTY/stdin; persistent PTY/terminal_* — ещё нет.
+3. **MCP-адаптер (ADR-0006):** **реализовано шире** (stdio + HTTP/
+   Streamable HTTP, resources/prompts, naming/hash/allowlist/metadata/
+   redaction; `dee5b40`, `8ce275b`, `fd367b5`, runtime `a0c479d`);
+   остались OAuth, HTTP/2/proxy/custom CA, server-initiated SSE, trusted
+   marker, контентная redaction/декодирование blob, allowlist UI.
+4. **`lsp.query`:** **реализовано частично** — stdio, definition/
+   references/hover/diagnostics/workspace symbols, confinement, timeout/
+   cancel/cleanup (`07be2f8`, runtime `f6c4562`); остались stdio-only/
+   один сервер, UI/мультисерверность, secrets в metadata.
    **Поисковый provider для `web.search`:** отдельное продуктовое решение
-   (API/ключ/ToS/стоимость/приватность) — см. ADR-0008; не блокирует
-   `web.fetch`.
+   (API/ключ/ToS/стоимость/приватность) — см. ADR-0008/0010; не блокирует
+   `web.fetch`; в runtime пока не настроен.
 5. **Idempotency/dedupe** для write/network; `parallel_safe` scheduler;
-   `description_required` для shell/browser (см. ADR-0005).
-6. **Image artifacts hardening:** явные artifacts вместо эвристики,
-   retention/GC, UI thumbnails по контракту.
+   `description_required` для shell/browser (см. ADR-0005): **частично** —
+   `description_required` сделан, grants/deny-cache есть; `idempotent`/
+   `parallel_safe` не enforced.
+6. **Image artifacts hardening:** `image.read`/blob/thumbnails есть;
+   явные artifacts вместо эвристики, retention/GC roots/UI-контракт —
+   **частично** (blob GC dry-run есть, artifact metadata/refcount нет).
+6a. **Blob GC/artifacts (ADR-0010):** stats/list_refs/gc + runtime API
+   сделаны (`9c0ef39`, `91f1649`); нет GC roots/refcount/TTL,
+   cross-process lock, legacy store no-op, UI.
 
-### P2 — desktop / screen / advanced browser
+### P2 — desktop / screen / advanced browser (не начато; Linux-first)
+
+Статус: desktop/screen провайдеры и CUA/advanced browser ещё не
+реализованы; direct Playwright browser с route guard/SSRF уже есть (см.
+P1). Linux-first по ADR-0010, macOS/Windows — restricted/unavailable.
 
 1. **`desktop.*`** платформенные провайдеры:
    - Linux: XDG Desktop Portal `RemoteDesktop`/`ScreenCast` (+ libei/EIS),

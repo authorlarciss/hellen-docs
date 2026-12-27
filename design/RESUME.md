@@ -45,8 +45,11 @@
   `complete|partial|interrupted|failed`; range `DynSummary` (целые Turn'ы,
   owner/branch/source_hash) vs `CompactionCheckpoint` (sealed prefix по
   exchange); multi-agent shared/participant owner/visibility и раздельные
-  выжимки/компакция. Текущий код: `DynTurn` per-turn, `write_summary` только
-  ручной.
+  выжимки/компакция. Текущий код (2026-12-26): Turn lifecycle, Participant,
+  range/owner DynSummary, CompactionCheckpoint, durable runtime inbox,
+  `agent.invoke` и opt-in auto DynSummary реализованы; остались
+  InboxItem-в-архив/транзакционный ack, parallel participants/lease,
+  mutation/delete sealed checkpoint, часть source_hash/stale и UI SSE/DOM.
 - Pending publishers на PyPI: `hellen-harness`, `hellen-storage` (созданы
   пользователем); `hellen-agora` — тот же проект; `hellen-harness`/
   `hellen-storage` ещё не публиковались; тегов/релизов не было.

@@ -16,31 +16,56 @@ message-level edit/regenerate, агенту приходится писать о
 «user → agent», и в multi-agent сессии контекст разных участников не должен
 смешиваться.
 
-### Текущие факты кода (на дату ADR)
+### Текущие факты кода (на 2026-12-26)
 
-Это исходная точка, а не целевая модель; ADR её не выдаёт за реализованное:
+Ниже — фактическое состояние по последним коммитам; целевые пункты, ещё не
+реализованные, перечислены в разделе «Текущее состояние / что осталось»:
 
-- `DynTurn` (`hellen-harness` `alpha/public/model.py:235-270`) сейчас
-  **per-turn**: один `static_turn_id`, числовые `covers_from`/`covers_to`
-  позиции, `author` только `agent|fallback`, `supersedes`, `dyn_parent`.
-  `context.py:122` строит `dyn_by_turn = {static_turn_id: summary}` и
-  заменяет только текст одного турна; owner/status/source_hash/range в
-  `DynTurn` отсутствуют.
-- `write_summary(session_id, turn_id, text)` (`beta/public/sessions.py:790`)
-  вызывается **только вручную** — HTTP `POST .../turns/{turn}/summary` и
-  CLI `summary write`; автоматического вызова в `send`/`stream` нет.
-  Статическая сессия в текущем коде отвергает `write_summary`.
-- Range `Summary` уже есть (`alpha/public/model.py:398`,
-  `beta/public/range_summaries.py`): `turns`, `Snapshot(line_hash, tip,
-  context_mode)`, `ratio`, `orphaned`; создаётся вручную через
-  `summarize_range`. `assemble_prompt` применяет `[range summary]` при
-  совпадении `line_hash` и непрерывности, но без owner/status/source_hash и
-  без проверки `context_mode`.
-- Текущий `Turn`: `TurnAuthor` только `user|agent`,
-  `Turn.text` обязан быть непустым, статуса/finish_reason/участника/owner
-  нет. В `archive_type.py` kind `exchange` и оси объявлены, но runtime
-  сейчас не пишет `exchange_id` у turn/step; `step_kind` не содержит
-  `user_input` (`assistant|tool_call|tool_result|approval|subagent`).
+- **Turn lifecycle** реализован: `TurnStatus` `complete|partial|
+  interrupted|failed`, `FinishReason`, `error_code`; `Turn.text` может быть
+  пустым у не-`complete` turn; archive axes/legacy defaults, context,
+  runtime serialization и UI-бейджи (`hellen-harness 9552701`,
+  `hellen-ui 5078de1`, `hellen-runtime 4384db2`). `Turn` получил
+  `kind`, `owner`, `sender_participant_id`, `target_participant_id`,
+  `exchange_id` (`df14aab`), но user turn по-прежнему обязан быть
+  `complete`.
+- **Participant / multi-agent:** `Participant` DTO/archive store/status
+  (`039edd0`), runtime API (`e24f323`), публичный participant-selected
+  send/stream/regenerate в harness/runtime (`2c706c7`, `f327fc1`,
+  `d1cf714`), owner-scoped history/pins/dyn (`2d6e6b0`, `5e6887e`), UI
+  roster/@mentions (`6c468c1`). Остаются ограничения: один активный agent
+  run на сессию (turn-taking), нет параллельных run'ов, часть проверок
+  disabled/target выполняется только на выбранном run.
+- **DynSummary/range:** `DynTurn` расширен `start_turn_id`/`end_turn_id`,
+  `status` (`DynStatus`), `owner` (`DynOwner`), `source`, `usage`;
+  `DynSummary = DynTurn`; range-архив/контекст (`aeb3fed`), owner-фильтры
+  и owner-aware coverage (`a1b4879`, `5e6887e`, `d397613`). Ручной
+  `write_summary` остаётся (поддерживает turn и range), но уже есть
+  opt-in автогенератор DynSummary в harness (`b91f1f6`) и runtime
+  (`d5fed6b`), настройки model.json/env/UI (`50696b0`, `91a75a4`).
+  Автогенерация вызывается inline под lease, только для `complete` turn'ов,
+  добавляет latency; sync-timeout поток может продолжить работу.
+- **Compaction:** отдельный `CompactionCheckpoint` kind/DTO (`d4e6b96`) с
+  owner/status/sealed/source_hash/context_mode, context sealed-prefix
+  replacement/raw fallback; runtime API (`efabf60`), UI-панель (`9a4a591`).
+  Старый `Summary` (manual/range) сосуществует с `summary_kind` и owner.
+  Осталось: нет mutation/delete API для sealed, owner-валидация чтения
+  мягкая, UI-парсер prefix эвристический, нет SSE/pagination.
+- **Inbox/инъекции:** `UserInputStep` и mixed steps в архиве/рантайме
+  (`45b8b75`, `fa9ed81`), safe-point injection в ToolLoop (`172b083`),
+  durable runtime inbox `inbox.json` (atomic/0600/flock,
+  `queued|pending|delivered|cancelled`, claim/ack/reconcile; `5b34991`,
+  `4b50940`), targeted inbox (`8fddf0e`), UI inline queue/user_input
+  (`ca869c3`). **`InboxItem` пока runtime-JSON sidecar, а не archive
+  kind**; ack не транзакционен с archive; queued после `complete`
+  остаётся queued и не превращается автоматически в новый top-level Turn
+  (требует явного следующего Turn/Exchange — расходится с §3/инвариантом 3
+  целевой модели).
+- **Invocations:** `agent.invoke` tool (`7a2b058`), durable
+  `InvocationStore`/scheduler с max hops (`8e83329`), idempotent recovery
+  через `exchange_id=invocation_id` (`5f545ec`), UI invocations (`53ae0c5`).
+  Осталось: partial exchange не ретраится, failed invocations без auto
+  retry, polling scheduler 50ms.
 - **Subagent ≠ multi-agent сессия.** `agent.spawn` по `agents.md` создаёт
   отдельную дочернюю сессию с изолированным контекстом и своим lock;
   результат возвращается как tool result/`SummaryArtifact` и не
@@ -373,49 +398,85 @@ message-level edit/regenerate, агенту приходится писать о
 8. Range DynSummary генерируется из raw целевого диапазона; compaction
    использует mode-эффективный prefix; оба проверяют source_hash,
    line_hash/branch и mode.
-9. `DynTurn` per-turn и ручной `write_summary` — текущая реализация, а не
-   целевая модель; автоматическая генерация выжимок — отдельный job с raw
-   fallback при сбое.
+9. `DynSummary`/`DynTurn` уже поддерживает range, owner, status, source и
+   usage; ручной `write_summary` сохранён, opt-in автогенерация — отдельный
+   generator с raw fallback при сбое/таймауте, не теряющий Turn.
 
 ## Последствия и миграция
 
-- `archive.type: agent` расширяется: `Participant`, `InboxItem`, owner/
-  visibility и статусы Turn/Step, `Step(kind=user_input)`, диапазонные
-  поля `DynSummary` (owner, covers, line_hash, source_mode/source_hash,
-  status, supersedes), owner/mode/source_hash у checkpoint, owner у
-  Pin/Note; `Summary` унифицируется по `summary_kind` (manual/dyn/
-  compaction) с сохранением текущих per-turn `DynTurn` и range `Summary`
-  как совместимых проекций.
-- Текущий `DynTurn` (per-turn) остаётся валидным частным случаем
-  `DynSummary` (covers одного Turn); текущий ручной `write_summary`
-  отображается в per-turn dyn-запись. Автогенерация (exchange-level/range)
-  добавляется отдельным job; `send`/`stream` не блокируются её сбоем.
-- Turn требует ослабления инварианта непустого `text` для не-`complete`
-  статусов, новых полей status/finish_reason/participant/owner и
-  persist-статуса в archive; текущий `TurnAuthor` user/agent
-  расширяется participant-моделью.
-- Runtime/harness получают durable inbox и безопасные точки доставки;
-  UI показывает queued/injected Steps inline, статусы partial/
-  interrupted/failed, owner/visibility выжимок и делегирует range-выжимки
-  в DynSummary/SummaryArtifact по режиму.
-- Multi-agent меняет контекст-сборку и locks: shared/participant
-  проекции и два уровня компакции; v1 остаётся turn-taking.
+- `archive.type: agent` уже расширен `Participant`, owner/visibility и
+  статусами Turn/Step, `Step(kind=user_input)`, диапазонными полями
+  DynSummary (start/end, status, owner, source, usage), CompactionCheckpoint
+  с owner/status/sealed/source_hash/context_mode, owner у Pin; `Summary`
+  сосуществует с `summary_kind=manual|dyn|compaction`.
+- `DynTurn` (per-turn) остаётся частным случаем `DynSummary` (covers одного
+  Turn); ручной `write_summary` поддерживает turn/range и сохранён;
+  opt-in автогенерация (Exchange/range) реализована в harness/runtime и
+  вызывается inline под lease, только для `complete` turn'ов; сбой
+  генератора не теряет Turn (raw fallback), но добавляет latency.
+- Turn уже имеет status/finish_reason/error_code/participant/owner и
+  допускает пустой `text` у не-`complete`; user turn остаётся `complete`.
+- Runtime/harness имеют durable inbox (JSON sidecar), safe-point delivery,
+  mixed Steps и UI inline queue; UI показывает статусы partial/
+  interrupted/failed, owner/visibility, participants/mentions, invocations,
+  compaction и shell jobs.
+- Multi-agent получил participants/owner/visibility и owner-scoped
+  dyn/pin/context; v1 остаётся turn-taking (один активный agent run на
+  сессию).
+
+### Текущее состояние / что осталось
+
+Реализовано (см. `design/IMPLEMENTATION.md` и коммиты выше): Turn
+lifecycle, participant model/API/UI, owner-scoped DynSummary/range/pins,
+CompactionCheckpoint, durable inbox + safe-point user_input, `agent.invoke`
+с idempotent recovery, opt-in auto DynSummary + runtime/UI настройки,
+UI-панели participants/invocations/compactions/shell jobs/status badges.
+
+Осталось реально:
+
+- **Inbox:** перенести `InboxItem` в archive kind (сейчас runtime
+  `inbox.json` sidecar), сделать claim/ack транзакционным с записью
+  Step/архива; убрать/определить расхождение: queued после `complete`
+  сейчас не превращается в новый top-level Turn (нужен явный следующий
+  Turn/Exchange); нет кросс-процессной блокировки очереди (есть flock
+  только на файл) и retention-политики; targeted/disabled-participant
+  проверки не на всех путях.
+- **Multi-agent:** нет параллельных run'ов/per-participant lease (только
+  turn-taking); shared/participant overlap и часть owner-валидаций дают
+  raw fallback/мягкие проверки; права пользователя на просмотр private
+  записей и отображение private memory в UI не формализованы; участники
+  создаются не атомарно, disabled после постановки в inbox
+  перепроверяется только на выбранном run.
+- **Compaction/DynSummary:** нет mutation/delete API для sealed
+  checkpoints; нет SSE/pagination для compactions/invocations/shell jobs;
+  UI-парсер prefix эвристический; auto DynSummary inline под lease
+  (latency), sync timeout может оставить поток работать, модель
+  настраивается только на старте (restart required), raw prompt включает
+  tool args/output (риск утечки в модель/логи); `source_hash`/line_hash
+  покрытие реализовано частично — нет полной проверки всех сценариев
+  stale/partial.
+- **Invocations:** partial exchange не ретраится, failed invocations без
+  auto retry, scheduler polling 50ms; at-least-once crash-окно закрыто
+  проверкой архива, но нужна проверка на конкурентные запуски.
+- **Turn/UI:** `error_code` turn не редактируется/не redacted в runtime
+  payload; `message.start` обычно `complete`; нет DOM-тестов; часть
+  панелей без SSE-обновлений и пагинации.
 
 ## Открытые вопросы
 
-1. Durable inbox `InboxItem` (archive kind) — точный контракт
-   доставки/подтверждения, поведение при crash/восстановлении и retention
-   (сам kind зафиксирован в ADR/архитектуре).
-2. Триггер и бюджет автоматической генерации DynSummary
-   (после Exchange/attempt, порог токенов, отдельная модель/лимиты) —
-   сейчас `write_summary` только ручной.
+1. Durable inbox: миграция `InboxItem` в archive kind vs сохранение
+   runtime JSON sidecar; транзакционный claim/ack вместе с Step и
+   retention/cleanup.
+2. Триггер/бюджет auto DynSummary: inline под lease vs отдельный job;
+   выбор модели/лимитов, стоимость и таймаут-поведение (сейчас opt-in,
+   restart required).
 3. Политика конкурирующих/перекрывающихся range-выжимок при явном
    пользовательском создании: всегда raw fallback до supersedes или
-   разрешить приоритет по времени с явным предупреждением.
+   приоритет по времени с предупреждением.
 4. Модель порядка и lease для параллельных участников (сейчас один
    активный agent run на сессию).
-5. Формат private memory (owner-поля Pin/Note) и права пользователя на
-   просмотр private записей участников — зафиксировать в archive type/UI.
-6. Отображение закрытых `partial/interrupted/failed` Turn в UI и в
-   суммаризаторе (обязательные маркеры, чтобы модель не считала их
-   завершённым ответом).
+5. Формат private memory/прав пользователя на просмотр private записей
+   участников в archive type/UI (owner-поля Pin уже есть, UI/права — нет).
+6. Отображение закрытых `partial/interrupted/failed` Turn в UI/суммаризаторе
+   (UI-бейджи уже есть; нужны обязательные маркеры в prompt/summarizer и
+   redaction error_code).

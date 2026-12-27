@@ -120,6 +120,35 @@ approval fatigue: пользователь начинает одобрять н�
 - (−) Best-effort audit для read означает возможные пробелы в логах
   чтения при сбое sink — фиксируется метрикой деградации.
 
+## Текущее состояние / что осталось (2026-12-26)
+
+Реализовано:
+
+- per-call approval binding: `HarnessApprovalGate` проверяет
+  `tool_name`/`tool_call_id`/`input_hash` (+ role/actor/cwd/project/mode),
+  pending approval, одноразовый `consume`, deny-cache и recent-denial
+  (`hellen-harness a6e6848`/approval_gate/approvals);
+- read-only turn/session grants, revoke/expiry/audit, dispatcher
+  grant-bypass/record, deny-cache и escalation limits 1/call-turn,
+  3/session (`a6e6848`);
+- redacted audit input (`bf3d6d7`) и durable JSONL sink
+  (`hellen-runtime a18dd5b`); approval queue в UI (`dd82b22`, `68a5d0f`).
+
+Осталось реально:
+
+- grants, deny-cache и escalation tracker — **in-memory**, grant audit
+  отдельный от call audit, нет API/UI выдачи и отзыва grants;
+- escalation определяется эвристически по metadata/полям вызова; нет
+  sandbox-mode API и реального счётчика попыток после sandbox denial;
+- **durability-политика audit не реализована**: нет явных
+  `audit_unavailable`/`audit_degraded`, sink-ошибки не разделяются на
+  fail-closed (опасные) и best-effort (read); JSONL sink синхронный fsync
+  может блокировать loop; `input_redacted` считается доверенным полем,
+  grant audit не попадает в общий call audit;
+- UI не показывает/не отзывает grants и не управляет escalation-лимитом;
+- нет тестов на отказ audit sink по классам риска и на интеграцию
+  grants/escalation в runtime.
+
 ## Альтернативы
 
 - **«Разрешить плагин навсегда».** Отклонено: необратимо расширяет права,
@@ -133,14 +162,17 @@ approval fatigue: пользователь начинает одобрять н�
 
 ## Проверка
 
-- `hellen-harness`: `beta/public/approvals.py:65-66` (оси `tool_call_id`,
-  `input_hash`), `:226-227` (поиск по осям), `:274` (`consume`);
-  `beta/public/tools.py:587-662` (approval gate в dispatcher).
-- `design/product/tool-research.md`: 4.5 (Approvals/Audit), 5 (риск
-  «Approval fatigue / обход»), 7 (открытый вопрос 3 — web approval закрыт
-  ADR-0008).
-- Будущие тесты: переиспользование approval на другой call/input
-  отклоняется; consume одноразовый; grant истекает по turn/session;
-  grant не покрывает write; escalation cap и deny-cache; audit sink
-  недоступен → опасный вызов `audit_unavailable`, read проходит с
-  деградацией.
+- `hellen-harness`: `beta/public/approvals.py` (оси `tool_call_id`,
+  `input_hash`, `consume`), `beta/public/approval_gate.py`
+  (`HarnessApprovalGate`), `beta/public/grants.py` (`ToolGrantStore`,
+  `ApprovalDenyCache`, `EscalationPolicy`/`Tracker`),
+  `beta/public/tools.py` (dispatcher gate/grant/escalation).
+- `hellen-runtime`: `hellen_runtime/audit_log.py` (JSONL sink),
+  `approvals.py`; `hellen-ui`: approvals queue (`68a5d0f`).
+- `design/product/tool-research.md`: 4.5, 5, 7; `design/IMPLEMENTATION.md`
+  (Audit redacted input, Tool grants/escalation, Durable tool audit log).
+- Коммиты: `hellen-harness bf3d6d7`, `a6e6848`; `hellen-runtime a18dd5b`;
+  `hellen-ui dd82b22`, `68a5d0f`.
+- Покрыто тестами: binding/consume, deny-cache, grants read-only/expiry/
+  revoke, escalation cap; не покрыты audit fail-closed/best-effort,
+  runtime/UI wiring grants, sandbox-mode escalation.

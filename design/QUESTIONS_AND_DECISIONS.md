@@ -148,9 +148,13 @@
   ветки; private не попадает в shared summary/compaction; один активный
   agent run на сессию (turn-taking); subagent-сессии (`agent.spawn`)
   остаются отдельными сессиями;
-- текущий код: `DynTurn` пока per-turn, `write_summary` только ручной
-  (CLI/HTTP), range `Summary` есть, Exchange/`user_input`/статусы Turn
-  ещё не реализованы.
+- текущий код (2026-12-26): `DynTurn`/`DynSummary` уже range/owner/status,
+  `write_summary` ручной сохранён + opt-in auto DynSummary; `Participant`,
+  `TurnStatus`, `Step(kind=user_input)`, durable inbox (runtime JSON),
+  `CompactionCheckpoint`, participants/invocations UI — реализованы.
+  Осталось: `InboxItem` в archive kind, транзакционный ack, parallel
+  participants/lease, часть multi-agent owner/stale проверок, auto-summary
+  inline latency/job, нет mutation/delete sealed checkpoint и DOM/SSE-панелей.
 
 ### Редактирование архива
 

@@ -108,6 +108,40 @@ confinement — всегда `unavailable`, а не тихая работа бе
 - (−) macOS/Windows в MVP не дают полноценного `workspace-write`; shell
   там ограничен/недоступен до платформенных provider'ов.
 
+## Текущее состояние / что осталось (2026-12-26)
+
+Реализовано:
+
+- `shell.exec` поверх fail-closed `SandboxBackend`/`BwrapSandbox`:
+  probe до запуска, `sandbox_unavailable` без запуска процесса, env scrub
+  (`minimal_sandbox_env`), workdir/cwd confinement, process-group kill,
+  timeout → `unknown/timeout`, ненулевой exit как данные (`5d1fc9e`);
+- bwrap hardening: tmpfs `/home`/`/root`, re-bind workspace, `--cap-drop
+  ALL`, `--unshare-user`/`--disable-userns` с fallback и warnings,
+  help/probe-проверка (`650ab90`);
+- background shell jobs `shell.job_start/status/output/kill/list` с
+  owner/session isolation, bounded output/TTL, process-group kill
+  (`f9aa82d`), runtime wiring (`1273ea9`), HTTP API (`73cf4b1`) и UI-панель
+  (`hellen-ui a660f4a`).
+
+Осталось реально:
+
+- **нет Landlock и seccomp**, нет rlimits (CPU/память/процессы/файлы);
+  bwrap даёт mount/pid/ipc/uts/net namespaces, но host root доступен
+  read-only bind; полноценный `workspace-write`/`read-only` по матрице не
+  гарантирован;
+- hardening fallback без `--disable-userns`/`--cap-drop` возможен с
+  warning, а не hard fail;
+- **режимы `read-only`/`workspace-write`/`danger-full-access` не
+  реализованы** как API/политика: runtime конфиг только `off|bwrap`,
+  escalation/sandbox-mode API отсутствует;
+- macOS/Windows: `unavailable` (macOS `sandbox-exec`/Seatbelt и Windows
+  AppContainer provider не реализованы);
+- нет PTY/stdin; background jobs in-memory (теряются при reopen/restart);
+  probe выполняется на вызов без кэша; нет полной матрицы тестов по
+  ядрам/платформам; job output/HTTP API раскрывает command/cwd, owner
+  filter не per-principal.
+
 ## Альтернативы
 
 - **Свои имена режимов (`workspace_ro`/`workspace_rw`/`full`).** Отклонено:
@@ -122,12 +156,15 @@ confinement — всегда `unavailable`, а не тихая работа бе
 
 ## Проверка
 
-- `design/product/tool-research.md`: 3.5 (sandbox-практики), 4.3
-  (`shell.exec`), 4.5 (Sandboxing), 7 (открытый вопрос 4 — закрыт).
-- `hellen-harness`: `beta/public/builtin_tools.py:237+` (path confinement
-  workspace tools); `shell.exec`/sandbox-кода пока нет — реализация и
-  матричные тесты входят в P0b/P1.
-- Будущие тесты: probe sandbox → отказ при недоступности; env scrub
-  (секреты не видны дочернему процессу); workdir вне root; запись вне
-  root/сеть запрещены в `workspace-write`; kill process group; маркер
-  sandbox denial и escalation-лимит.
+- `design/product/tool-research.md`: 3.5, 4.3, 4.5, 7 (открытый вопрос 4 —
+  закрыт; статус — раздел 6).
+- `hellen-harness`: `beta/public/sandbox.py` (`BwrapSandbox`,
+  `minimal_sandbox_env`), `beta/public/builtin_tools.py` (`ShellExecTool`,
+  workspace confinement), `beta/public/shell_jobs.py` (`JobManager`).
+- `hellen-runtime`: shell sandbox config/jobs API
+  (`hellen_runtime/runtime.py`, `shell_jobs.py`).
+- Коммиты: `hellen-harness 5d1fc9e`, `650ab90`, `f9aa82d`; `hellen-runtime
+  8affd64`, `1273ea9`, `73cf4b1`; `hellen-ui a660f4a`.
+- Покрыто тестами: fail-closed probe, env scrub, workdir escape, timeout/kill,
+  bwrap smoke, job isolation; не покрыты Landlock/seccomp/rlimits, macOS/
+  Windows, PTY, sandbox modes/escalation.

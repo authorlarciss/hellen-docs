@@ -4,6 +4,87 @@
 `hellen-harness`. Это временный срез до перехода на storage/archive.type;
 не фиксирует legacy ledger/Agora как целевую архитектуру.
 
+## Текущее состояние / что осталось (сводка по ADR-0005..0011, 2026-12-26)
+
+Сверено с последними коммитами `hellen-harness` (`650ab90`),
+`hellen-runtime` (`4384db2`), `hellen-ui` (`5078de1`) и
+`hellen-storage` (`9c0ef39`); детали и ограничения — в ADR и записях
+ниже.
+
+- **Tool contract (ADR-0005).** P0a сделан. P0b частично: `description_required`
+  и reserved `description`, redacted audit input + durable JSONL sink,
+  in-memory quota/rate/concurrency, token-aware result truncation,
+  grants/deny-cache/escalation caps, fail-closed shell/bwrap. Осталось:
+  полная observation policy (сейчас `_observed` per-instance в
+  `WorkspaceTool`, read-before-write только у edit/apply_patch,
+  `workspace.write` без наблюдения/атомарности, нет матрицы
+  create/delete/move/symlink/binary/spill и общего store); fail-closed
+  видимость опасных семейств/capability-gating; audit fail-closed для
+  опасных / best-effort для read; `spill_ref`/artifact (сейчас JSON-превью
+  без spill); `output_schema`/annotations/`parallel_safe`/`max_result_bytes`;
+  enforcement `idempotent`; runtime/UI-настройка token-бюджета.
+- **MCP (ADR-0006).** Реализованы stdio и HTTP/Streamable HTTP,
+  resources/prompts content tools, `mcp.<server>.<tool>` с hash-suffix,
+  allowlist fail-closed, metadata/redaction, runtime config/lifecycle.
+  Осталось: OAuth; HTTP/1.1 без HTTP/2/proxy/custom CA; server-initiated
+  SSE requests; HTTPS-тест; `trusted`-метка не ослабляет политику (адаптер
+  всегда untrusted/`EXECUTE`/approval); stdio metadata может раскрывать
+  пути; base64 content не декодируется и не проходит secret-redaction;
+  нет allowlist list/UI.
+- **LSP.** `lsp.query` (stdio): definition/references/hover/diagnostics/
+  workspace symbols, workspace confinement, timeout/cancel/cleanup,
+  runtime-конфиг `lsp_server`. Осталось: только stdio, один явный
+  (доверенный) сервер, timeout оставляет сервер, metadata path/секреты,
+  нет UI и мультисерверной конфигурации.
+- **Shell jobs / bwrap hardening (ADR-0007).** `shell.exec` fail-closed,
+  env scrub, workdir confinement, process-group kill; bwrap hardening
+  (tmpfs home/root, re-bind workspace, cap-drop, userns fallback);
+  `shell.job_*` с owner/session isolation, runtime HTTP API и UI-панель.
+  Осталось: нет Landlock/seccomp/rlimits; режимы `read-only`/
+  `workspace-write`/`danger-full-access` не реализованы (runtime только
+  `off|bwrap`); fallback без cap-drop/userns возможен с warning; macOS/
+  Windows unavailable; нет PTY/stdin; jobs in-memory и теряются при
+  reopen/restart; probe на каждый вызов; owner filter не per-principal,
+  command/cwd раскрываются.
+- **Web / browser (ADR-0008).** `web.fetch` SSRF-safe (redirect revalidation,
+  pinned IP, лимиты), `web.search` injectable provider; browser direct
+  Playwright с allowlist/SSRF/route guard и runtime-конфигом. Осталось:
+  `web.fetch` не регистрируется в `build_runtime`/runtime; allowlist-first
+  approval/grant по хосту не реализован (`requires_approval=False`,
+  статические `allowed_hosts`, `http` в schemes по умолчанию); нет
+  model-facing untrusted-маркера; поисковый provider не выбран и не
+  конфигурируется в runtime/UI; web spill/token-бюджет; browser DNS
+  pinning/async DNS и полноценный API/UI.
+- **Blob GC.** `hellen-storage` stats/list_refs/gc с `protected_hashes` и
+  `dry_run`, tombstone/atomic delete; runtime API stats/gc со scopes
+  `blobs.read/write/admin`, dry-run по умолчанию. Осталось: нет
+  автоматических GC roots/refcount/TTL (protected передаёт вызывающий),
+  нет cross-process GC lock, legacy store no-op, `blobs.write` допускает
+  реальный GC при `dry_run=false`, нет UI.
+- **Multi-agent / inbox / participants / invocations (ADR-0011).**
+  Реализованы `Participant` model/store/API/UI roster/@mentions,
+  owner-scoped Turn/DynSummary/Pin, durable runtime inbox JSON
+  (`queued|pending|delivered|cancelled`, claim/ack/reconcile, targeted),
+  safe-point `user_input` Steps, `agent.invoke` с durable scheduler и
+  idempotent recovery, UI invocations/compaction panels. Осталось:
+  `InboxItem` пока runtime JSON sidecar, не archive kind; ack не
+  транзакционен с archive; queued после `complete` не превращается в
+  top-level Turn (расходится с ADR); нет параллельных run'ов/
+  per-participant lease; private memory права/UI; часть owner/disabled
+  проверок мягкая; invocation partial/failed не ретраятся, scheduler
+  polling 50ms; нет пагинации/SSE/DOM-тестов.
+- **Auto DynSummary.** Opt-in генератор в harness и runtime (model-backed,
+  model.json/env/UI-настройки), только для `complete` turn'ов, inline под
+  lease, raw fallback при сбое. Осталось: inline latency, sync-timeout
+  поток может продолжить работу, настройки требуют restart, raw prompt
+  включает tool args/output, нет отдельного job/бюджета/наблюдаемости
+  стоимости; participant auto summary — private.
+- **UI panels.** Есть participants/@mentions, inbox/inline user_input,
+  invocations, compactions, shell jobs, dyn summary settings, turn
+  lifecycle badges, approvals queue. Осталось: у части панелей нет SSE-
+  обновлений (shell jobs/compactions), нет пагинации, эвристический парсер
+  prefix в compaction, нет DOM-тестов и часть fallback-путей.
+
 ## Порядок
 
 1. **Один runtime event loop.**

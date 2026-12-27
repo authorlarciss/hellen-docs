@@ -65,6 +65,38 @@ uppercase, дефисы, точки, подчёркивания, пробелы 
    вставляются в system prompt автоматически (только opt-in с маркировкой
    untrusted).
 
+## Текущее состояние / что осталось (2026-12-26)
+
+Реализовано:
+
+- нормализация `mcp.<server>.<tool>`, metadata оригиналов и
+  детерминированный hash-suffix при коллизиях, резерв namespace `mcp.`
+  (`hellen-harness dee5b40`);
+- MCP stdio JSON-RPC и HTTP/Streamable HTTP (JSON/SSE/chunked, session,
+  cancel, redirect-политика), mixed stdio+http, redaction секретов
+  (`8ce275b`);
+- MCP resources/prompts: DTO, `resources/list|templates|read`,
+  `prompts/list|get` content tools для stdio+http, pagination/errors/
+  timeouts, untrusted metadata, approval/scope (`fd367b5`);
+- runtime opt-in конфиг `mcp_servers` (stdio/http, headers/bearer,
+  allowlist fail-closed, lifecycle cleanup) (`a0c479d`).
+
+Осталось реально:
+
+- нет OAuth; HTTP-клиент минимальный HTTP/1.1 без HTTP/2, proxy и
+  custom CA; server-initiated requests в SSE не поддержаны; HTTPS-сервер
+  не покрыт тестом;
+- `trusted` в конфиге парсится, но адаптер сейчас всегда помечает
+  MCP-инструменты `untrusted`, `risk=EXECUTE`, `requires_approval=True`
+  (административная trusted-метка не ослабляет политику);
+- stdio metadata может раскрывать пути/секреты (частичная redaction);
+  content-инструменты доступны только при capability сервера, base64 blob
+  не декодируется, содержимое не проходит secret-redaction;
+- нет allowlist-list API/UI; server instructions не вставляются в prompt
+  автоматически (это осознанное решение, opt-in не реализован);
+- MCP-инструменты не покрыты полной матрицей `profile`/capabilities
+  fail-closed (см. ADR-0005); approval-scope `mcp.<server>` работает.
+
 ## Последствия
 
 - (+) `TOOL_NAME_RE` и ABI 1.x не меняются; существующие tools и plugins
@@ -92,11 +124,13 @@ uppercase, дефисы, точки, подчёркивания, пробелы 
 
 ## Проверка
 
-- `hellen-harness` `alpha/public/tools.py:29` (`TOOL_NAME_RE`),
-  `alpha/public/tools.py:34` (`_validate_name`).
-- `design/product/tool-research.md`: 2.6 (MCP-адаптер), 4.3 (таблица family,
-  `mcp.<server>.<tool>`), 5 (риск «несовместимость имён»), 7 (открытый
-  вопрос 1 — закрыт этим ADR).
-- Будущие тесты адаптера: нормализация uppercase/underscore/точек/не-ASCII,
-  стабильность suffix при разном порядке регистрации, отказ дубликата
-  после suffix, запрет `mcp.` для обычных плагинов.
+- `hellen-harness` `alpha/public/tools.py` (`TOOL_NAME_RE`, `_validate_name`),
+  `beta/public/mcp.py` (`normalize_mcp_segment`,
+  `normalize_mcp_tool_name`, `_hash_suffix`, `McpToolAdapter`).
+- `design/product/tool-research.md`: 2.6, 4.3, 5, 7; `design/IMPLEMENTATION.md`
+  (MCP stdio/HTTP/resources/prompts/runtime config).
+- Коммиты: `hellen-harness dee5b40`, `8ce275b`, `fd367b5`;
+  `hellen-runtime 4fb5629`, `a0c479d`.
+- Покрыто тестами: нормализация/коллизии/hash suffix, reserved namespace,
+  stdio/HTTP/resources/prompts, allowlist fail-closed; не покрыты OAuth,
+  HTTP/2/proxy/custom CA, server-initiated SSE, trusted-метка.

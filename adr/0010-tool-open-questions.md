@@ -51,6 +51,38 @@ provenance, owner, retention). Не создаём отдельные физич
 отдельное продуктовое решение пользователя; менять контракт tool это не
 требует.
 
+## Текущее состояние / что осталось (2026-12-26)
+
+- **Desktop/Linux-first:** desktop/screen tools ещё не реализованы (P2);
+  browser direct Playwright + route guard/SSRF + runtime-конфиг уже есть
+  (`hellen-harness 1ffb23c`, `b8be103`, `231fb92`; runtime `4fb5629`),
+  macOS/Windows для desktop/shell остаются unavailable/restricted. XDG
+  Portal/AT-SPI/X11 и Windows/macOS провайдеры — впереди.
+- **Артефакты/blob-store:** `FileBlobStore`, blob API, stats/inventory/GC с
+  `protected_hashes` + `dry_run` и scopes `blobs.read/write/admin`
+  реализованы (`hellen-storage 9c0ef39`, `hellen-runtime 91f1649`).
+  Осталось: единый artifact metadata/refs (kind/provenance/owner/retention)
+  поверх блобов, автоматические GC roots/refcount/TTL (сейчас protected
+  передаёт вызывающий), кросс-процессный GC lock, UI, legacy store no-op;
+  `blobs.write` может запускать реальный GC при `dry_run=false`.
+- **MCP trust:** allowlist fail-closed, untrusted metadata, запрет
+  авто-вставки instructions реализованы (`dee5b40`, `8ce275b`, `fd367b5`,
+  runtime `a0c479d`); `trusted` в конфиге парсится, но адаптер всё ещё
+  принудительно `untrusted`/`risk=EXECUTE`/approval (административная
+  trusted-метка не подключена); resources/prompts доступны как content
+  tools только при capabilities.
+- **Description generator:** opt-in generator, `description_required`,
+  settings model.json/env/UI и runtime-wiring реализованы (`56042f3`,
+  `36e4b77`, `c70cd2f`, `1ed1b86`, `b504b50`); осталось: hot-reload
+  настроек (сейчас restart required), валидация model id до старта/
+  перезапуска, UI/контракт для генератора при required-tool и наблюдаемость
+  стоимости/таймаутов в UI.
+- **Web search provider:** provider не выбран; `web.search` работает только
+  через явно переданный `WebSearchProvider` в `build_runtime`, runtime
+  конфига/UI нет; `web.fetch` не зарегистрирован в runtime и
+  allowlist-first approval ещё не реализован (см. ADR-0008); `web.fetch`
+  остаётся независимым от выбора search-провайдера.
+
 ## Последствия
 
 - P0b не блокируется выбором search-провайдера и macOS/Windows;
