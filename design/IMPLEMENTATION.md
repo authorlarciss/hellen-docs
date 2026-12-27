@@ -1335,3 +1335,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   approval_id additive; tests; mypy 219.
 - ChatResult.tool_steps tool-only; no per-call tool_loop override; edit no
   participant selection.
+
+
+## Runtime range/owner summaries + regenerate ToolLoop
+
+- `hellen-runtime` `8244f93`: POST /summaries/range, GET /summaries owner
+  filter; validation/reopen; regenerate uses ToolLoop and persists steps/usage,
+  inbox ack; tests 142 passed, mypy 65.
+- GET without owner all; owner not active/kind validated; no summary SSE;
+  regenerate sync only.
