@@ -1845,3 +1845,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   screenshot_timeout_s; PNG validation/env DISPLAY; fail-closed; fake tests;
   real smoke opt-in skipped; mypy 251.
 - ffmpeg fallback captures root display (not target window); no real capture in tests.
+
+
+## Shell sandbox modes/rlimits
+
+- `hellen-harness` `b4f4b21`: SandboxMode read-only/workspace-write/
+  danger-full-access; rlimits CPU/AS/NPROC/NOFILE/prlimit; ShellExecTool/
+  JobManager/ToolContext/registry/build_runtime; danger explicit opt-in
+  fail-closed; tests; mypy 252.
+- Danger bypasses bwrap with explicit allow; prlimit required inside sandbox;
+  Landlock/seccomp still absent.
