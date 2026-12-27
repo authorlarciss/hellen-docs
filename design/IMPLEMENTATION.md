@@ -1432,3 +1432,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   tests 151 passed, mypy 71.
 - Jobs in-memory; custom registry metadata may differ; job output exposes
   command/cwd; UI not wired.
+
+
+## Auto DynSummary generation
+
+- `hellen-harness` `b91f1f6`: DynSummaryGenerator/DTO; SessionService hooks
+  send/stream/edit/regenerate; owner/range/raw dedupe/supersedes/partial;
+  DynTurn source/usage axes; build_runtime dyn_generator; tests; mypy 231.
+- Inline under lease (adds latency); participant auto summary private;
+  sync timeout thread continues; runtime model generator config not wired.
