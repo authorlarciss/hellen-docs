@@ -1723,3 +1723,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   spill off when null; tests 179 passed, mypy 84.
 - API numeric strings rejected; env empty unset; off disables spill; invalid
   model.json start error; UI wired.
+
+
+## ToolSpec annotations/parallel_safe/max_result_bytes
+
+- `hellen-harness` `337fa73`: ToolSpec fields propagation; ToolLoop bytes cap
+  alongside token cap, wrapper original_bytes/preview/spill_ref; full step
+  preserved; tests; mypy 243.
+- Bytes cap applies to output wrapper not full envelope; tiny limits degrade;
+  annotations strict JSON-safe.
