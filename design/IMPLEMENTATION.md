@@ -1316,3 +1316,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   failed; metadata redaction; max_invocation_hops; tests 139 passed, mypy 63.
 - Partial exchange not retried; failed invocations no auto retry; exchange
   prefix inv- instead of ex-; old raw JSON sanitized on next mutation.
+
+
+## Summary owner visibility
+
+- `hellen-harness` `d397613`: Summary.owner; owner axis; SummaryRepository/
+  RangeSummaryService filters; context shared+own private, foreign hidden;
+  cross-owner overlap raw fallback; tests; mypy 218.
+- Separate CompactionCheckpoint store/DTO absent; RangeSummary owner contiguity
+  not strict; runtime/UI not wired.
