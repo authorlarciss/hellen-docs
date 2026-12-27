@@ -1827,3 +1827,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   mypy 91.
 - Partial protocol validation; backend name class; no env/UI config; desktop
   sessions in-memory.
+
+
+## Linux X11 desktop backend
+
+- `hellen-harness` `40b6ab3`: X11DesktopBackend ctypes libX11/libXtst, list
+  windows/focus, screenshot via ImageMagick import, click/type/key; fail-closed
+  unavailable; real smoke opt-in only; tests; mypy 251.
+- Incident: earlier manual XTest motion triggered OS remote-control prompt;
+  stopped; real smoke now requires HELLEN_DESKTOP_X11_REAL_SMOKE=1 and no
+  input/capture; ImageMagick import screenshot currently fail-closed.
