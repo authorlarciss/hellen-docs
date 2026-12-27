@@ -1,0 +1,126 @@
+# Hellen — статус-отчёт
+
+Дата: 2026-12-26. Работа продолжается.
+
+## 1. Где находимся
+
+Все репозитории на `master`, синхронизированы с origin.
+
+```text
+hellen-docs      f02c3e0 / 0faa0ca docs: ADR/roadmap sync
+hellen-harness   650ab90 feat: harden BwrapSandbox home masking and capabilities
+hellen-runtime   4384db2 feat: serialize turn lifecycle fields in runtime API
+hellen-storage   9c0ef39 feat: add blob inventory, stats and GC
+hellen-ui        5078de1 feat: show turn lifecycle status and error details
+hellen-agora     a27accd refactor: retire legacy Agora read-only provider path
+hellen-axis      94daaf8 docs: update storage legacy shim status
+hellen-alphabet  60176fc feat: namespaced Kind identifiers
+hellen-desk      c9a1c6f release: desk 0.3.0
+```
+
+Тесты:
+
+- Python: alphabet, axis, storage, agora, harness, runtime, ui — passed;
+- UI JS: 35/35;
+- desk headless smoke — ok.
+
+## 2. Что готово по слоям
+
+### alphabet / axis
+
+- namespaced `Kind`;
+- AxisDefinition/фасеты/KindPolicy/date metadata/query;
+- axis storage shim помечен как legacy.
+
+### storage
+
+- `IStorageEngine` memory/json/sqlite, CAS/revisions/lease/append-only;
+- content-addressed blobs: `BlobRef`, `IBlobStore`, Memory/File;
+- blob quotas/permissions/atomic write/path safety;
+- blob inventory/stats/GC: `list_refs`, `stats`, `gc(protected_hashes, dry_run)`,
+  atomic tombstone delete, foreign/tmp files untouched.
+
+### agora / archive core
+
+- `ArchiveTypeManifest/Registry/Engine`, commands, relations, import/export;
+- manifest axes + kind policies синхронизируются в storage schema;
+- legacy read-only Agora provider path удалён;
+- archive type `hellen.agent` расширен: session/turn/step/summary/dyn,
+  participant, compaction_checkpoint, user_input steps, turn lifecycle,
+  owner/visibility, attachments, approvals, agent/invocation metadata.
+
+`hellen-agora` в текущем блоке не менялся: его generic engine уже
+обслуживает новые kind/axes из manifest. Изменения ядра в этом блоке шли в
+`hellen-storage` (blob GC) и `hellen-harness` (archive type/store/DTO).
+
+### harness
+
+- Tool contract:
+  - ToolSpec/Registry/Dispatcher, schema validation, timeouts, quotas,
+    concurrency, result envelope `status/error_code`, token-aware truncation,
+    audit with input_hash + redacted preview, grants/escalation, deny-cache;
+  - description_required + opt-in description generator.
+- Tools:
+  - workspace.read/list/glob/grep/write/edit/apply_patch;
+  - web.fetch SSRF-safe + web.search provider protocol;
+  - image.read;
+  - shell.exec + bwrap fail-closed sandbox + home masking/cap-drop;
+  - shell.job_* + JobManager + runtime API;
+  - browser.* direct Playwright adapter + route guard/SSRF/owner isolation;
+  - MCP stdio + HTTP/Streamable HTTP + resources/prompts;
+  - lsp.query stdio LSP;
+  - agent.invoke participant tool + durable invocation scheduler.
+- Multi-agent/context:
+  - Participants, Turn owner/sender/target/exchange, Pinned/Dyn/Summary/
+    Compaction owner visibility, owner-aware ranges;
+  - durable inbox: queued/pending/delivered/cancelled, safe-point user_input
+    injection, crash recovery;
+  - participant-selected send/stream/regenerate, participant role/profile;
+  - interruptible subagent wait with parent inbox wake;
+  - auto DynSummary generator + owner/source/usage;
+  - CompactionCheckpoint + owner-scoped context.
+
+### runtime
+
+- Unified API: sessions/chat/stream SSE, approvals, roles, participants,
+  history/line/steps, archive, events, model settings, blobs, shell jobs,
+  compactions, summaries, agents, MCP/LSP/browser/shell configs.
+- Durable tool audit JSONL; durable inbox; invocation queue/scheduler;
+- blob stats/GC API with `dry_run` default;
+- runtime Turn lifecycle and participant fields serialization;
+- persistent description and dyn-summary settings.
+
+### UI
+
+- 3-column shell (agent/archive/editor), models settings, approvals;
+- participants roster + @mentions + sender/target identity;
+- inbox queue + inline user_input steps + SSE;
+- participant invocations panel + links to turns;
+- compaction checkpoints panel + create;
+- shell jobs panel: list/filter/output/kill;
+- turn lifecycle badges partial/interrupted/failed + finish/error.
+
+### docs
+
+- ADR-0005..0011, tool-research roadmap, context-assembly/compaction,
+  RESUME/IMPLEMENTATION/STATUS_REPORT;
+- open tool questions закрыты ADR-0010.
+- ADR-0011 фиксирует turn injections, range dyn, compaction, multi-agent.
+
+## 3. Что осталось
+
+- Tool contract: полная observation policy, общий observation store,
+  workspace.write observation/atomicity, spill_ref/artifact, output_schema,
+  parallel_safe/max_result_bytes, enforcement idempotency, audit fail-closed
+  policy.
+- Web: web.fetch runtime wiring/allowlist-first approval (в работе),
+  search provider, browser DNS pinning/async DNS.
+- MCP: OAuth, HTTP/2/proxy/custom CA, server-initiated SSE, content redaction.
+- Shell: Landlock/seccomp/rlimits, sandbox modes read-only/workspace-write/
+  danger-full-access, macOS/Windows, PTY/stdin, persistent jobs.
+- Multi-agent: InboxItem в runtime JSON, run-complete queued → top-level Turn,
+  parallel per-participant leases, private memory rights/UI, invocation retry.
+- Auto DynSummary: отдельный job/budget/observability, async не под lease.
+- UI: SSE для всех панелей, pagination, DOM/E2E.
+- Desktop P2: Linux portals/AT-SPI, macOS/Windows providers, release/AppImage
+  с актуальным UI.
