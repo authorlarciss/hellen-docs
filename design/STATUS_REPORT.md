@@ -240,3 +240,15 @@ parent DAG, reference classes/tombstones, values/terms/recursion boundary,
 vectors as artifacts + vector index. Следующие кодовые этапы: A (archive_id
 partition), B (catalog), C (session type/migration), D (references/parent),
 G (vectors).
+
+
+## Archive system / vectors progress
+
+- ADR-0012..0015 and `design/product/archive-system-plan.md` committed.
+- Vector Phase G first slices in hellen-storage:
+  - `EmbeddingRef` metadata/helpers;
+  - `IVectorIndex` port;
+  - `ExactVectorIndex`;
+  - `ArtifactVectorIndexBuilder` rebuild from storage artifacts/entities.
+- Next code phases: A archive_id partition/ObjectRef, B archive catalog cards,
+  C hellen.session migration, D refs/parent DAG, E ACL query, F import/export.
