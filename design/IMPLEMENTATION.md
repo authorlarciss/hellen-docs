@@ -1897,3 +1897,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   required fail-closed; tests fake/real ptrace deny; mypy 254.
 - Landlock still absent; danger bypasses bwrap/seccomp; default auto degrades
   without libseccomp.
+
+
+## MCP HTTP SSE server requests
+
+- `hellen-harness` `b213a50`: server-initiated JSON-RPC requests in SSE
+  (ping auto, handler, -32601, response POST best-effort, redaction,
+  server_requests/errors); tests; mypy 255.
+- Response POST inline bounded; best-effort errors; stdio handler unchanged.
