@@ -1937,3 +1937,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   tests 94 passed, mypy 95.
 - No IVectorIndex/persistent/ANN/ACL/ObjectRef binding; sparse/int8 decode
   separate; rebuild needs vectors.
+
+
+## IVectorIndex port
+
+- `hellen-storage` `dfa9a07`: public IVectorIndex ABC sync v1,
+  VectorHit/Stats/Filter; ExactVectorIndex implements; tests 98 passed,
+  mypy 97.
+- Sync v1; EmbeddingRef-bound; no scope/ACL; ABC not structural Protocol.
