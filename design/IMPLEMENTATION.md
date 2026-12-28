@@ -2068,3 +2068,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   mypy 98.
 - Changing archive_id isolates sessions; migration target configured scope;
   blank env default legacy; wrapper normalizes harness entity archive_id.
+
+
+## Archive-scoped vectors
+
+- `hellen-storage` `6298aa6`: EmbeddingRef.archive_id; ExactVectorIndex
+  composite archive/model/hash; archive-aware search/delete/clear/stats;
+  builder archive scope/all; shared artifact per archive; tests 131,
+  mypy 102.
+- Default legacy; delete no all; all-scope dimension mismatch fail-closed;
+  source_hashes global; scanned global; rebuild whole.
