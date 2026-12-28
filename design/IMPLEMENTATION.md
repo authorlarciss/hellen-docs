@@ -2102,3 +2102,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   tombstone lookup/include_deleted, state/archive/kind/rev CAS validation,
   DomainError return, preserves refs/facets; tests; mypy 91.
 - Restore rev increments; cross-archive/parent/cascade not included.
+
+
+## Archive-scoped entities endpoint
+
+- `hellen-runtime` `63546fd`: GET /api/v1/archives/{id}/entities read-only
+  list/kind/q/include_deleted/pagination; scoped engine; catalog reserved 404;
+  safe payload; tests 212, mypy 99.
+- Existence entity-or-card; per-request engine; O(N) Python filter; no max
+  limit; q not FTS; updated_at heuristic.
