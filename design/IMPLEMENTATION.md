@@ -2030,3 +2030,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   ArchiveCatalog cards in hellen.catalog reserved archive; tests; mypy 89.
 - Engine scope fixed per engine; schema shared; catalog re-wrap; deleted
   status not tombstone.
+
+
+## Archive-scoped similar_to
+
+- `hellen-axis` `b894790`, `hellen-storage` `08b7fcc`: SimilarHit.archive_id;
+  similar_to archive_id default legacy/None all; where scope intersection;
+  deterministic tie-break; cross-archive same id; tests 197/123; mypy 117/101.
+- Full scan; no ACL; JSON/SQLite in-memory; legacy bridge not extended.
