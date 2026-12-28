@@ -266,3 +266,10 @@ G (vectors).
 - UI 0.4.4, desk 0.4.9; AppImage `Hellen-0.4.9.AppImage` sha256 `71de7a7ca46b448e4151f857262b805ded8b00bfcd065aa7b3187d2744590d7e`;
 - sidecar `8979e9fb70a4cfc6e8fd36e7e2c3ba831bae7700af8c6f31390aa4ccea41a8e6`;
 - archive catalog lifecycle SSE; capabilities=33.
+
+
+## Release 0.4.10
+
+- desk 0.4.10; AppImage `Hellen-0.4.10.AppImage` sha256 `d7fd81e5e07803c39881ee2f3691034a2e616e0b6b23c1c3e4e592dcf5bda952`;
+- sidecar `5486fac12824dc75fed30362970dfcf849d8ec13ee2538247be138e7be45c76b`;
+- archive scope fix session legacy/catalog hellen.catalog; capabilities=33.
