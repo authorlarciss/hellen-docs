@@ -2038,3 +2038,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   similar_to archive_id default legacy/None all; where scope intersection;
   deterministic tie-break; cross-archive same id; tests 197/123; mypy 117/101.
 - Full scan; no ACL; JSON/SQLite in-memory; legacy bridge not extended.
+
+
+## Runtime session/catalog scope fix
+
+- `hellen-runtime` `c56758f`: split session_engine legacy vs catalog_engine
+  hellen.catalog on shared storage/registry; session/agent/entities on legacy,
+  cards catalog; one-time migration of non-card catalog entities; regression
+  tests 207 passed, mypy 97.
+- Migration batch fail-safe, conflicts retained; sessions no longer in catalog.
