@@ -1954,3 +1954,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   skip/fail-closed, source_hashes; tests 103 passed, mypy 99.
 - Full scan O(n); tombstones/object binding/source_hash/normalized/residual
   gaps; in-memory only.
+
+
+## Archive identity/card DTO foundation
+
+- `hellen-agora` `269bc54`: ArchiveId, ObjectRef canonical URI/legacy/conversion/
+  collision keys, ArchiveCard DTO/status/immutable-stats/update; tests;
+  mypy 85.
+- Catalog storage/agora integration not yet; URI format provisional.
