@@ -1888,3 +1888,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `hellen-ui` `992af44`: notes API client/panel/filters/create/edit/revise,
   SSE note events, PATCH proxy; JS 38 tests, pytest 39.
 - No all-notes filter; debounce only; no DOM tests.
+
+
+## Bwrap seccomp
+
+- `hellen-harness` `98044b6`: optional libseccomp BPF via ctypes, deny
+  dangerous syscalls, memfd --seccomp/pass_fds; auto degradation warnings or
+  required fail-closed; tests fake/real ptrace deny; mypy 254.
+- Landlock still absent; danger bypasses bwrap/seccomp; default auto degrades
+  without libseccomp.
