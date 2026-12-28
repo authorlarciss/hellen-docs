@@ -2058,3 +2058,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `hellen-runtime` `cde0009`: tests aligned only.
 - Old data not migrated; entry point hellen.session; local compaction schema
   remains separate legacy layer.
+
+
+## Runtime archive scope config
+
+- `hellen-runtime` `ff1fe45`: HELLEN_ARCHIVE_ID/--archive-id/Runtime arg,
+  default legacy, validation/reserved catalog; session_engine scope config;
+  catalog fixed hellen.catalog; metadata session_archive_id; tests 209,
+  mypy 98.
+- Changing archive_id isolates sessions; migration target configured scope;
+  blank env default legacy; wrapper normalizes harness entity archive_id.
