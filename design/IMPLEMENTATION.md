@@ -1912,3 +1912,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `hellen-runtime` `568043d`: notes owner participant requires active agent;
   unknown 404, user/non-agent/disabled 400; create/list/get/update/revise;
   shared/legacy unchanged; tests 201 passed, mypy 93.
+
+
+## Browser DNS pinning proxy
+
+- `hellen-harness` `d4b6cf4`: BrowserPinningProxy HTTP/CONNECT with
+  allowlist/SSRF/DNS pin, safe logs; Playwright --proxy-server integration;
+  tests; mypy 256.
+- Pinning only proxied traffic; QUIC/WebRTC/direct sockets residual; loopback
+  proxy unauthenticated; TLS untouched.
