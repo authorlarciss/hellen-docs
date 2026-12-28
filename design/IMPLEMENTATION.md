@@ -1928,3 +1928,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `hellen-ui` `5c459e5`: unified 3-column grid all modes; right session panel
   visible in Agent/Archive/Editor/Settings; archive/editor context sections;
   chat-only hidden outside agent; tests JS 38/pytest 39.
+
+
+## EmbeddingRef and exact vector index
+
+- `hellen-storage` `2d3e3d6`: EmbeddingRef metadata/helpers; ExactVectorIndex
+  in-memory cosine, model/dimension isolation, filters/min_score/rebuild;
+  tests 94 passed, mypy 95.
+- No IVectorIndex/persistent/ANN/ACL/ObjectRef binding; sparse/int8 decode
+  separate; rebuild needs vectors.
