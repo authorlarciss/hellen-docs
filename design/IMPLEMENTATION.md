@@ -1980,3 +1980,10 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   capabilities/metadata; tests 203 passed, mypy 95.
 - PATCH requires expected_rev; sessions scopes denied; shared storage with
   sessions; N+1 total/rev; lazy manifest sync.
+
+
+## UI archive catalog
+
+- `hellen-ui` `7868bdc`: ArchivePanel catalog cards/filters/sort/pagination/
+  create/edit/delete/restore/stats CAS; right archive-context; fallback;
+  JS 40 tests, pytest 40; no DOM tests.
