@@ -1881,3 +1881,10 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   active_only, events, capabilities; tests 201 passed, mypy 93.
 - Owner syntactic only; default author user; text in events; top-level lookup
   scans sessions; no UI.
+
+
+## UI notes private memory
+
+- `hellen-ui` `992af44`: notes API client/panel/filters/create/edit/revise,
+  SSE note events, PATCH proxy; JS 38 tests, pytest 39.
+- No all-notes filter; debounce only; no DOM tests.
