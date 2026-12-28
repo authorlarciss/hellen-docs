@@ -2111,3 +2111,10 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   safe payload; tests 212, mypy 99.
 - Existence entity-or-card; per-request engine; O(N) Python filter; no max
   limit; q not FTS; updated_at heuristic.
+
+
+## UI archive-scoped entities
+
+- `hellen-ui` `10519cc`: selecting archive card loads /archives/{id}/entities
+  into object list; scope pill/deselect/include_deleted; fallback; JS 40, pytest 40.
+- No DOM tests; SSE catalog reload doesn't refresh scoped object list.
