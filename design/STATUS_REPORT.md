@@ -223,3 +223,10 @@ hellen-desk      c9a1c6f release: desk 0.3.0
 - AppImage `Hellen-0.4.6.AppImage` sha256 `453818b9970aeb77fc5451225fe46d826c1551625be3f4aa71df65cbb0114f12`;
 - sidecar `b27d0ade0fc785a3b4f840fdc597b0e402b752e72913786f68b7f72ab34287d5`;
 - MCP SSE server-initiated requests; smoke capabilities=32.
+
+
+## Release 0.4.7
+
+- UI 0.4.2, desk 0.4.7; AppImage `Hellen-0.4.7.AppImage` sha256 `c0c5f0d047f9fba2ef54e727fc2675c8bac65e2d013266ec1d8518ffc3a3403c`;
+- sidecar `d23c7dbc01e1f511a6a153c988dc068b80bff1c073e244e441aa0ce5a5313457`;
+- right panel all modes, browser DNS pinning proxy, notes owner validation; capabilities=32.
