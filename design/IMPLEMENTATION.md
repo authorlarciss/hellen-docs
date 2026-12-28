@@ -1994,3 +1994,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `hellen-ui` `07f09eb`: subscribe archive.card.* events, debounced catalog/
   selected reload, fallback; JS 40 tests, pytest 40.
 - Runtime events pending; no DOM tests.
+
+
+## Archive card lifecycle events
+
+- `hellen-runtime` `719514f`: archive.card.created/updated/deleted/restored/
+  stats_updated events with safe payload; failures no events; tests
+  204 passed, mypy 96.
+- Events runtime-only, non-persistent; publish after persistence.
