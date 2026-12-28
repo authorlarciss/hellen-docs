@@ -202,3 +202,51 @@ cd ~/Projects/Hellenic/hellen-agora && .venv/bin/python -m pytest -q
 cd ~/Projects/Hellenic/hellen-storage && .venv/bin/python -m pytest -q
 cd ~/Projects/Hellenic/hellen-ui && .venv/bin/python -m pytest -q
 ```
+
+
+## Handoff 2026-12-28 (после 0.4.6)
+
+Текущие head-коммиты:
+
+```text
+hellen-docs     395b499 docs: browser pinning proxy d4b6cf4
+hellen-harness  d4b6cf4 feat: add browser DNS pinning proxy
+hellen-runtime  568043d fix: harden notes owner validation for active agent participants
+hellen-agora    13fedb5 fix: allow additive archive axis vocabulary evolution
+hellen-storage  9c0ef39 feat: add blob inventory, stats and GC
+hellen-ui       541d109 release: UI 0.4.1 notes panel
+hellen-desk     c34a114 docs: record 0.4.6 hashes
+```
+
+Что уже есть:
+
+- tool contract: observation store/atomic write, audit fail-closed/best-effort,
+  output_schema, idempotency cache, spill_ref/runtime blob sink,
+  annotations/parallel_safe/max_result_bytes, quotas/concurrency, token
+  truncation, grants/escalation;
+- tools: workspace, web.fetch/search, image.read, shell.exec/jobs,
+  browser + DNS pinning proxy, MCP stdio/HTTP/TLS/OAuth/proxy/resources/prompts/
+  SSE server requests, LSP, agent.invoke, desktop tool family + X11;
+- shell sandbox: bwrap home masking/cap-drop/userns, seccomp BPF, modes
+  read-only/workspace-write/danger-full-access, rlimits;
+- multi-agent: participants, turn owner/sender, durable inbox + safe-point
+  user_input, invocations, interruptible agent wait, owner-scoped
+  dyn/summary/compaction, auto DynSummary, notes/private memory;
+- runtime: unified API/SSE/configs, shell jobs API, blob stats/GC, compaction
+  events, notes API, turn lifecycle/participant serialization;
+- UI: 3-column shell, approvals, participants/@mentions, inbox, invocations,
+  compactions, shell jobs, notes, turn lifecycle, model/dyn settings;
+- storage/agora: blob GC, additive axis vocabulary migration (old data_dir
+  from pre-0.4.1 starts on 0.4.1+);
+- релизы: desk 0.4.6, AppImage `Hellen-0.4.6.AppImage`.
+
+Следующие шаги (если контекст сброшен):
+
+1. UI: правая панель параметров во всех 3 режимах (в работе `runtime-clients`),
+   доработка Архива/Редактора.
+2. shell: Landlock (сейчас bwrap+seccomp+rlimits+modes).
+3. browser: pinning proxy уже есть; residual QUIC/WebRTC/direct sockets.
+4. MCP: HTTP/2 (сейчас HTTP/1.1 proxy/TLS/OAuth/SSE).
+5. multi-agent: parallel per-participant leases; durable ack/InboxItem
+   archive; run-complete top-level Turn.
+6. UI DOM/E2E; release 0.4.7 после накопленных изменений.
