@@ -1987,3 +1987,10 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `hellen-ui` `7868bdc`: ArchivePanel catalog cards/filters/sort/pagination/
   create/edit/delete/restore/stats CAS; right archive-context; fallback;
   JS 40 tests, pytest 40; no DOM tests.
+
+
+## UI archive catalog SSE
+
+- `hellen-ui` `07f09eb`: subscribe archive.card.* events, debounced catalog/
+  selected reload, fallback; JS 40 tests, pytest 40.
+- Runtime events pending; no DOM tests.
