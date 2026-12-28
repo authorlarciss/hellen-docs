@@ -2021,3 +2021,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   tests 196/119; mypy 116/100.
 - QueryResult raw ids, similar_to not scoped, same-archive refs only,
   address legacy; next Agora ObjectRef/query scope.
+
+
+## Phase A Agora archive scope
+
+- `hellen-agora` `504076a`: ArchiveEngine archive_id scope/storage calls/
+  validation; StorageAdapter archive-aware; ObjectRef.from_entity;
+  ArchiveCatalog cards in hellen.catalog reserved archive; tests; mypy 89.
+- Engine scope fixed per engine; schema shared; catalog re-wrap; deleted
+  status not tombstone.
