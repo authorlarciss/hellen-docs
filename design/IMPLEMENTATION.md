@@ -2094,3 +2094,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   set_null/cascade with limits/cycle-safe/soft literal policies; tests; mypy 90.
 - Non-transactional rollback best-effort; cross-archive not enforced; soft
   default restrict unless explicit retain.
+
+
+## Tombstone restore
+
+- `hellen-agora` `f920ff1`: ArchiveEngine.restore with WRITE scope,
+  tombstone lookup/include_deleted, state/archive/kind/rev CAS validation,
+  DomainError return, preserves refs/facets; tests; mypy 91.
+- Restore rev increments; cross-archive/parent/cascade not included.
