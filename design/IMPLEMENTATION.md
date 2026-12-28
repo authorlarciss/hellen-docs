@@ -1945,3 +1945,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   VectorHit/Stats/Filter; ExactVectorIndex implements; tests 98 passed,
   mypy 97.
 - Sync v1; EmbeddingRef-bound; no scope/ACL; ABC not structural Protocol.
+
+
+## Artifact-backed vector index builder
+
+- `hellen-storage` `8b5f715`: ArtifactVectorIndexBuilder rebuild from storage
+  artifacts/entities/derivation, float32, multiple models/chunks, on_error
+  skip/fail-closed, source_hashes; tests 103 passed, mypy 99.
+- Full scan O(n); tombstones/object binding/source_hash/normalized/residual
+  gaps; in-memory only.
