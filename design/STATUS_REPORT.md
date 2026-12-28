@@ -294,3 +294,10 @@ G (vectors).
 - desk 0.4.13; AppImage `Hellen-0.4.13.AppImage` sha256 `f17cfb11fdc3428c07fddd19ae18887f1f409b8319255b19d1ba91f4b7a72795`;
 - sidecar `e69a91383c25bf4277aeaf572f4ac4657195bccfd4d9cba0f1570e052f0a7995`;
 - reference policy metadata + on_delete enforcement; capabilities=33.
+
+
+## Release 0.4.14
+
+- UI 0.4.5, desk 0.4.14; AppImage `Hellen-0.4.14.AppImage` sha256 `17cca4b47bd67fa25f889c3b7cfeedb496d626fe297d57157197508a74f4c64e`;
+- sidecar `199897ee97d931df70e0c1ad4167d78369a13d4815da1211988b1c0893a5fa94`;
+- archive-scoped entities API/UI; capabilities=34.
