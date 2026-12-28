@@ -280,3 +280,10 @@ G (vectors).
 - desk 0.4.11; AppImage `Hellen-0.4.11.AppImage` sha256 `68d5c05060dfccc01955d3dc5cfd58273fa93a06dccaf4646b9ff0e59a38a988`;
 - sidecar `c8efca54bf78e0c43cd2321b6c758e228ca0ec2a354491d768fc18c4afea8109`;
 - canonical hellen.session type; capabilities=33.
+
+
+## Release 0.4.12
+
+- desk 0.4.12; AppImage `Hellen-0.4.12.AppImage` sha256 `dd793bce0d8de935131f9b850654d026b254859c046d706bda6154863ee96ada`;
+- sidecar `ea631aeeb4e2743a60df789de875edefc962997d6c32658a938af8e41c72b3e3`;
+- runtime archive scope config; archive-scoped vectors; capabilities=33.
