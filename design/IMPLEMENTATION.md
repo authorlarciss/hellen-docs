@@ -2047,3 +2047,14 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   cards catalog; one-time migration of non-card catalog entities; regression
   tests 207 passed, mypy 97.
 - Migration batch fail-safe, conflicts retained; sessions no longer in catalog.
+
+
+## Phase C: canonical hellen.session type
+
+- `hellen-harness` `252f989`: manifest type_id=session; canonical kinds/axes
+  hellen.session.*; ArchiveSessionStore/AgentStore/compactions constants;
+  aliases AGENT_ARCHIVE_*; old hellen.agent schema additive preserved;
+  tests/mypy 256.
+- `hellen-runtime` `cde0009`: tests aligned only.
+- Old data not migrated; entry point hellen.session; local compaction schema
+  remains separate legacy layer.
