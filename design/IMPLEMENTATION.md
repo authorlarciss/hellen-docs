@@ -1962,3 +1962,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   collision keys, ArchiveCard DTO/status/immutable-stats/update; tests;
   mypy 85.
 - Catalog storage/agora integration not yet; URI format provisional.
+
+
+## Archive catalog service
+
+- `hellen-agora` `9fd3c2b`: hellen.archive manifest/archive_card axes;
+  ArchiveCatalog create/get/list/update/delete/restore/stats CAS, reserved
+  catalog id, filters/sort/pagination; tests; mypy 88.
+- Cards share common storage engine; delete=status not tombstone; Python-side
+  filter/sort; manifest not entry point.
