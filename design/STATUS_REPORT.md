@@ -252,3 +252,10 @@ G (vectors).
   - `ArtifactVectorIndexBuilder` rebuild from storage artifacts/entities.
 - Next code phases: A archive_id partition/ObjectRef, B archive catalog cards,
   C hellen.session migration, D refs/parent DAG, E ACL query, F import/export.
+
+
+## Release 0.4.8
+
+- UI 0.4.3, desk 0.4.8; AppImage `Hellen-0.4.8.AppImage` sha256 `cc950bd0988b454e929178d9ef1ecc184407571c33bce687264a5aa605bf0055`;
+- sidecar `cf4393620e2766a8550670c6a4001495f276ba6633c5311d2ce30c0170c58a47`;
+- archive catalog cards API/UI; capabilities=33.
