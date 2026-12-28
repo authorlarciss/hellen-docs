@@ -1971,3 +1971,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   catalog id, filters/sort/pagination; tests; mypy 88.
 - Cards share common storage engine; delete=status not tombstone; Python-side
   filter/sort; manifest not entry point.
+
+
+## Runtime archive catalog API
+
+- `hellen-runtime` `989ee66`: /api/v1/archives CRUD/CAS/stats/restore,
+  filters/sort/pagination, reserved catalog, scopes archive.read/write,
+  capabilities/metadata; tests 203 passed, mypy 95.
+- PATCH requires expected_rev; sessions scopes denied; shared storage with
+  sessions; N+1 total/rev; lazy manifest sync.
