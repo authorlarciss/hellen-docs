@@ -230,3 +230,13 @@ hellen-desk      c9a1c6f release: desk 0.3.0
 - UI 0.4.2, desk 0.4.7; AppImage `Hellen-0.4.7.AppImage` sha256 `c0c5f0d047f9fba2ef54e727fc2675c8bac65e2d013266ec1d8518ffc3a3403c`;
 - sidecar `d23c7dbc01e1f511a6a153c988dc068b80bff1c073e244e441aa0ce5a5313457`;
 - right panel all modes, browser DNS pinning proxy, notes owner validation; capabilities=32.
+
+
+## Архитектурный план archive system
+
+Зафиксированы ADR-0012..0015 и `design/product/archive-system-plan.md`:
+каталог архивов/карточки, `hellen.session`, archive_id partition, ObjectRef,
+parent DAG, reference classes/tombstones, values/terms/recursion boundary,
+vectors as artifacts + vector index. Следующие кодовые этапы: A (archive_id
+partition), B (catalog), C (session type/migration), D (references/parent),
+G (vectors).

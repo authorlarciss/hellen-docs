@@ -256,3 +256,18 @@ hellen-desk     c34a114 docs: record 0.4.6 hashes
 5. multi-agent: parallel per-participant leases; durable ack/InboxItem
    archive; run-complete top-level Turn.
 6. UI DOM/E2E; release 0.4.7 после накопленных изменений.
+
+
+## ADR-0012..0015 (архив как система)
+
+- ADR-0012: каталог архивов `hellen.archive/archive_card`; `hellen.agent` →
+  `hellen.session` (legacy read-path, opt-in migration).
+- ADR-0013: архив-контейнер нескольких типов, ObjectRef
+  `(archive_id,kind,id)`, parent DAG, hard/soft refs, on_delete/tombstones,
+  default archive-scope query, cross-archive ACL, import/export/relocation.
+- ADR-0014: values/terms/objects/schema; не все оси reference;
+  controlled vocabulary Terms, axis `value_kind`, schema/value/creation/
+  traversal barriers против рекурсии.
+- ADR-0015: vectors/embeddings — derived artifacts + rebuildable sidecar
+  index, не оси/объекты; model_key/source_hash/chunks/ACL/hybrid search.
+- План: `design/product/archive-system-plan.md` (этапы A–H).
