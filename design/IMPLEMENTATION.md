@@ -2011,3 +2011,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   memory/json/sqlite; tests 190/113; mypy 116/100.
 - Key layout still raw EntityId: same id across archives overwrites; composite
   partition/reference/get/ACL default archive scope next.
+
+
+## Phase A composite archive partition
+
+- `hellen-axis` `7a8ba17`, `hellen-storage` `49fd243`: composite
+  (archive_id, EntityId) keys Memory/Json/Sqlite, archive-aware CRUD/query/
+  references, legacy JSON/SQLite migration, cross-archive same id coexist;
+  tests 196/119; mypy 116/100.
+- QueryResult raw ids, similar_to not scoped, same-archive refs only,
+  address legacy; next Agora ObjectRef/query scope.
