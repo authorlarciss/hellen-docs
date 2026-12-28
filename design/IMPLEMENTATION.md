@@ -2078,3 +2078,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   mypy 102.
 - Default legacy; delete no all; all-scope dimension mismatch fail-closed;
   source_hashes global; scanned global; rebuild whole.
+
+
+## Reference policy metadata
+
+- `hellen-axis` `238bfa9`, `hellen-storage` `aeb92d1`: AxisDefinition
+  ref_class/ref_archive_scope/on_delete, codec defaults, hard/soft validation;
+  tests 208/135; mypy 118/103.
+- archive_scope=any and on_delete metadata-only; cross-archive/cascade next.
