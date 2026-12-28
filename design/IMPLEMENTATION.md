@@ -2086,3 +2086,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   ref_class/ref_archive_scope/on_delete, codec defaults, hard/soft validation;
   tests 208/135; mypy 118/103.
 - archive_scope=any and on_delete metadata-only; cross-archive/cascade next.
+
+
+## on_delete enforcement
+
+- `hellen-agora` `55155d5`: ArchiveEngine.delete preflight restrict/retain/
+  set_null/cascade with limits/cycle-safe/soft literal policies; tests; mypy 90.
+- Non-transactional rollback best-effort; cross-archive not enforced; soft
+  default restrict unless explicit retain.
