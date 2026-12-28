@@ -259,3 +259,10 @@ G (vectors).
 - UI 0.4.3, desk 0.4.8; AppImage `Hellen-0.4.8.AppImage` sha256 `cc950bd0988b454e929178d9ef1ecc184407571c33bce687264a5aa605bf0055`;
 - sidecar `cf4393620e2766a8550670c6a4001495f276ba6633c5311d2ce30c0170c58a47`;
 - archive catalog cards API/UI; capabilities=33.
+
+
+## Release 0.4.9
+
+- UI 0.4.4, desk 0.4.9; AppImage `Hellen-0.4.9.AppImage` sha256 `71de7a7ca46b448e4151f857262b805ded8b00bfcd065aa7b3187d2744590d7e`;
+- sidecar `8979e9fb70a4cfc6e8fd36e7e2c3ba831bae7700af8c6f31390aa4ccea41a8e6`;
+- archive catalog lifecycle SSE; capabilities=33.
