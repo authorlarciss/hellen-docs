@@ -1864,3 +1864,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   capabilities; danger denied default; tests 199 passed, mypy 92.
 - Danger config allowed until probe/tool; partial rlimits mapping resets other
   limits; metadata additive; no UI.
+
+
+## Private memory notes
+
+- `hellen-harness` `8712f1f`: Note DTO/owner/author/supersedes; archive note
+  axes/store owner isolation/mutable+revise; SessionService/AgentRuntime API;
+  context notes block shared+own private; tests; mypy 253.
+- Dual mutation paths; note axes require additive schema sync (Agora supports);
+  runtime/UI not wired.
