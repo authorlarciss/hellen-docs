@@ -1921,3 +1921,10 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   tests; mypy 256.
 - Pinning only proxied traffic; QUIC/WebRTC/direct sockets residual; loopback
   proxy unauthenticated; TLS untouched.
+
+
+## UI right panel all modes
+
+- `hellen-ui` `5c459e5`: unified 3-column grid all modes; right session panel
+  visible in Agent/Archive/Editor/Settings; archive/editor context sections;
+  chat-only hidden outside agent; tests JS 38/pytest 39.
