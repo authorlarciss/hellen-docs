@@ -1873,3 +1873,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   context notes block shared+own private; tests; mypy 253.
 - Dual mutation paths; note axes require additive schema sync (Agora supports);
   runtime/UI not wired.
+
+
+## Runtime notes API
+
+- `hellen-runtime` `8daad1a`: notes CRUD/revise, owner visibility,
+  active_only, events, capabilities; tests 201 passed, mypy 93.
+- Owner syntactic only; default author user; text in events; top-level lookup
+  scans sessions; no UI.
