@@ -2002,3 +2002,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   stats_updated events with safe payload; failures no events; tests
   204 passed, mypy 96.
 - Events runtime-only, non-persistent; publish after persistence.
+
+
+## Phase A first slice: archive_id metadata/filter
+
+- `hellen-axis` `bd918a8`, `hellen-storage` `d06acc1`: Entity.archive_id
+  default legacy, validation, codec roundtrip, storage/query filters,
+  memory/json/sqlite; tests 190/113; mypy 116/100.
+- Key layout still raw EntityId: same id across archives overwrites; composite
+  partition/reference/get/ACL default archive scope next.
