@@ -1905,3 +1905,10 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   (ping auto, handler, -32601, response POST best-effort, redaction,
   server_requests/errors); tests; mypy 255.
 - Response POST inline bounded; best-effort errors; stdio handler unchanged.
+
+
+## Notes owner validation hardening
+
+- `hellen-runtime` `568043d`: notes owner participant requires active agent;
+  unknown 404, user/non-agent/disabled 400; create/list/get/update/revise;
+  shared/legacy unchanged; tests 201 passed, mypy 93.
