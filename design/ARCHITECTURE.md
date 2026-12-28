@@ -49,7 +49,7 @@
 | **alphabet** | Address, Provenance, Kind, Capability; общий словарь | не хранит, не фильтрует |
 | **axis** | оси/фасеты/объекты, фильтрация, сортировка | не знает, как и где хранить |
 | **storage** | физическое хранилище: объекты, ревизии, CAS/lease, append-only constraints, blob-копии, доступ к axis | не знает плагинов и LLM |
-| **agora** | archive engine: хост `archive.type`, команды, связи, import/export, scopes/actors | не знает LLM и `hellen-harness` |
+| **agora** | archive engine: хост `archive.type`, каталог архивов, команды, identity/связи/parent DAG, ACL/visibility, import/export | не знает LLM и `hellen-harness` |
 | **archive.type*** | schema типа архива: object kinds, оси, связи, шаблоны, views, projections | не выбирает физический backend |
 | **hellen-harness** | runtime-обработчик агентов: цикл, model/tool plugins, context, compaction | не пишет настройки сессии и старые turn-ы |
 | **hellen.model*** | LLM provider: complete/stream/tools/usage/tokenizer/context/window + UI schema | не хранит данные и секреты в архиве |
@@ -86,7 +86,8 @@ core, может описывать несколько object kinds.
 
 ## 5. Архив и сессии
 
-`archive.type: agent` — плагин Agora, который описывает:
+Канонический тип сессии — `hellen.session` (ADR-0012); `hellen.agent` —
+legacy-тип чтения для существующих архивов. Тип описывает:
 
 - `Session`, `Participant`, `Exchange`, `Turn`, `Step`, `InboxItem`,
   `ToolCall`, `Approval`;
@@ -185,32 +186,50 @@ Static не делает per-pair dyn, но допускает ручную ко
 - Agora резолвит три уровня: object model (type/kind), facets (axis),
   concrete object (id/title/filename) — и передаёт в axis/storage
   abstract-объекты.
-- `Archive` — экземпляр с `archive_id` и своей `ArchiveTypeConfig`; один
-  type plugin может иметь несколько архивов с разными осями/шаблонами.
-- Cross-archive references разрешены явно, по умолчанию query не смешивает
-  архивы.
-- Disabled type/plugin не удаляется; объекты остаются для миграции.
+- `Archive` — экземпляр-контейнер с `archive_id`, `primary_type_id` и
+  `type_bindings`; может владеть объектами нескольких типов/манифестов.
+  `ArchiveTypeConfig` хранится per `(archive_id, type_id)`; один type
+  plugin может иметь несколько архивов с разными осями/шаблонами.
+- Identity объекта — `(archive_id, kind, id)`; `id` уникален в архиве и не
+  переиспользуется; kind принадлежит ровно одному типу.
+- Cross-archive references/parent разрешены явно (`archive_scope` + ACL),
+  по умолчанию query не смешивает архивы; скрытая цель даёт `unavailable`
+  без утечки существования.
+- Любой объект может быть родителем: `core.parent` — multi-DAG (multiple
+  parents/корни разрешены, self/циклы запрещены); доменные
+  `turn_parent`/`parent_session` остаются отдельными reference-осями.
+- Reference-оси объявляют `ref_class: hard|soft` и `on_delete:
+  restrict|cascade|set_null|retain`; удаление — tombstone для deletable
+  kinds, входящие ссылки сохраняются как `target_deleted`, restore
+  возвращает `resolved`.
+- Каталог (`hellen.archive`/`archive_card`) живёт в резервном системном
+  catalog archive, не внутри описываемого архива и не рекурсивен
+  (ADR-0012/0013).
+- Disabled type/plugin не удаляется; объекты остаются для миграции,
+  запись/миграция блокируется, read-only доступ по политике.
 - Локализация — display labels клиента/plugin; ID/kind/axis не
   локализуются; title и filename — отдельные поля, не identity.
 
 ### Kind invariants
 
 Manifest объявляет mutation/scope/branch/compact/delete/operations/fields/
-invariants. Declarative — база; type hook (pure, Agora) — для cross-object/
-custom. Storage проверяет generic immutable/append-only/CAS/unique/reference;
-Agora — auth/ACL/manifest/hook. `context_policy` может переопределяться
-TypeConfig, security invariants — нет. Миграция invariants — явная.
+invariants, а reference-оси — `ref_class`/`archive_scope`/`on_delete`.
+Declarative — база; type hook (pure, Agora) — для cross-object/custom.
+Storage проверяет generic immutable/append-only/CAS/unique/reference/
+tombstone; Agora — auth/ACL/visibility/manifest/hook/parent-DAG cycle check.
+`context_policy` может переопределяться TypeConfig, security invariants —
+нет. Миграция invariants — явная (kind/axis rename = новый id + миграция).
 
 ### TypeConfig и настраиваемые оси
 
 `ArchiveTypeManifest` задаёт object kinds/relations/invariants/default axes.
 `ArchiveTypeConfig` хранит пользовательскую конфигурацию осей/шаблонов/
-views/projections для конкретного архива/типа. Плагин поставляет defaults
-и валидаторы, пользователь может добавлять/менять оси. Для agent-типа
-Session/Turn/инварианты фиксированы, дополнительные оси — настраиваемые.
-Для video-типа object kinds Video/Collection/Person фиксированы, а axes
-(title, duration, mood, series...) настраиваются. Физический backend
-выбирает storage, не type plugin.
+views/projections для конкретного `(archive_id, type_id)`. Плагин
+поставляет defaults и валидаторы, пользователь может добавлять/менять оси.
+Для session-типа Session/Turn/инварианты фиксированы, дополнительные оси —
+настраиваемые. Для video-типа object kinds Video/Collection/Person
+фиксированы, а axes (title, duration, mood, series...) настраиваются.
+Физический backend выбирает storage, не type plugin.
 
 ## 6. Агент и модели
 
@@ -303,7 +322,8 @@ bootstrap и постепенной замене storage/archive engine.
 
 ## 10. Открытые вопросы
 
-- `archive.type` ABI: schema/templates/views/projections/versioning.
+- `archive.type` ABI: schema/templates/views/projections/versioning
+  (identity, container, parent DAG, reference classes, catalog — ADR-0012/0013).
 - Generic `params` vs типизированные axes для ModelProfile.
 - Audit изменяемых настроек: ревизии storage или отдельная audit-таблица.
 - Границы blob/media storage.

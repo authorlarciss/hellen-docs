@@ -72,6 +72,29 @@
 - не знает LLM и не импортирует `hellen-harness`;
 - старого read-only Agora-шлюза больше нет; read-only = scope клиента.
 
+### Архив как контейнер (ADR-0012/0013)
+
+- канонический тип сессии `hellen.session`; `hellen.agent` — legacy-тип
+  чтения до opt-in миграции; каталог `hellen.archive`/`archive_card` — в
+  резервном системном catalog archive (не внутри архива, не рекурсивен);
+- `Archive` — контейнер с `archive_id`, `primary_type_id`, `type_bindings`;
+  может владеть объектами нескольких типов; `ArchiveTypeConfig` per
+  `(archive_id, type_id)`;
+- identity объекта — `(archive_id, kind, id)`; id уникален в архиве и не
+  переиспользуется; kind принадлежит одному типу;
+- любой объект может быть родителем: `core.parent` — multi-DAG (multiple
+  parents/корни ок, self/циклы запрещены, кросс-архивный parent явный);
+  доменные `turn_parent`/`parent_session` остаются отдельными осями;
+- ссылки: `ref_class: hard|soft`, `archive_scope: same|any|list`,
+  `on_delete: restrict|cascade|set_null|retain`; удаление — tombstone,
+  входящие ссылки сохраняются как `target_deleted`, restore возвращает
+  `resolved`; `restrict` default для hard/parent;
+- query по умолчанию ограничен архивом; cross-archive query/traversal —
+  явный scope + ACL; hidden target → `unavailable` без утечки;
+- import/export/relocation сохраняют identity/ссылки или явно remap/
+  unresolved; миграция `hellen.agent`→`hellen.session` — backup/dry-run/
+  rollback + alias-map; disabled type сохраняет объекты, блокирует запись.
+
 ### Ledger и bridge удалены
 
 - `hellen-ledger` и `hellen-bridge` в целевой модели отсутствуют;
@@ -85,14 +108,15 @@
   turn-ы;
 - проверка в archive engine/storage/типе, не в коде агента.
 
-### Сессии = archive.type: agent
+### Сессии = archive.type: hellen.session (legacy hellen.agent)
 
-- Session, Exchange, Turn, Step, ToolCall, Approval, Pin, Summary,
-  CompactionCheckpoint, ModelProfile, ProjectRef;
+- Session, Participant, Exchange, Turn, Step, ToolCall, Approval, Pin,
+  Summary, CompactionCheckpoint, ModelProfile, ProjectRef;
 - `archive.type` описывает набор object kinds, осей, связей, шаблонов,
   views/projections; не выбирает физический backend;
-- `archive.type: agent` не импортирует `hellen-harness`;
-- `hellen-harness` зависит от agora и archive.type: agent;
+- `archive.type: hellen.session` (legacy `hellen.agent`) не импортирует
+  `hellen-harness`;
+- `hellen-harness` зависит от agora и archive.type: session/legacy agent;
 - один дистрибутив может содержать два entry point; без агента оба не
   устанавливаются.
 
@@ -100,8 +124,8 @@
 
 - `hellen.model` — плагин поведения: complete/stream/tools/usage/tokenizer/
   context_window/max_output + UI schema параметров;
-- `ModelProfile` — объект archive.type: agent: provider/model, параметры,
-  capability snapshot, `credential_ref`;
+- `ModelProfile` — объект archive.type: hellen.session (legacy agent):
+  provider/model, параметры, capability snapshot, `credential_ref`;
 - секреты — в keychain, не в архиве;
 - пользователь выбирает модель/параметры через runtime → hellen-harness
   (capabilities/validation) → agora (user actor) → storage;

@@ -50,6 +50,12 @@
   `agent.invoke` и opt-in auto DynSummary реализованы; остались
   InboxItem-в-архив/транзакционный ack, parallel participants/lease,
   mutation/delete sealed checkpoint, часть source_hash/stale и UI SSE/DOM.
+- ADR-0012/0013: канон типа сессии `hellen.session` (legacy `hellen.agent`);
+  каталог `hellen.archive`/`archive_card` вне архива; архив — контейнер
+  нескольких типов, identity `(archive_id, kind, id)`, `core.parent` DAG,
+  reference classes hard/soft + `archive_scope`/`on_delete`, tombstone/
+  restore, cross-archive query только явный + ACL, opt-in миграция с
+  alias-map.
 - Pending publishers на PyPI: `hellen-harness`, `hellen-storage` (созданы
   пользователем); `hellen-agora` — тот же проект; `hellen-harness`/
   `hellen-storage` ещё не публиковались; тегов/релизов не было.

@@ -44,21 +44,32 @@ Agora резолвит все три уровня в canonical ID и перед�
 - Клиент получает локализованные labels от runtime; axis/storage получают
   canonical IDs.
 
-### Архивы как экземпляры
+### Архивы как экземпляры (уточнено ADR-0012/0013)
 
-- `Archive` instance: `archive_id`, `type_id`, plugin version, `config_id`.
-- Объекты имеют `archive_id`; глобальный object id, но query по умолчанию
-  ограничен архивом.
-- `ArchiveTypeConfig` — копия конфига на архив; UI редактирует её без
-  влияния на другие архивы и plugin defaults.
+- `Archive` instance: `archive_id`, `primary_type_id`, `type_bindings`
+  (`type_id → version`, `config_rev`, `enabled`), ACL/lifecycle.
+- Архив — контейнер: может владеть объектами **нескольких типов/**
+  манифестов; kind принадлежит ровно одному типу; объект валидируется
+  manifest'ом своего kind.
+- Identity объекта — `(archive_id, kind, id)`; `id` уникален в архиве и не
+  переиспользуется. `ArchiveTypeConfig` — per `(archive_id, type_id)`;
+  UI редактирует её без влияния на другие архивы и plugin defaults.
 - Один type plugin → много архивов с разными config/осями/шаблонами.
 - Разные object kinds (character/city/animal/chapter) — kinds внутри
   одного конфига; шаблон — projection объекта в заметку, не отдельный kind.
 - Отдельные films/edits: два архива одного plugin с разными config или
   разные type plugins; plugin code не копируется.
-- Cross-archive references: разрешены явно; у reference есть
-  `archive_scope: same|any|list`; поиск/пикер может искать по всем
-  доступным архивам; по умолчанию query/контекст не смешиваются.
+- Каталог (`hellen.archive`/`archive_card`) живёт в резервном системном
+  catalog archive и ссылается на архив по `archive_id`; не вложен в
+  описываемый архив и не рекурсивен.
+- Cross-archive references/parent разрешены явно; у reference есть
+  `ref_class: hard|soft` и `archive_scope: same|any|list`; поиск/пикер
+  может искать по всем доступным архивам; по умолчанию query/контекст не
+  смешиваются. ACL проверяется на обе стороны; скрытая цель даёт
+  `unavailable` без утечки существования.
+- Parent/child — core-реляция `core.parent` (multi) как DAG: multiple
+  parents/корни разрешены, self/циклы запрещены; доменные `turn_parent`/
+  `parent_session` остаются обычными reference-осями.
 
 ## 2. Kind invariants
 
@@ -104,21 +115,34 @@ kind:
 - Операторы range/eq; сортировка по UTC; `created_at`/`at` — UTC ms.
 - Точность ms; µs — отдельная версия/поле позже.
 
-## 4. Reference
+## 4. Reference (уточнено ADR-0013)
 
-- `target` — canonical kind или union разрешённого списка kinds.
-- Значение — `ReferenceValue(ObjectId)`; multi; cross-archive через
-  `archive_scope`.
+- `target` — canonical kind, union разрешённого списка kinds или `any`
+  (для core-реляций вроде `core.parent`).
+- Значение — `ObjectRef(archive_id, kind, id)`; legacy
+  `ReferenceValue(ObjectId)` — same-archive shorthand с проверкой kind по
+  `target` оси. multi; cross-archive только через
+  `archive_scope: same|any|list`.
+- `ref_class: hard|soft`; для каждой оси/реляции — `on_delete:
+  restrict|cascade|set_null|retain` (default hard=restrict, soft=retain).
 - Версионируется **схема/плагин целиком**, не каждая reference/target;
-  kind id стабилен.
-- Запись обычная: target kind/object должен существовать.
-- Import: `allow + mark` — разрешить dangling/pending, пометить
-  `unresolved`; после импорта/resolve — связывать.
-- Удаление: tombstone, не каскад; входящие references остаются, помечаются
-  `target_deleted`/unavailable; restore возможен.
-- Self-reference: по умолчанию не нужен; если разрешить — с защитой от
-  циклов.
-- Reverse index — core capability storage.
+  kind id стабилен; смена kind — только явная миграция.
+- Hard-ссылка: target kind/object существует, live, доступен; запись
+  dangling/kind mismatch — ошибка. Soft/import: `allow + mark` —
+  `unresolved`/`target_deleted` допустимы, после resolve связываются.
+- Удаление: tombstone (не физическое удаление) для deletable kinds;
+  входящие ссылки остаются как `target_deleted`; restore возвращает
+  `resolved`; purge только явный GC после retention и без active
+  restrict-hard ссылок. `restrict` → `REFERENCE_IN_USE`; `set_null` — только
+  optional (иначе restrict); `cascade` — явный план с проверкой
+  DELETE_FORBID/ACL/parent-DAG; `retain` оставляет tombstone-ссылку.
+- Parent/child: `core.parent` — multi-DAG; self/циклы запрещены; parent
+  hard с default `on_delete=restrict`; orphan допустим, если kind не
+  требует parent. Обычные reference-оси могут допускать циклы по политике
+  типа (cascade обязан быть cycle-safe).
+- Parent-связь хранится в ребёнке; `children` — reverse-index.
+- Reverse index — core capability storage (с tombstone-видимостью на
+  чтении).
 
 ## 5. Indexing
 
@@ -141,10 +165,14 @@ kind:
 ## Оставшиеся решения
 
 - точный формат third-party ecosystem prefix;
-- uninstall/disabled semantics: read-only/re-enable/migration flow;
+- точная URI-сериализация `ObjectRef` и совместимость со старым
+  `hellen://axis/entity/<id>`;
+- generic object visibility vs доменная `shared|participant:<id>`;
+- alias-map при миграции `hellen.agent`→`hellen.session` и его очистка;
+- триггеры/пределы автоматического cascade (особенно кросс-архивного);
 - hook API shape/timeout/error codes;
 - storage `UNIQUE` enforcement при отсутствии capability;
 - date ms vs µs;
 - FTS analyzer/tokenizer ru/en, trigram defaults, scan fallback;
 - vector format/model/weight (v2);
-- self-reference policy (default off).
+- per-object provenance версии типа при upgrade/disable.

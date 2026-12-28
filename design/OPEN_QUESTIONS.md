@@ -39,6 +39,12 @@
 - AxisLar review: сохранить axes/facets/sparsity/reference/owners/rev/
   artifacts; изменить глобальную schema на TypeConfig, добавить actor ACL
   и immutable/append-only.
+- Архив как контейнер (ADR-0012/0013): multi-type архив, identity
+  `(archive_id, kind, id)`, parent DAG (`core.parent`), reference classes
+  `hard|soft`/`archive_scope`/`on_delete`, tombstone/restore, каталог
+  `hellen.archive` вне архива, `hellen.agent`→`hellen.session` opt-in
+  миграция; открытые вопросы — URI ObjectRef, generic visibility,
+  alias-map, cascade-пределы, per-object type version.
 
 ## P0 — решить сейчас
 
