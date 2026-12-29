@@ -2437,3 +2437,10 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   index hits binding/fallback; metadata/capabilities; tests 239, mypy 116.
 - Index rebuilt at bootstrap only; no live write-through; closed index
   fallback; invalid path fail-fast; skip corrupt; shared artifacts dedup.
+
+
+## Vector index rebuild endpoint
+
+- `hellen-runtime` `675c8d9`: POST /vector-index/rebuild settings.write;
+  rebuild all artifacts on_error skip; metadata/counters; tests 241, mypy 117.
+- Blocking sync rebuild; no lock; disabled 409/unavailable 503; counters only.
