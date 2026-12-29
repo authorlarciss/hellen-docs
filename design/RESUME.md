@@ -320,3 +320,14 @@ hellen-axis     53ce265 feat: add canonical keys and archive scope to QueryResul
 - vector ANN/persistent index, multi-embedding candidate indexing;
 - ArchiveCatalog/Storage filters Python-side; per-request scoped engines;
 - final manual E2E/release notes (user deferred UX/manual).
+
+
+## Handoff 2026-12-31 (после 0.4.30)
+
+- релиз 0.4.30: UI 0.4.15, desk 0.4.30, capabilities=40;
+- полный test sweep: все репозитории passed; UI 48 pytest (7 Firefox E2E) +
+  node 42;
+- Firefox E2E: geckodriver 0.37.1 + Firefox 160;
+- ARCHIVE plan statuses updated: A/B/C/D/F done; E/G/H partial residuals:
+  cross-archive query API, ANN/live index, final manual E2E; separate backlog:
+  parallel participant leases, Landlock, MCP HTTP/2.

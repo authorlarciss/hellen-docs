@@ -103,3 +103,22 @@
 - Editor mode real workspace file/editor (currently placeholder);
 - right params panel all modes (done UI shell);
 - DOM/E2E tests; release notes.
+
+
+## Статус на 0.4.30
+
+- A archive_id/ObjectRef: done (composite storage, ObjectRef/URI, archive scope,
+  QueryResult.keys, ArchiveEngine.query_refs); residual: cross-archive query API.
+- B catalog: done (manifest/service/runtime/UI/SSE/stats/export/import card).
+- C hellen.session: done (legacy hellen.agent schema additive).
+- D refs/parent/tombstones: done (policies, cross-archive refs/on_delete,
+  core.parent DAG, restore/delete, graph API/UI); residual: cross-archive parent,
+  transactional cascade.
+- E query/ACL: partial (archive scope, token allowlist incl workspace/read-only;
+  residual cross-archive query/ACL).
+- F export/import/relocation: done (bundle, remap, runtime API/UI/card).
+- G vectors: done first slices (EmbeddingRef, Exact/SQLite index, IVectorIndex,
+  builder, chunk roles, archive scope, runtime similarity/UI Similar, resolver
+  factories); residual: ANN/index live updates/vector ACL UI filters.
+- H UI/hardening: Archive/Editor/Settings + Firefox E2E (7) done; residual:
+  final manual E2E, parallel leases, Landlock, MCP HTTP/2.
