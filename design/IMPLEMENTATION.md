@@ -2511,3 +2511,10 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   batch set_null+cascade+target, preflight CAS, atomic bulk on memory/json/
   sqlite, fallback/rollback; tests; mypy 100.
 - bulk no native rev CAS; narrow race; custom backends rollback best-effort.
+
+
+## Harness browser tests DNS-independent
+
+- `hellen-harness` `2f992f4`: browser tool tests use explicit public
+  resolver instead of external example.com DNS; full harness suite passed
+  (1 opt-in X11 skip).
