@@ -301,3 +301,10 @@ G (vectors).
 - UI 0.4.5, desk 0.4.14; AppImage `Hellen-0.4.14.AppImage` sha256 `17cca4b47bd67fa25f889c3b7cfeedb496d626fe297d57157197508a74f4c64e`;
 - sidecar `199897ee97d931df70e0c1ad4167d78369a13d4815da1211988b1c0893a5fa94`;
 - archive-scoped entities API/UI; capabilities=34.
+
+
+## Release 0.4.15
+
+- desk 0.4.15; AppImage `Hellen-0.4.15.AppImage` sha256 `539d7a9515dfe340af20090907ff68aaf7b8edf40defdbb46be109bbc1440652`;
+- sidecar `ab0b6cc400a78816e4b9d1733a24de09a9f9ebbe2267f6224f3d9868b3e2f30b`;
+- reference policies/cross-archive refs/core.parent DAG/restore; capabilities=34.
