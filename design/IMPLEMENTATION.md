@@ -2351,3 +2351,10 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `hellen-ui` `7390fe3`: conftest shared ui fixture; stdlib geckodriver WebDriver
   helper; opt-in tests page/Archive catalog/Editor workspace; skipped without
   binaries; verified with Firefox 160 + geckodriver 0.37.1: 44 passed.
+
+
+## Expanded Firefox E2E
+
+- `hellen-ui` `5f7c382`: stateful FakeRuntime archive/workspace; detail
+  Delete/Restore actions; 7 browser E2E (modes, catalog, delete/restore/similar,
+  editor save/conflict); 48 pytest passed, node 42.
