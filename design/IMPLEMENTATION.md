@@ -2255,3 +2255,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 
 - `hellen-ui` `a29573c`: similarArchiveEntities; Similar button in archive detail,
   hits list/click open; embedding errors; JS 42, pytest 41; no DOM tests.
+
+
+## Archive bundle export/import
+
+- `hellen-agora` `ed9eace`: ArchiveBundle export/import/remap artifacts/
+  schema/tombstones/refs/core.parent preflight/rollback; tests; mypy 95.
+- Requires empty target; schema preexisting rules; rev reset; rollback
+  best-effort; no ACL/audit.
