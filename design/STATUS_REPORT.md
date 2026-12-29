@@ -336,3 +336,10 @@ G (vectors).
 - UI 0.4.8, desk 0.4.19; AppImage `Hellen-0.4.19.AppImage` sha256 `022537bb157be00142193226f4269d49c62d94364faa9980cc2368c6fa929a2c`;
 - sidecar `7316539e4bb0e4d9f0442f6666c8d539ec95b536b4583760095ffcf7dbd0a401`;
 - Editor read-only workspace viewer; capabilities=37.
+
+
+## Release 0.4.20
+
+- UI 0.4.9, desk 0.4.20; AppImage `Hellen-0.4.20.AppImage` sha256 `5d83fde4927665a10b7b8101349abbc0c1b554ea7a54b7ea4fc0c7f100f93fad`;
+- sidecar `2aaccf38284085a331c00d4a8b3c60d4a30b46b84902a2ce7da0e39aa89bbda5`;
+- archive stats refresh API/UI; capabilities=37.
