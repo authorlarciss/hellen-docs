@@ -504,3 +504,10 @@ G (vectors).
 - UI 0.4.19, desk 0.4.43; AppImage `Hellen-0.4.43.AppImage` sha256 `369f0d59de8c26a6fe3cd8dba99d054717c5ff03ab95cb64181fcba815bd2dbb`;
 - sidecar `ca6c478acf80971a1d9e3d3df25bc03b7a0fb7977377d5856123f5d070bfe5e2`;
 - E2E readiness marker; capabilities=41.
+
+
+## Release 0.4.44
+
+- desk 0.4.44; AppImage `Hellen-0.4.44.AppImage` sha256 `2dcdcabb63b1d20e73c5b9971c7ff43813a91af98ca2678f0476e0d86ff870c4`;
+- sidecar `06c75164c79f69e801a9c1907cc63e4687d6e912ae8338b3c81a53528e1b44f7`;
+- participant lease lanes API; capabilities=41.
