@@ -2272,3 +2272,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   mypy 108.
 - Import doesn't create catalog card; 201; artifact_count global; target only
   entities check; card not blocked; body 16MiB; no events/stats.
+
+
+## Canonical object refs in runtime payloads
+
+- `hellen-runtime` `8554717`: object_ref/ref canonical URI in archive
+  entities/restore/delete and read-only entities; tests 227, mypy 109.
+- object_ref is URI string; read-only no archive_id; validation all-or-error;
+  path whitespace restriction.
