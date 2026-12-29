@@ -2573,3 +2573,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   endpoints/session detail; lane status/heartbeat/release; tests 253, mypy 125.
 - Harness lease backend still default lane; top-level status participant
   semantics; blank query 400.
+
+
+## Shell one-shot stdin
+
+- `hellen-harness` `6e8a11f`: SandboxCommand.stdin, ShellExecTool stdin
+  UTF-8/1MiB, Bwrap run/run_stream pipe stdin, custom runner handling; tests
+  fake/real bwrap; mypy 257.
+- Persistent stdin/PTY job_start not implemented; stdin not echoed; command may
+  print it; custom runner responsibility.
