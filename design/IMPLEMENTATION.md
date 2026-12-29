@@ -2249,3 +2249,9 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   true, parity/model mismatch/errors; tests 223, mypy 107.
 - embedding:* candidates not in storage similar_to; media type unchecked;
   default entity excludes source; no UI.
+
+
+## UI similar objects
+
+- `hellen-ui` `a29573c`: similarArchiveEntities; Similar button in archive detail,
+  hits list/click open; embedding errors; JS 42, pytest 41; no DOM tests.
