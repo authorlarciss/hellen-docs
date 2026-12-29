@@ -2479,3 +2479,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   archive.write, CAS, incoming refs fail-closed, hard delete; tests 245,
   mypy 120.
 - DELETE only; artifacts not GC; hard delete irreversible; reserved ACL order.
+
+
+## Conservative artifact GC
+
+- `hellen-agora` `133d148`: ArtifactGarbageCollector all archives/
+  include_deleted, referenced/tombstone/keep, dry_run default true, min_age
+  conservative, report; tests memory/json/sqlite; mypy 99.
+- No timestamp grace; full scan; no lock; artifacts global; failed_errors.
