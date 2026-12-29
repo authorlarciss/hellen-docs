@@ -331,3 +331,20 @@ hellen-axis     53ce265 feat: add canonical keys and archive scope to QueryResul
 - ARCHIVE plan statuses updated: A/B/C/D/F done; E/G/H partial residuals:
   cross-archive query API, ANN/live index, final manual E2E; separate backlog:
   parallel participant leases, Landlock, MCP HTTP/2.
+
+
+## Handoff 2027-01-01 (после 0.4.43)
+
+- релиз 0.4.43: UI 0.4.19, desk 0.4.43, capabilities=41;
+- все suite passed: UI 58 pytest (17 Firefox E2E) + node 42; runtime 249;
+  storage 170; axis 224; agora full; harness full (1 opt-in X11 skip);
+- geckodriver 0.37.1 + Firefox 160; browser E2E via stdlib WebDriver;
+- manual E2E checklist расширен Archive/Editor/Notes (hellen-desk/MANUAL_E2E.md);
+- выполнено: archive_id partition, catalog, session type, refs/on_delete/
+  tombstones/purge/GC, parent DAG cross-archive, graph API/UI cross-archive,
+  import/export/UI, vector indexes/rebuild/object binding, runtime ACL,
+  Editor workspace CRUD/save/rename/delete, cross-archive query UI, browser
+  hardening args, 17 Firefox E2E.
+- осталось: multi-agent parallel per-participant leases; Landlock; MCP HTTP/2;
+  vector live write-through/ANN/re-embedding/GC; desktop macOS/Windows;
+  shell PTY/stdin/persistent jobs; final manual E2E/UX.
