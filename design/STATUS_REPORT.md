@@ -448,3 +448,10 @@ G (vectors).
 - desk 0.4.35; AppImage `Hellen-0.4.35.AppImage` sha256 `634aead64be1103ff453d34d38cc0b080cfa2f274349ee575a765e4c8c9e76bc`;
 - sidecar `cd0ffc9836d476403ffff9ac32bfcb4244e0867806a0ac5044a18755dfbaac07`;
 - embedding media type + import card stats; capabilities=41.
+
+
+## Release 0.4.36
+
+- desk 0.4.36; AppImage `Hellen-0.4.36.AppImage` sha256 `2b72da50ba5470e41f1075ab9f834fc27824e0c029c582205504c74b57e05b95`;
+- sidecar `8b7d5c5f2cc3813a66ab2e6e19be49b387e8a7870fddf50c3501d9386dc94079`;
+- cross-archive core.parent; capabilities=41.
