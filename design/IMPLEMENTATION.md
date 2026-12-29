@@ -2185,3 +2185,10 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   retain/set_null/cascade/cross, safe response; tests 219, mypy 102.
 - CAS pre-check race; conflict mapping; extra O(N); URL decode; updated_at
   heuristic.
+
+
+## UI delete artifact entity
+
+- `hellen-ui` `230aa94`: deleteArchiveEntity; Delete button for active
+  archive-scoped entities, expected_rev, 409/403/404/503 messages; JS 40,
+  pytest 40; no DOM tests.
