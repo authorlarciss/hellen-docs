@@ -2518,3 +2518,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `hellen-harness` `2f992f4`: browser tool tests use explicit public
   resolver instead of external example.com DNS; full harness suite passed
   (1 opt-in X11 skip).
+
+
+## Cross-archive graph API/UI
+
+- `hellen-runtime` `16bdb91`: graph parents/children cross-archive via
+  ReferenceValue.archive_id/ReferenceLink.source, allowlist omits, safe payload;
+  tests 248, mypy 123.
+- `hellen-ui` `1e37bfb`: graph cross-archive refs/click opens target archive
+  entity, allowlist/error messages, E2E 16; pytest 57, node 42.
