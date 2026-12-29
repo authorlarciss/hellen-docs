@@ -2453,3 +2453,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   mypy 97.
 - Blocks any incoming ref; no artifacts/archive GC; delete CAS preflight if
   backend lacks expected_rev.
+
+
+## Runtime media type/import stats + DNS-independent test
+
+- `hellen-runtime` `dad0000`: embedding media type validation (409
+  embedding_missing) and import card derived stats; tests.
+- browser unavailable test made DNS-environment independent
+  (browser_allow_private=True for backend-unavailable branch); full runtime
+  suite all passed (243).
