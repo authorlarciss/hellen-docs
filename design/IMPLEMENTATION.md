@@ -2557,3 +2557,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 
 - `hellen-ui`: app sets `window.__hellenAppReady = true` after mounts/events;
   E2E waits for it (fix mode-switch flake); 58 pytest passed.
+
+
+## Participant lease lanes
+
+- `hellen-runtime` `e1519ec`: SessionLease.participant_id; manager optional
+  lanes parallel, default session lock conflicts with lanes; heartbeat/release/
+  status/active; tests.
+- Status default lane only; API/harness not wired yet.
