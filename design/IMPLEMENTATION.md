@@ -2286,3 +2286,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 
 - `hellen-ui` `ec29e42`: exportArchive download Blob, importArchive form
   file+target, reload/select/errors/fallback; JS 42, pytest 41; no DOM tests.
+
+
+## Import creates catalog card
+
+- `hellen-runtime` `10e0e89`: import creates target card copied from source/
+  fallback hellen.session, event, rollback on card conflict; tests 229,
+  mypy 110.
+- Rollback best-effort; card metadata source/fallback; duplicate empty target
+  now conflicts; event after card.
