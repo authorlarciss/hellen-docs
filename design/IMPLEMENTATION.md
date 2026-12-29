@@ -2319,3 +2319,10 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `hellen-ui` `20a1fe7`/`2fbb382`: deleteWorkspaceFile/moveWorkspaceFile; Editor
   delete file/rename file/dir; reopen nested paths; errors; JS 42, pytest 41;
   no DOM tests.
+
+
+## Workspace ACL coverage
+
+- `hellen-runtime` `5d9dc33`: allowlist ACL already applied session routes/workspace
+  endpoints; regression tests allowed/forbidden/legacy/scopes; tests 235,
+  mypy 113.
