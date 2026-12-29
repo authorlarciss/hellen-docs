@@ -2462,3 +2462,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - browser unavailable test made DNS-environment independent
   (browser_allow_private=True for backend-unavailable branch); full runtime
   suite all passed (243).
+
+
+## Cross-archive core.parent
+
+- `hellen-agora` `5c46e7d`: CORE_PARENT axis ANY, additive SAME->ANY
+  evolution, cross-archive parent traversal/cycles/limits, delete/restore
+  fail-safe; tests; mypy 97.
+- Traversal reads full archives cached; runtime graph/UI same-archive; bundle
+  preflight doesn't traverse external parents.
