@@ -2152,3 +2152,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   caps; safe payload; tests 215, mypy 100.
 - k cap clamps; min_score [-1,1]; exact O(N); dimension mismatch may empty;
   raw archive_storage exposed.
+
+
+## Runtime entity restore endpoint
+
+- `hellen-runtime` `7a67d1a`: POST /archives/{id}/entities/{entity}/restore
+  archive.write, scoped engine restore, CAS, safe payload, archive isolation;
+  tests 217, mypy 101.
+- Conflicts mapped entity_conflict; existence extra O(N); entity_id URL decoded.
