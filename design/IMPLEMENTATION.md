@@ -2263,3 +2263,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   schema/tombstones/refs/core.parent preflight/rollback; tests; mypy 95.
 - Requires empty target; schema preexisting rules; rev reset; rollback
   best-effort; no ACL/audit.
+
+
+## Runtime archive export/import endpoints
+
+- `hellen-runtime` `e1c264b`: GET /archives/{id}/export,
+  POST /archives/import; scopes/reserved/validation/201 summary; tests 225,
+  mypy 108.
+- Import doesn't create catalog card; 201; artifact_count global; target only
+  entities check; card not blocked; body 16MiB; no events/stats.
