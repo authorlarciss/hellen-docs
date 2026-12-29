@@ -2192,3 +2192,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `hellen-ui` `230aa94`: deleteArchiveEntity; Delete button for active
   archive-scoped entities, expected_rev, 409/403/404/503 messages; JS 40,
   pytest 40; no DOM tests.
+
+
+## Read-only workspace API
+
+- `hellen-runtime` `3e280e7`: session workspace list/read file, workspace.read
+  scope, cwd root/path symlink traversal/binary/size protections; tests 220,
+  mypy 104.
+- Separate workspace.read; dir type; 415/413/403 statuses; 1 MiB cap;
+  strict paths; TOCTOU acceptable.
