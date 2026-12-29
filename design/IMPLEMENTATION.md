@@ -2487,3 +2487,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   include_deleted, referenced/tombstone/keep, dry_run default true, min_age
   conservative, report; tests memory/json/sqlite; mypy 99.
 - No timestamp grace; full scan; no lock; artifacts global; failed_errors.
+
+
+## Runtime artifact GC endpoint
+
+- `hellen-runtime` `f49b6a0`: POST /artifacts/gc (+alias), settings.write,
+  dry_run default true, explicit delete, min_age conservative, safe report;
+  tests 246, mypy 121.
+- Blocking sync scan; hashes in response; failed_errors omitted; scope strict.
