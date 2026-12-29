@@ -2406,3 +2406,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   missing; merge deterministic, ObjectRef payloads; tests 237, mypy 115.
 - Missing archives fail-closed 404; full safe payloads; O(total) in-memory;
   reserved before allowlist.
+
+
+## Embedding object binding
+
+- `hellen-storage` `6aa9f08`: EmbeddingRef object_id/object_kind paired;
+  VectorHit properties; Exact/Sqlite preserve/migrate columns; builder fills
+  entity binding; tests 170, mypy 109.
+- Index key still content hash; shared artifact one binding; no strict id/kind
+  validation; equality includes metadata.
