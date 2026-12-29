@@ -2143,3 +2143,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   same-archive; conflict code; tests; mypy 93.
 - Cross-archive parent reject; traversal loads list; tombstone included;
   new ErrorCode not added.
+
+
+## Runtime similarity endpoint
+
+- `hellen-runtime` `1e740d8`: POST /archives/{id}/similar (alias) exact
+  similar_to archive-scoped; archive.read; model/dim/archive isolation;
+  caps; safe payload; tests 215, mypy 100.
+- k cap clamps; min_score [-1,1]; exact O(N); dimension mismatch may empty;
+  raw archive_storage exposed.
