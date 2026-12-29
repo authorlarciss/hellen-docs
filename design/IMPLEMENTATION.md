@@ -2551,3 +2551,9 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `hellen-ui` `202a366`: queryArchives; Archive search section q/kind/archives/
   include_deleted; cross-archive result click; FakeRuntime query; E2E 17;
   pytest 58, node 42.
+
+
+## E2E readiness marker
+
+- `hellen-ui`: app sets `window.__hellenAppReady = true` after mounts/events;
+  E2E waits for it (fix mode-switch flake); 58 pytest passed.
