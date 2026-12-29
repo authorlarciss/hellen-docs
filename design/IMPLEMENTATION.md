@@ -2422,3 +2422,9 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `hellen-ui` `5d66068`: stateful fake runtime workspace CRUD/stats/import;
   WebDriver find/send_keys; 10 browser E2E (51 pytest, node 42); SSE error
   retention fix.
+
+
+## E2E graph clicks / similar hit / new file
+
+- `hellen-ui` `7d62c3b`: 13 Firefox E2E; graph parent/child click,
+  similar hit open, Editor new file; 54 pytest, node 42.
