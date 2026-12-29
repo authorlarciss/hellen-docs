@@ -2565,3 +2565,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   lanes parallel, default session lock conflicts with lanes; heartbeat/release/
   status/active; tests.
 - Status default lane only; API/harness not wired yet.
+
+
+## Lease lanes runtime API
+
+- `hellen-runtime` `9b0b4e7`: participant_id through Runtime methods/HTTP lease
+  endpoints/session detail; lane status/heartbeat/release; tests 253, mypy 125.
+- Harness lease backend still default lane; top-level status participant
+  semantics; blank query 400.
