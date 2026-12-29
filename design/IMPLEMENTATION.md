@@ -2527,3 +2527,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   tests 248, mypy 123.
 - `hellen-ui` `1e37bfb`: graph cross-archive refs/click opens target archive
   entity, allowlist/error messages, E2E 16; pytest 57, node 42.
+
+
+## Runtime batch tombstone GC
+
+- `hellen-runtime` `c8e5a88`: POST /archive/gc settings.write dry_run default,
+  optional archives (active cards allowed), purge unreferenced tombstones,
+  reference_in_use skip, per-archive report; tests 249, mypy 124.
+- Omitted archives only active cards; dry-run would_purge; sequential purge
+  iterative consistency; generic failed reasons.
