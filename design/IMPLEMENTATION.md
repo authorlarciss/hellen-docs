@@ -2536,3 +2536,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   reference_in_use skip, per-archive report; tests 249, mypy 124.
 - Omitted archives only active cards; dry-run would_purge; sequential purge
   iterative consistency; generic failed reasons.
+
+
+## Browser pinning proxy hardening args
+
+- `hellen-harness` `7c30317`: opt-in pinning proxy adds disable-quic/WebRTC
+  non-proxied UDP/disable mDNS feature; normalizes user args; tests; mypy 256.
+- Best-effort Chromium flags; extensions/direct sockets residual; plain
+  browser unchanged.
