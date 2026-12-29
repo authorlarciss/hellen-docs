@@ -2126,3 +2126,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   ReferenceLink source archive, SAME/ANY scope validation, known by archive,
   cross-archive reverse index, memory/json/sqlite; tests 217/145; mypy 120/104.
 - Cross-archive on_delete not enforced; ACL none; QueryResult raw ids.
+
+
+## Cross-archive on_delete safety
+
+- `hellen-agora` `4d468eb`: cross-archive retain allowed; restrict/
+  set_null/cascade fail-safe REFERENCE_IN_USE; preflight mixed; same raw id
+  handling; tests; mypy 92.
+- Cross set_null/cascade not auto-mutated; ACL none; index-dependent.
