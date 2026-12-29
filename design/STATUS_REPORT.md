@@ -518,3 +518,10 @@ G (vectors).
 - desk 0.4.45; AppImage `Hellen-0.4.45.AppImage` sha256 `08bc563dde6d16198ce8069980c2f308bd48471e4d446e5a193cb65c821273e3`;
 - sidecar `c58f7aea322be22fb7d2523c7a1250b238ea475ad168c7f357cb50f1da7c6f21`;
 - shell one-shot stdin; capabilities=41.
+
+
+## Release 0.4.46
+
+- desk 0.4.46; AppImage `Hellen-0.4.46.AppImage` sha256 `e15288944bbcd1ed54631c2f5a8396e3d5aa2b8858c5d92d4e4f9233d653f577`;
+- sidecar `e24de567fe12caac814e8a9ac821eaf24911dd897e143ab5792d1e2af2bc0149`;
+- participant lease wiring; capabilities=41.
