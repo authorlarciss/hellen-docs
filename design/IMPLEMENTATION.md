@@ -2374,3 +2374,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   tests; mypy 96.
 - Skip missing/foreign/tombstone silently; no cross-archive query; no context
   permission check.
+
+
+## Runtime entity graph API
+
+- `hellen-runtime` `a5b45fa`: GET /archives/{id}/entities/{entity}/parents
+  and /graph, direct parents/children core.parent, safe payloads;
+  tests 236, mypy 114.
+- Children full payloads; only direct; deleted excluded; cross archive same.
