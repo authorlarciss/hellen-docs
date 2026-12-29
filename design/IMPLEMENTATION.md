@@ -2503,3 +2503,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   before pagination, safe payload; tests 247, mypy 122.
 - `hellen-ui` `a39b401`: E2E export Blob/URL download and new file save;
   56 pytest (15 E2E), node 42.
+
+
+## Atomic delete plan batch
+
+- `hellen-agora` `a633fbd`: ArchiveStorage.put_many/upsert_many, delete plan
+  batch set_null+cascade+target, preflight CAS, atomic bulk on memory/json/
+  sqlite, fallback/rollback; tests; mypy 100.
+- bulk no native rev CAS; narrow race; custom backends rollback best-effort.
