@@ -2201,3 +2201,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   mypy 104.
 - Separate workspace.read; dir type; 415/413/403 statuses; 1 MiB cap;
   strict paths; TOCTOU acceptable.
+
+
+## UI Editor read-only workspace viewer
+
+- `hellen-ui` `6d12b24`: EditorPanel session select/list/navigate/open UTF-8
+  readonly, symlink/error handling, editor-context; JS 42, pytest 41.
+- No write; no DOM tests; session selection snapshot; old content persists
+  on read error.
