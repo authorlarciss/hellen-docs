@@ -357,3 +357,10 @@ G (vectors).
 - UI 0.4.11, desk 0.4.22; AppImage `Hellen-0.4.22.AppImage` sha256 `afe24c89bd7be34ad91e922b75fa193f0e6757958f5ae31b3488f3d7531b60de`;
 - sidecar `f1cd714955e5d00080642d3eeed7b2887a94d85da068f00f486069af179ea1db`;
 - similar objects UI; entity-bound similarity; capabilities=38.
+
+
+## Release 0.4.23
+
+- desk 0.4.23; AppImage `Hellen-0.4.23.AppImage` sha256 `37c4dfdfc68a241728acf49f08637b8766c956888b4c3489eab0a5620a4ab2a0`;
+- sidecar `12c3ca8fd27c6d9d73a4503869828ed2a8006e84658bf4a61b2251744636bee1`;
+- archive export/import API; capabilities=40.
