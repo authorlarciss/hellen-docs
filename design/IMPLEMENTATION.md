@@ -2169,3 +2169,10 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   populate scoped/all; tests 223/145; mypy 120/104.
 - Keys tuple not ObjectRef; legacy empty keys; no QueryScope; equality
   includes new fields.
+
+
+## UI restore deleted entity
+
+- `hellen-ui` `b742208`: restoreArchiveEntity; restores button in
+  archive-scoped list, refresh detail/list, 403/404/409/503 messages; JS 40,
+  pytest 40; no DOM tests.
