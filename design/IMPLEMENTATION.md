@@ -2382,3 +2382,10 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   and /graph, direct parents/children core.parent, safe payloads;
   tests 236, mypy 114.
 - Children full payloads; only direct; deleted excluded; cross archive same.
+
+
+## UI entity graph
+
+- `hellen-ui` `5494927`: getEntityGraph; Archive detail graph block with
+  parents/children/canonical refs/click open; fake endpoint/E2E; JS 42,
+  pytest 48.
