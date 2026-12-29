@@ -434,3 +434,10 @@ G (vectors).
 - desk 0.4.33; AppImage `Hellen-0.4.33.AppImage` sha256 `eabf7f6aaf085ee8d5e0d09646c412add65ed6ff7ecb4e391180e972eb74932e`;
 - sidecar `9b4aa1b72f99f3127af1f5520534163a515b6e7d2b3d315347c7bad3ce05029e`;
 - vector index rebuild endpoint; capabilities=41.
+
+
+## Release 0.4.34
+
+- desk 0.4.34; AppImage `Hellen-0.4.34.AppImage` sha256 `5a670084159ffbb45c29061c6be3936346b888dfc3955d7adbb5ee691d5c49ba`;
+- sidecar `b151b8750b1630015a615b9c43ddf7fd993c38798d509b13fe3ec6360facbca3`;
+- tombstone purge/GC; capabilities=41.
