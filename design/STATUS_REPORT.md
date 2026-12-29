@@ -371,3 +371,10 @@ G (vectors).
 - UI 0.4.12, desk 0.4.24; AppImage `Hellen-0.4.24.AppImage` sha256 `678a902e40f0551def24b9dc7a71655ad9621aecb3245eaf88821a823dc0b043`;
 - sidecar `5e74b180a8adcb5b4958ae84c6ecddf96a0cc53c6bb7ca33b0567949698b2c8f`;
 - archive export/import UI; capabilities=40.
+
+
+## Release 0.4.25
+
+- desk 0.4.25; AppImage `Hellen-0.4.25.AppImage` sha256 `f74d465babe0cda3f3206e852cf6ff771ddaa51736211c4ceb6b4c580439c674`;
+- sidecar `f2561021543215869ea5ba0d2d798b359dbd9a382b8be049fa88934a61a2d9a8`;
+- import creates catalog card; capabilities=40.
