@@ -2444,3 +2444,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `hellen-runtime` `675c8d9`: POST /vector-index/rebuild settings.write;
   rebuild all artifacts on_error skip; metadata/counters; tests 241, mypy 117.
 - Blocking sync rebuild; no lock; disabled 409/unavailable 503; counters only.
+
+
+## Tombstone purge/GC
+
+- `hellen-agora` `bc59bab`: ArchiveEngine.purge DELETE scope, visible/missing/
+  CAS/incoming refs incl cross/deleted sources fail-closed, hard delete; tests;
+  mypy 97.
+- Blocks any incoming ref; no artifacts/archive GC; delete CAS preflight if
+  backend lacks expected_rev.
