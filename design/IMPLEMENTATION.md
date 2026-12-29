@@ -2134,3 +2134,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   set_null/cascade fail-safe REFERENCE_IN_USE; preflight mixed; same raw id
   handling; tests; mypy 92.
 - Cross set_null/cascade not auto-mutated; ACL none; index-dependent.
+
+
+## core.parent DAG
+
+- `hellen-agora` `6f103c4`: global CORE_PARENT axis schema sync; parent DAG
+  validation put/append with multiple parents/roots, cycle/self/limits,
+  same-archive; conflict code; tests; mypy 93.
+- Cross-archive parent reject; traversal loads list; tombstone included;
+  new ErrorCode not added.
