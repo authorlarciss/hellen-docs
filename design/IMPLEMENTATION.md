@@ -2365,3 +2365,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `hellen-storage` `9bfe702`: StorageResolver make_exact_vector_index/
   make_sqlite_vector_index lazy; tests 161, mypy 108.
 - IVectorIndex no close; SQLite created at factory; exact in-memory.
+
+
+## ArchiveEngine.query_refs
+
+- `hellen-agora` `b30b351`: query_refs/query_objects canonical ObjectRef from
+  QueryResult.keys, scoped fetch,pagination, legacy fallback, fail-closed skip;
+  tests; mypy 96.
+- Skip missing/foreign/tombstone silently; no cross-archive query; no context
+  permission check.
