@@ -2304,3 +2304,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   tests 231, mypy 111.
 - Reserved ACL statuses differ; notes/workspace/etc not gated; configured
   session archive must be allowed; create archive gated.
+
+
+## Workspace delete/move API
+
+- `hellen-runtime` `c6ef77f`: DELETE file (file only), POST move (file/dir),
+  workspace.write, symlink/traversal/parent protections, atomic rename;
+  tests 233, mypy 112.
+- Move dirs supported; destination 409; symlink fail-closed; TOCTOU races.
