@@ -2582,3 +2582,14 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   fake/real bwrap; mypy 257.
 - Persistent stdin/PTY job_start not implemented; stdin not echoed; command may
   print it; custom runner responsibility.
+
+
+## Participant lease wiring in harness
+
+- `hellen-harness` `f80a717`: Lease.participant_id; ISessionLeaseBackend/
+  ArchiveSessionLog/SessionLeaseKeeper/SessionService send/stream/regenerate
+  lanes; fallback leases keyed (session, participant); tests; mypy 258.
+- `hellen-runtime` `6bcdbd2`: RuntimeLeaseBackend participant lanes/status/meta;
+  tests 125.
+- Scheduler/run tracker still serialized; fallback in-memory; only send/stream/
+  regenerate participant lanes.
