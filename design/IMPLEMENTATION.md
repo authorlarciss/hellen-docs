@@ -2160,3 +2160,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   archive.write, scoped engine restore, CAS, safe payload, archive isolation;
   tests 217, mypy 101.
 - Conflicts mapped entity_conflict; existence extra O(N); entity_id URL decoded.
+
+
+## QueryResult canonical keys
+
+- `hellen-axis` `53ce265`, `hellen-storage` `8a71176`: QueryResult.keys
+  (archive_id, EntityId), archive_id scope, validation parity, storage
+  populate scoped/all; tests 223/145; mypy 120/104.
+- Keys tuple not ObjectRef; legacy empty keys; no QueryScope; equality
+  includes new fields.
