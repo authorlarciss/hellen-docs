@@ -2295,3 +2295,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   mypy 110.
 - Rollback best-effort; card metadata source/fallback; duplicate empty target
   now conflicts; event after card.
+
+
+## Archive allowlist ACL for tokens
+
+- `hellen-runtime` `f91d0f2`: ClientToken archive_ids/allows_archive/parser;
+  archive endpoints/sessions/entities enforcement/list filter/import target;
+  tests 231, mypy 111.
+- Reserved ACL statuses differ; notes/workspace/etc not gated; configured
+  session archive must be allowed; create archive gated.
