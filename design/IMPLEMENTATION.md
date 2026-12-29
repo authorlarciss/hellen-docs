@@ -2335,3 +2335,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   isolation, contract kit; tests 224/151; mypy 121/105.
 - Any matching broken chunk fail-closed; empty embedding: suffix accepted;
   full scan; JSON/SQLite in-memory.
+
+
+## Persistent SQLite vector index
+
+- `hellen-storage` `1d7646c`: SqliteVectorIndex implements IVectorIndex,
+  persistent entries/vector blobs, search/rebuild/archive/model scope,
+  context manager; tests 159, mypy 107.
+- Sync SQLite; full scan; corrupt fail-closed; no sparse/schema migration/
+  factory yet.
