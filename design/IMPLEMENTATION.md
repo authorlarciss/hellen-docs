@@ -2415,3 +2415,10 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   entity binding; tests 170, mypy 109.
 - Index key still content hash; shared artifact one binding; no strict id/kind
   validation; equality includes metadata.
+
+
+## Extended Firefox E2E (rename/delete/stats/import)
+
+- `hellen-ui` `5d66068`: stateful fake runtime workspace CRUD/stats/import;
+  WebDriver find/send_keys; 10 browser E2E (51 pytest, node 42); SSE error
+  retention fix.
