@@ -441,3 +441,10 @@ G (vectors).
 - desk 0.4.34; AppImage `Hellen-0.4.34.AppImage` sha256 `5a670084159ffbb45c29061c6be3936346b888dfc3955d7adbb5ee691d5c49ba`;
 - sidecar `b151b8750b1630015a615b9c43ddf7fd993c38798d509b13fe3ec6360facbca3`;
 - tombstone purge/GC; capabilities=41.
+
+
+## Release 0.4.35
+
+- desk 0.4.35; AppImage `Hellen-0.4.35.AppImage` sha256 `634aead64be1103ff453d34d38cc0b080cfa2f274349ee575a765e4c8c9e76bc`;
+- sidecar `cd0ffc9836d476403ffff9ac32bfcb4244e0867806a0ac5044a18755dfbaac07`;
+- embedding media type + import card stats; capabilities=41.
