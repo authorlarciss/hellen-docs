@@ -2233,3 +2233,10 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   tests 222, mypy 106.
 - JSON body; create 200; transport limit; CAS race; symlink target
   fail-closed; read/write split.
+
+
+## UI Editor write
+
+- `hellen-ui` `c74ecee`/`276f3ac`: writeWorkspaceFile, editable textarea/
+  dirty/save/Ctrl-S, expected_sha256 conflict reload, new file guard,
+  editor context sha; JS 42, pytest 41; no DOM tests.
