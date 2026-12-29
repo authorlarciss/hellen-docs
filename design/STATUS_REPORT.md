@@ -413,3 +413,10 @@ G (vectors).
 - UI 0.4.15, desk 0.4.30; AppImage `Hellen-0.4.30.AppImage` sha256 `f2f055c3d0a35f082756c4feff167697329e046e7e502c4e174c075f7e205664`;
 - sidecar `232fa27f9fb773c569b0f959962aac2e51b92cf183254d39dec632890c382250`;
 - entity graph API/UI; capabilities=40.
+
+
+## Release 0.4.31
+
+- UI 0.4.16, desk 0.4.31; AppImage `Hellen-0.4.31.AppImage` sha256 `ff94853e701f84ec55768736c29e9f07f1b5ab7945fbc8037542cbc3061488be`;
+- sidecar `1124c1591e0064ddb6b954d85f1ce250d6707c67d67bd73507ad4e6d6e94c825`;
+- cross-archive query, vector object binding/build_into, 10 Firefox E2E; capabilities=41.
