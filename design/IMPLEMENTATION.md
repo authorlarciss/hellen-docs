@@ -2209,3 +2209,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   readonly, symlink/error handling, editor-context; JS 42, pytest 41.
 - No write; no DOM tests; session selection snapshot; old content persists
   on read error.
+
+
+## Archive stats refresh
+
+- `hellen-runtime` `0bb8e89`: POST /archives/{id}/stats/refresh computes
+  object_count active entities + unique artifact bytes, CAS update, event;
+  tests 221, mypy 105.
+- Empty card archive 409; snapshot non-atomic; missing artifacts skipped;
+  raw storage required.
