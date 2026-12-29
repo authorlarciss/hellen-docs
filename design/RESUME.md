@@ -271,3 +271,52 @@ hellen-desk     c34a114 docs: record 0.4.6 hashes
 - ADR-0015: vectors/embeddings — derived artifacts + rebuildable sidecar
   index, не оси/объекты; model_key/source_hash/chunks/ACL/hybrid search.
 - План: `design/product/archive-system-plan.md` (этапы A–H).
+
+
+## Handoff 2026-12-30 (после 0.4.27)
+
+Текущие head-коммиты:
+
+```text
+hellen-docs     d2df5ad docs: release 0.4.27
+hellen-harness  252f989 feat: rename canonical archive type to hellen.session
+hellen-runtime  538ba7c chore: use UI 0.4.13
+hellen-agora    ed9eace feat: add archive bundle export/import/relocation
+hellen-storage  8a71176 feat: mirror QueryResult keys/archive scope in storage
+hellen-ui       05ccbba release: UI 0.4.13 editor rename/delete
+hellen-desk     cdea03b docs: record 0.4.27 hashes
+hellen-axis     53ce265 feat: add canonical keys and archive scope to QueryResult
+```
+
+Полный test sweep перед handoff: alphabet/axis/storage/agora/harness/runtime/UI —
+все passed (harness 1 opt-in X11 skip); UI node 42 tests.
+
+Что уже реализовано по archive system (ADR-0012..0015):
+
+- archive_id metadata + composite key storage partition Memory/Json/Sqlite;
+- ObjectRef/ArchiveId/ArchiveCard + canonical URI;
+- hellen.archive catalog manifest/service + runtime `/api/v1/archives`;
+- UI Archive catalog cards/filters/editor/SSE/stats refresh/export/import;
+- archive-scoped entities API/UI + restore/delete entity UI;
+- canonical hellen.session type (legacy hellen.agent schema additive preserved);
+- reference policies hard/soft + on_delete restrict/retain/set_null/cascade;
+- cross-archive references + cross-archive on_delete safety;
+- core.parent DAG validation;
+- tombstone restore + runtime restore/delete endpoints;
+- QueryResult canonical keys/archive scope;
+- vectors: EmbeddingRef, IVectorIndex, ExactVectorIndex, artifact builder,
+  archive-scoped similar_to, runtime vector/entity similarity API/UI;
+- Editor read-only/write workspace API + UI (save/CAS/new file/rename/delete);
+- archive allowlist ACL for runtime tokens;
+- archive bundle export/import/relocation + runtime endpoints/cards/UI.
+
+Известные остатки:
+
+- DOM/E2E tests (browser automation) — не добавлены;
+- multi-agent parallel per-participant leases / durable InboxItem archive;
+- Landlock for shell (bwrap+seccomp+rlimits уже есть);
+- MCP HTTP/2;
+- cross-archive parent (core.parent SAME only);
+- vector ANN/persistent index, multi-embedding candidate indexing;
+- ArchiveCatalog/Storage filters Python-side; per-request scoped engines;
+- final manual E2E/release notes (user deferred UX/manual).
