@@ -2280,3 +2280,9 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   entities/restore/delete and read-only entities; tests 227, mypy 109.
 - object_ref is URI string; read-only no archive_id; validation all-or-error;
   path whitespace restriction.
+
+
+## UI archive export/import
+
+- `hellen-ui` `ec29e42`: exportArchive download Blob, importArchive form
+  file+target, reload/select/errors/fallback; JS 42, pytest 41; no DOM tests.
