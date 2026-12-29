@@ -2326,3 +2326,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `hellen-runtime` `5d9dc33`: allowlist ACL already applied session routes/workspace
   endpoints; regression tests allowed/forbidden/legacy/scopes; tests 235,
   mypy 113.
+
+
+## Chunk embedding roles in similar_to
+
+- `hellen-axis` `8b00ed0`, `hellen-storage` `7bb7afd`: similar_to considers
+  embedding and embedding:* roles, per-entity max score, model/archive
+  isolation, contract kit; tests 224/151; mypy 121/105.
+- Any matching broken chunk fail-closed; empty embedding: suffix accepted;
+  full scan; JSON/SQLite in-memory.
