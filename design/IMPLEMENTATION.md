@@ -2344,3 +2344,10 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   context manager; tests 159, mypy 107.
 - Sync SQLite; full scan; corrupt fail-closed; no sparse/schema migration/
   factory yet.
+
+
+## Firefox WebDriver E2E scaffold
+
+- `hellen-ui` `7390fe3`: conftest shared ui fixture; stdlib geckodriver WebDriver
+  helper; opt-in tests page/Archive catalog/Editor workspace; skipped without
+  binaries; verified with Firefox 160 + geckodriver 0.37.1: 44 passed.
