@@ -2312,3 +2312,10 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   workspace.write, symlink/traversal/parent protections, atomic rename;
   tests 233, mypy 112.
 - Move dirs supported; destination 409; symlink fail-closed; TOCTOU races.
+
+
+## UI Editor rename/delete
+
+- `hellen-ui` `20a1fe7`/`2fbb382`: deleteWorkspaceFile/moveWorkspaceFile; Editor
+  delete file/rename file/dir; reopen nested paths; errors; JS 42, pytest 41;
+  no DOM tests.
