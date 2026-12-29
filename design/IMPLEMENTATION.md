@@ -2240,3 +2240,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `hellen-ui` `c74ecee`/`276f3ac`: writeWorkspaceFile, editable textarea/
   dirty/save/Ctrl-S, expected_sha256 conflict reload, new file guard,
   editor context sha; JS 42, pytest 41; no DOM tests.
+
+
+## Entity-bound similarity search
+
+- `hellen-runtime` `2d3c548`: /similar accepts entity_id embedding artifact
+  (role embedding/embedding:*), model derivation, exclude_source default
+  true, parity/model mismatch/errors; tests 223, mypy 107.
+- embedding:* candidates not in storage similar_to; media type unchecked;
+  default entity excludes source; no UI.
