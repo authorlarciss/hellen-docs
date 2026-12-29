@@ -455,3 +455,10 @@ G (vectors).
 - desk 0.4.36; AppImage `Hellen-0.4.36.AppImage` sha256 `2b72da50ba5470e41f1075ab9f834fc27824e0c029c582205504c74b57e05b95`;
 - sidecar `8b7d5c5f2cc3813a66ab2e6e19be49b387e8a7870fddf50c3501d9386dc94079`;
 - cross-archive core.parent; capabilities=41.
+
+
+## Release 0.4.37
+
+- desk 0.4.37; AppImage `Hellen-0.4.37.AppImage` sha256 `ac3e513a2c4b219fa9c7b1f4219dddb774c590202b8b83399059cb7289e71f02`;
+- sidecar `7a3288156a3fa689f0d3fafcb944f53584be001c2ef59ff534d85daf9b46877f`;
+- runtime entity purge endpoint; capabilities=41.
