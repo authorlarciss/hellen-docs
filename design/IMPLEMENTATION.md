@@ -2218,3 +2218,9 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   tests 221, mypy 105.
 - Empty card archive 409; snapshot non-atomic; missing artifacts skipped;
   raw storage required.
+
+
+## UI archive stats refresh
+
+- `hellen-ui` `492ee58`: refreshArchiveStats; button in archive stats editor,
+  CAS/errors/reload; JS 42, pytest 41; no DOM tests.
