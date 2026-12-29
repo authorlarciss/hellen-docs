@@ -399,3 +399,10 @@ G (vectors).
 - desk 0.4.28; AppImage `Hellen-0.4.28.AppImage` sha256 `a0ee4429b2772117db257bd2d719b9569e6adb3d5179b6a04e628233cbdbad51`;
 - sidecar `734778d876cd7187eca6af27f4f9b0118b7c91418b850ce52e913fe8add0a32f`;
 - chunk embeddings similar_to; capabilities=40.
+
+
+## Release 0.4.29
+
+- UI 0.4.14, desk 0.4.29; AppImage `Hellen-0.4.29.AppImage` sha256 `60f768f3887f9d5a69d39b1f689bcfb77ba2953799d7fdf37c5c8f19d78aa96c`;
+- sidecar `2b1dc70e6ca7fd496d41828b393b4f1d4190cd44bc5a8c1861876cd05c72d959`;
+- detail Delete/Restore + expanded Firefox E2E; capabilities=40.
