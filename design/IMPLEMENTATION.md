@@ -2428,3 +2428,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 
 - `hellen-ui` `7d62c3b`: 13 Firefox E2E; graph parent/child click,
   similar hit open, Editor new file; 54 pytest, node 42.
+
+
+## Runtime persistent vector index wiring
+
+- `hellen-runtime` `dbc18ab`: optional vector_index_path env/CLI/Runtime;
+  SqliteVectorIndex bootstrap build_into all archive artifacts; similar uses
+  index hits binding/fallback; metadata/capabilities; tests 239, mypy 116.
+- Index rebuilt at bootstrap only; no live write-through; closed index
+  fallback; invalid path fail-fast; skip corrupt; shared artifacts dedup.
