@@ -2358,3 +2358,10 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `hellen-ui` `5f7c382`: stateful FakeRuntime archive/workspace; detail
   Delete/Restore actions; 7 browser E2E (modes, catalog, delete/restore/similar,
   editor save/conflict); 48 pytest passed, node 42.
+
+
+## Vector index resolver factories
+
+- `hellen-storage` `9bfe702`: StorageResolver make_exact_vector_index/
+  make_sqlite_vector_index lazy; tests 161, mypy 108.
+- IVectorIndex no close; SQLite created at factory; exact in-memory.
