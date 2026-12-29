@@ -462,3 +462,10 @@ G (vectors).
 - desk 0.4.37; AppImage `Hellen-0.4.37.AppImage` sha256 `ac3e513a2c4b219fa9c7b1f4219dddb774c590202b8b83399059cb7289e71f02`;
 - sidecar `7a3288156a3fa689f0d3fafcb944f53584be001c2ef59ff534d85daf9b46877f`;
 - runtime entity purge endpoint; capabilities=41.
+
+
+## Release 0.4.38
+
+- desk 0.4.38; AppImage `Hellen-0.4.38.AppImage` sha256 `4f43267131f96388089df67070c2e36ff025b0f7060ba0efe1f1b15873d3c95a`;
+- sidecar `84f7f8a06ada43f199eed7116e3a69f6b00fb8931866b5b9a9116b768081bd02`;
+- artifact GC API; capabilities=41.
