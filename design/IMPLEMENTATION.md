@@ -2224,3 +2224,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 
 - `hellen-ui` `492ee58`: refreshArchiveStats; button in archive stats editor,
   CAS/errors/reload; JS 42, pytest 41; no DOM tests.
+
+
+## Workspace file write API
+
+- `hellen-runtime` `c26593f`: workspace.write scope; PUT workspace/file
+  content/max 1MiB/expected_sha256/atomic replace/symlink deny; read sha256;
+  tests 222, mypy 106.
+- JSON body; create 200; transport limit; CAS race; symlink target
+  fail-closed; read/write split.
