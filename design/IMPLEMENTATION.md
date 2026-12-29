@@ -2471,3 +2471,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   fail-safe; tests; mypy 97.
 - Traversal reads full archives cached; runtime graph/UI same-archive; bundle
   preflight doesn't traverse external parents.
+
+
+## Runtime entity purge endpoint
+
+- `hellen-runtime` `b4d0126`: DELETE /archives/{id}/entities/{entity}/purge
+  archive.write, CAS, incoming refs fail-closed, hard delete; tests 245,
+  mypy 120.
+- DELETE only; artifacts not GC; hard delete irreversible; reserved ACL order.
