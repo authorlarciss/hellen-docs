@@ -2544,3 +2544,10 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   non-proxied UDP/disable mDNS feature; normalizes user args; tests; mypy 256.
 - Best-effort Chromium flags; extensions/direct sockets residual; plain
   browser unchanged.
+
+
+## UI cross-archive query
+
+- `hellen-ui` `202a366`: queryArchives; Archive search section q/kind/archives/
+  include_deleted; cross-archive result click; FakeRuntime query; E2E 17;
+  pytest 58, node 42.
