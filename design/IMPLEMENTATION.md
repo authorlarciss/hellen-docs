@@ -2118,3 +2118,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `hellen-ui` `10519cc`: selecting archive card loads /archives/{id}/entities
   into object list; scope pill/deselect/include_deleted; fallback; JS 40, pytest 40.
 - No DOM tests; SSE catalog reload doesn't refresh scoped object list.
+
+
+## Cross-archive references
+
+- `hellen-axis` `6f17ecc`, `hellen-storage` `797e1f7`: ReferenceValue.archive_id,
+  ReferenceLink source archive, SAME/ANY scope validation, known by archive,
+  cross-archive reverse index, memory/json/sqlite; tests 217/145; mypy 120/104.
+- Cross-archive on_delete not enforced; ACL none; QueryResult raw ids.
