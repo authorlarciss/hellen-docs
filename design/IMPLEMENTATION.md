@@ -2495,3 +2495,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   dry_run default true, explicit delete, min_age conservative, safe report;
   tests 246, mypy 121.
 - Blocking sync scan; hashes in response; failed_errors omitted; scope strict.
+
+
+## Archive entities sorting + export E2E
+
+- `hellen-runtime` `1c4cde8`: sort_by id/kind/updated_at/rev + order,
+  before pagination, safe payload; tests 247, mypy 122.
+- `hellen-ui` `a39b401`: E2E export Blob/URL download and new file save;
+  56 pytest (15 E2E), node 42.
