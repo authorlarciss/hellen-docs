@@ -315,3 +315,10 @@ G (vectors).
 - desk 0.4.16; AppImage `Hellen-0.4.16.AppImage` sha256 `65d2d3d4db465ba504566fbf63a8e14a59fe975318be6efadcbabba8f84fbd4f`;
 - sidecar `e6146ab4f8bd48c96915701de83b13c2580fb9d0b4f691cbea2f05e42ed9173b`;
 - similarity endpoint; entity restore; capabilities=35.
+
+
+## Release 0.4.17
+
+- UI 0.4.6, desk 0.4.17; AppImage `Hellen-0.4.17.AppImage` sha256 `368e51ddfa08dba0c5578fe59aad4da5c49d7cde0c5422eb27f3b61a34956fd1`;
+- sidecar `b9236ad20048f152cb60054a235a0f1db2347161df6c9212a8ff69ebeb488559`;
+- restore deleted entities UI; capabilities=35.
