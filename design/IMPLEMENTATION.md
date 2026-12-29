@@ -2389,3 +2389,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `hellen-ui` `5494927`: getEntityGraph; Archive detail graph block with
   parents/children/canonical refs/click open; fake endpoint/E2E; JS 42,
   pytest 48.
+
+
+## ArtifactVectorIndexBuilder.build_into
+
+- `hellen-storage` `d3f5899`: build_into/rebuild_into any IVectorIndex,
+  rebuild target, result index EVectorIndex, SQLite persistence parity tests;
+  storage 163 passed, mypy 109.
+- build_into replaces target contents; no merge; target requires IVectorIndex.
