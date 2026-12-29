@@ -427,3 +427,10 @@ G (vectors).
 - desk 0.4.32; AppImage `Hellen-0.4.32.AppImage` sha256 `0de62a135463c91619315a6a3f19ef7b821f024291a9bd05a0b4b0583aaf24b4`;
 - sidecar `26d25ffe80e25fc1134b30202de964f418e778c309002159f0eaf33f77b2f92d`;
 - persistent vector index wiring; capabilities=41.
+
+
+## Release 0.4.33
+
+- desk 0.4.33; AppImage `Hellen-0.4.33.AppImage` sha256 `eabf7f6aaf085ee8d5e0d09646c412add65ed6ff7ecb4e391180e972eb74932e`;
+- sidecar `9b4aa1b72f99f3127af1f5520534163a515b6e7d2b3d315347c7bad3ce05029e`;
+- vector index rebuild endpoint; capabilities=41.
