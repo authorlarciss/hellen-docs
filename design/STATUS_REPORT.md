@@ -490,3 +490,10 @@ G (vectors).
 - desk 0.4.41; AppImage `Hellen-0.4.41.AppImage` sha256 `924c108309cea59cd480b0fe7c812be72c939b902b920e7da34930f74517e509`;
 - sidecar `bcd0a656036987436983dd6abd1a2ccbe767f8ed58cddce3d8c2d041eb8cde32`;
 - batch tombstone GC; capabilities=41.
+
+
+## Release 0.4.42
+
+- UI 0.4.18, desk 0.4.42; AppImage `Hellen-0.4.42.AppImage` sha256 `dd8a7adf34662d7ca6d890a46e4121418b6936ed415e8571e4fb8211b0a7f93f`;
+- sidecar `1c519e29cccfdf480f881800bb9c1efbb9c15cb1e7ef6832de13610cc31527c1`;
+- cross-archive query UI; browser pinning hardening; capabilities=41.
