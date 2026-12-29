@@ -2397,3 +2397,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   rebuild target, result index EVectorIndex, SQLite persistence parity tests;
   storage 163 passed, mypy 109.
 - build_into replaces target contents; no merge; target requires IVectorIndex.
+
+
+## Cross-archive query endpoint
+
+- `hellen-runtime` `de7681a`: POST /api/v1/query (alias /archives/query),
+  archives list/kind/q/include_deleted/limit cap 200; allowlist/reserved/
+  missing; merge deterministic, ObjectRef payloads; tests 237, mypy 115.
+- Missing archives fail-closed 404; full safe payloads; O(total) in-memory;
+  reserved before allowlist.
