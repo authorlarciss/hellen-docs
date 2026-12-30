@@ -539,3 +539,10 @@ G (vectors).
 - desk 0.4.48; AppImage `Hellen-0.4.48.AppImage` sha256 `34ff87c8a36229905cebad40a691ac2d5a021ca5ab21e91e66b29afedb2dff97`;
 - sidecar `af8b03a584f74fab2f3a3860b88caae2b8d80808aa8b23702dee269422ce7cb4`;
 - stream run context; capabilities=41.
+
+
+## Release 0.4.49
+
+- desk 0.4.49; AppImage `Hellen-0.4.49.AppImage` sha256 `3eb6026ec40a6eaacf7ba267d0e60c86c0586287c00ff0fc6e12d694ec575bd7`;
+- sidecar `e1a9ada821f81830254c8d3fdcf8f2bdf1f58d8bd6fd52fb2eb86641d5ebe994`;
+- Landlock write-only shell layer; capabilities=41.
