@@ -2601,3 +2601,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   context/participant lookup; begin replacement/end isolation; tests 258,
   mypy 126.
 - Scheduler still checks any active; InboxInputSource no-arg selection caveat.
+
+
+## Parallel participant invocation scheduler
+
+- `hellen-runtime` `7160abd`: scheduler launches queued invocations per
+  participant lane concurrently; default blocks, same lane sequential, stop
+  cancels; tests 262, mypy 127.
+- No-arg active_context caveat for nested invoke; stop marks cancelled not
+  requeued; default release latency 50ms; harness timeline concurrent writes.
