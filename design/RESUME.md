@@ -365,3 +365,16 @@ hellen-axis     53ce265 feat: add canonical keys and archive scope to QueryResul
 - remaining backlog: parallel scheduler/run tracker; Landlock; MCP HTTP/2;
   vector live write-through/ANN/re-embedding/GC; desktop macOS/Windows;
   persistent shell stdin/PTY; final manual E2E/UX.
+
+
+## Handoff 2027-01-03 (после 0.4.49)
+
+- релиз 0.4.49: UI 0.4.19, desk 0.4.49, capabilities=41;
+- full sweep passed: alphabet/axis/storage/agora/harness/runtime/UI
+  (harness 1 opt-in X11 skip; UI 58 pytest incl 17 Firefox E2E + node 42);
+- завершено с 0.4.46: Landlock write-only shell layer (auto/required/off,
+  helper/probe/degrade); stream task-scoped run context; parallel participant
+  invocation scheduler + InboxRunTracker lanes; harness lease lane wiring;
+  shell one-shot stdin.
+- осталось: MCP HTTP/2; vector live write-through/ANN/re-embedding/GC;
+  desktop macOS/Windows; persistent shell stdin/PTY; final manual E2E/UX.
