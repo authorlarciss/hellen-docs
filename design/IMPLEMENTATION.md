@@ -2687,3 +2687,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   axes snapshot, dedup per entity best score, limit after filter, candidate cap;
   rebuild uses schema axes; tests 272, mypy 131.
 - Dedup one hit per entity; candidate cap 10k; visibility scan cost.
+
+
+## Hybrid FTS+vector search
+
+- `hellen-runtime` `40fd7db`: POST /archives/{id}/search/hybrid; text+vector
+  RRF weights/sources, visible/tombstone filtering, explicit index disabled;
+  tests 274, mypy 132.
+- Weighted RRF contributions not raw scores; candidate cap; both indexes
+  required; repeated validation cost.
