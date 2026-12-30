@@ -569,3 +569,10 @@ G (vectors).
 - desk 0.4.51; AppImage `Hellen-0.4.51.AppImage` sha256 `483ddae2dc1d2f58247820be77bc1e6239c6b90f2f72e79a7d1a4d2f9f35b28d`;
 - sidecar `dde3a8456a975b6ff48113fb66945c1b573fa2920cbb6efc4050008f9c0056f3`;
 - text search API/FTS5; capabilities=41.
+
+
+## Release 0.4.52
+
+- desk 0.4.52; AppImage `Hellen-0.4.52.AppImage` sha256 `eda680068e5a62cf4e2d7b39d7e497fc9c8d30e4aa8ac9caa5a5c5601d4569db`;
+- sidecar `558f796427bd695a0ce7bd022d3b5b7b916587862cebcecc05f96375887ee2ad`;
+- text search tombstone/stale filtering; provider_id; capabilities=41.
