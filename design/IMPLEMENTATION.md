@@ -2679,3 +2679,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   mypy 115.
 - Search without provider may mix providers; provider change leaves old entry;
   None default.
+
+
+## Text search stale hits/tombstones
+
+- `hellen-runtime` `c839290`: filter text hits against visible entities/searchable
+  axes snapshot, dedup per entity best score, limit after filter, candidate cap;
+  rebuild uses schema axes; tests 272, mypy 131.
+- Dedup one hit per entity; candidate cap 10k; visibility scan cost.
