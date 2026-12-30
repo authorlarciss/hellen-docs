@@ -2593,3 +2593,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   tests 125.
 - Scheduler/run tracker still serialized; fallback in-memory; only send/stream/
   regenerate participant lanes.
+
+
+## InboxRunTracker participant lanes
+
+- `hellen-runtime` `fc580bb`: lanes per participant; default exclusive; active_for/
+  context/participant lookup; begin replacement/end isolation; tests 258,
+  mypy 126.
+- Scheduler still checks any active; InboxInputSource no-arg selection caveat.
