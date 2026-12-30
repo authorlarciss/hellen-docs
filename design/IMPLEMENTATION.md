@@ -2651,3 +2651,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   bwrap/timeout; mypy 261.
 - One-shot EOF stdin only; persistent PTY no; runtime HTTP job payload no
   has_stdin yet.
+
+
+## SQLite FTS5 text search index
+
+- `hellen-storage` `d4aba88`: TextSearch DTO/port; SqliteFtsIndex unicode61/
+  trigram/Bm25/snippets/archive/axes; builder searchable axes; tests 180,
+  mypy 114.
+- Requires FTS5 trigram; duplicate FTS tables; token AND not phrase; destructive
+  table recovery; no resolver factory yet.
