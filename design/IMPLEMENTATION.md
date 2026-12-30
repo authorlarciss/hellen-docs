@@ -2704,3 +2704,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   IEmbeddingProvider, HashEmbeddingProvider deterministic non-semantic,
   registry/resolver; tests; mypy 264.
 - No real model adapters/entry points; hash fallback only; registry in-memory.
+
+
+## Runtime entity embedding generation
+
+- `hellen-runtime` `a677253`: POST /archives/{id}/entities/{entity}/embed
+  archive.write; hash provider default/custom registry; text from searchable
+  axes/explicit; artifact+Derivation+entity CAS; tests 276, mypy 133.
+- Model key derivation version; orphan artifact on CAS fail; index rebuild
+  needed; fixed 409 codes.
