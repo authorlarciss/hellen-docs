@@ -2669,3 +2669,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   POST /text-index/rebuild; tests 271, mypy 130.
 - Index rebuild-only live; disabled 409; searchable snapshot; limit cap 100;
   no UI.
+
+
+## Embedding provider_id and tombstones
+
+- `hellen-storage` `ab7536e`: EmbeddingRef.provider_id; vector index key includes
+  provider, SQLite migration, hit/stats provider; builder explicit/fallback
+  derivation.plugin; vector/text builders exclude tombstones; tests 190,
+  mypy 115.
+- Search without provider may mix providers; provider change leaves old entry;
+  None default.
