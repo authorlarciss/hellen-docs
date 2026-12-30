@@ -2696,3 +2696,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   tests 274, mypy 132.
 - Weighted RRF contributions not raw scores; candidate cap; both indexes
   required; repeated validation cost.
+
+
+## Embedding provider contract
+
+- `hellen-harness` `44b8db2`: EmbeddingModelSpec/Request/Batch/Result,
+  IEmbeddingProvider, HashEmbeddingProvider deterministic non-semantic,
+  registry/resolver; tests; mypy 264.
+- No real model adapters/entry points; hash fallback only; registry in-memory.
