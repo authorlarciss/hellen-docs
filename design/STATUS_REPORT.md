@@ -553,3 +553,12 @@ G (vectors).
 - desk 0.4.50; AppImage `Hellen-0.4.50.AppImage` sha256 `6a544a22af4445c9103dbe6163d4e70e622bae3428e09b6b1d3b28cb7966b50c`;
 - sidecar `25e0e4332cc4cec627ac9c88441293a4114225838b7dccc21fd980d6a02ba813`;
 - shell.job_start initial stdin; capabilities=41.
+
+
+## Search plan (ADR-0016)
+
+- embedding models: multilingual-e5-base default, bge-m3 quality, MiniLM
+  low-resource; SigLIP image; provider plugin contract.
+- vector: exact fallback now; HNSW first ANN; IVF-PQ/quantization later.
+- text search: not FTS yet; plan SQLite FTS5 unicode61/BM25 + trigram,
+  searchable axes, archive scope, hybrid FTS+vector.
