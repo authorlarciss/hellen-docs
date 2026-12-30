@@ -562,3 +562,10 @@ G (vectors).
 - vector: exact fallback now; HNSW first ANN; IVF-PQ/quantization later.
 - text search: not FTS yet; plan SQLite FTS5 unicode61/BM25 + trigram,
   searchable axes, archive scope, hybrid FTS+vector.
+
+
+## Release 0.4.51
+
+- desk 0.4.51; AppImage `Hellen-0.4.51.AppImage` sha256 `483ddae2dc1d2f58247820be77bc1e6239c6b90f2f72e79a7d1a4d2f9f35b28d`;
+- sidecar `dde3a8456a975b6ff48113fb66945c1b573fa2920cbb6efc4050008f9c0056f3`;
+- text search API/FTS5; capabilities=41.
