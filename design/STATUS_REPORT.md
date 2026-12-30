@@ -532,3 +532,10 @@ G (vectors).
 - desk 0.4.47; AppImage `Hellen-0.4.47.AppImage` sha256 `b290303a1ec88a021f0bd62421578663c8bffaa989bd19144911a42945f08ac3`;
 - sidecar `c335bbb3f89c1d973abd3f6e87a8ec232dd562ee8b395d9493323abb27385f67`;
 - parallel participant invocation scheduler; capabilities=41.
+
+
+## Release 0.4.48
+
+- desk 0.4.48; AppImage `Hellen-0.4.48.AppImage` sha256 `34ff87c8a36229905cebad40a691ac2d5a021ca5ab21e91e66b29afedb2dff97`;
+- sidecar `af8b03a584f74fab2f3a3860b88caae2b8d80808aa8b23702dee269422ce7cb4`;
+- stream run context; capabilities=41.
