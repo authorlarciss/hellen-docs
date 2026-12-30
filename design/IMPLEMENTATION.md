@@ -2627,3 +2627,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   tests 268, mypy 129.
 - Manual async generator control; context only within iteration; cleanup suppress;
   message_sent after cleanup.
+
+
+## Landlock write-only shell layer
+
+- `hellen-harness` `bcb88f4`: helper ctypes Landlock write-only mask
+  (no read/exec), workspace+/tmp allowed; Bwrap auto/required/off, helper bind,
+  python3/probe/degrade; tests fake/real bwrap ABI 11; mypy 260.
+- Landlock only writes; bwrap/seccomp cover read/net; auto default; /tmp mount
+  caveat; helper /run; required fail-closed.
