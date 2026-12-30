@@ -2636,3 +2636,9 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   python3/probe/degrade; tests fake/real bwrap ABI 11; mypy 260.
 - Landlock only writes; bwrap/seccomp cover read/net; auto default; /tmp mount
   caveat; helper /run; required fail-closed.
+
+
+## E2E Agent/Settings/Notes
+
+- `hellen-ui` `f59c828`: stateful fake notes; 20 Firefox E2E (Agent send,
+  Settings forms/right panel, Notes create); pytest 61, node 42.
