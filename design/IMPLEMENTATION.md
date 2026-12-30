@@ -2610,3 +2610,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   cancels; tests 262, mypy 127.
 - No-arg active_context caveat for nested invoke; stop marks cancelled not
   requeued; default release latency 50ms; harness timeline concurrent writes.
+
+
+## Task-scoped run context
+
+- `hellen-runtime` `08031f4`: InboxRunContext.session_id; ContextVar current_run_context;
+  invocation task binding; ParticipantInvoker context-accurate from/chain;
+  InboxInputSource targeted inbox per task; tests 266, mypy 128.
+- Stream does not bind context; strict invoke fallback removed; nested chain.
