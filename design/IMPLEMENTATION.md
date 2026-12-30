@@ -2660,3 +2660,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   mypy 114.
 - Requires FTS5 trigram; duplicate FTS tables; token AND not phrase; destructive
   table recovery; no resolver factory yet.
+
+
+## Runtime text search API
+
+- `hellen-runtime` `572e330`: optional text_index_path; FTS bootstrap/rebuild;
+  POST /archives/{id}/search/text (BM25/trigram/Cyrillic/axes/snippet),
+  POST /text-index/rebuild; tests 271, mypy 130.
+- Index rebuild-only live; disabled 409; searchable snapshot; limit cap 100;
+  no UI.
