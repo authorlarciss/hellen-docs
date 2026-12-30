@@ -2642,3 +2642,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 
 - `hellen-ui` `f59c828`: stateful fake notes; 20 Firefox E2E (Agent send,
   Settings forms/right panel, Notes create); pytest 61, node 42.
+
+
+## shell.job_start initial stdin
+
+- `hellen-harness` `2fd1d60`: optional stdin on job_start, validation 1MiB,
+  has_stdin metadata, forwarded to SandboxCommand/run_stream; tests fake/real
+  bwrap/timeout; mypy 261.
+- One-shot EOF stdin only; persistent PTY no; runtime HTTP job payload no
+  has_stdin yet.
