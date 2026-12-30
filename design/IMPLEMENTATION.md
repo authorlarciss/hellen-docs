@@ -2618,3 +2618,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   invocation task binding; ParticipantInvoker context-accurate from/chain;
   InboxInputSource targeted inbox per task; tests 266, mypy 128.
 - Stream does not bind context; strict invoke fallback removed; nested chain.
+
+
+## Stream run context
+
+- `hellen-runtime` `bd73856`: bind current_run_context per stream iteration,
+  reset same task, nested invoke/targeted inbox in stream participant lane;
+  tests 268, mypy 129.
+- Manual async generator control; context only within iteration; cleanup suppress;
+  message_sent after cleanup.
