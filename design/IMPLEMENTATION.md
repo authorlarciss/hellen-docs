@@ -2722,3 +2722,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   mypy 133.
 - Index rebuild normalized parity differs; tombstone stale entries remain until
   rebuild but filtered; metadata best effort.
+
+
+## HTTP embedding provider
+
+- `hellen-harness` `7b3a170`: HttpEmbeddingConfig/HttpEmbeddingProvider
+  OpenAI-compatible HTTP via urllib/to_thread; batching/auth/redaction/
+  fail-closed errors; tests fake server; mypy 265.
+- API key in memory; no retry/redirect policy/TLS pin/custom CA; normalized
+  strict; timeout thread caveat.
