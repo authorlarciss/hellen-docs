@@ -2797,3 +2797,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   tests 282, mypy 137.
 - Global alias no session lookup; empty data/eof no-op; stdin closed code;
   request size/race semantics.
+
+
+## Optional HNSW vector adapter
+
+- `hellen-storage` `bb8dca9`: HnswVectorIndex IVectorIndex with lazy optional
+  hnswlib; partitions archive/provider/model/dimension; metadata sqlite +
+  partition files; exact small/filters/min_score; tests fake/skip real; 195
+  pass, mypy 117.
+- hnswlib not installed/real untested; no silent fallback; save per mutation;
+  tombstones accumulate; no resolver/default wiring yet.
