@@ -2826,3 +2826,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `hellen-storage` `3b9a82d` fix numpy-safe labels; real smoke passed
   (save/load/knn/delete/reopen); fake tests pass; 195 passed, 1 skipped.
 - runtime hnsw tests passed with real hnswlib; mypy 138.
+
+
+## PTY geometry and raw termios options
+
+- `hellen-harness` `9031246`: SandboxCommand pty_rows/cols/raw; Bwrap stty
+  wrapper before bash; shell.exec/job_start schema/metadata; validation
+  require pty; tests fake/real stty size/raw/quoting/interactive; mypy 270.
+- `hellen-runtime` `8986600`: pty geometry/raw in safe job payload; mypy 138.
+- No dynamic resize/termios; raw EOF caveat; script auto-degrade; Landlock
+  /dev/null,/dev/pts allow.
