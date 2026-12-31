@@ -2749,3 +2749,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   inference, validation; tests fake loader; mypy 266.
 - sentence_transformers not installed/real weights not downloaded; encode thread
   safety not serialized; normalized strict.
+
+
+## Local embedding runtime config
+
+- `hellen-runtime` `e319f85`: local model args/env, lazy loader, registry
+  alongside hash/HTTP, metadata/capabilities, /embed/live index; tests 281,
+  mypy 136.
+- Placeholder spec lazy dimension; metadata dimension not updated after load;
+  provider_id fixed local; env ignored without model; 503 loader errors.
