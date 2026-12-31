@@ -625,3 +625,10 @@ G (vectors).
 - desk 0.4.59; AppImage `Hellen-0.4.59.AppImage` sha256 `695c9577a723e84b893d106adc2c6d4e097d4b3ace99c70d624427373ee0e174`;
 - sidecar `718687cdbfc13a28b817864ca469874e15e930cf4254337a22f4f4e4ff69f939`;
 - shell.exec PTY; capabilities=41.
+
+
+## Release 0.4.60
+
+- desk 0.4.60; AppImage `Hellen-0.4.60.AppImage` sha256 `c1ab7e1313c586e340cd5318b6a1aa279d6b1ea063d447bf282761315b91b7c4`;
+- sidecar `0a26b0627ee5bedcc735ff7e7ed477bba155d98ee1f5d9c179e98ff8f78ec4db`;
+- HTTP shell job stdin input; capabilities=41.
