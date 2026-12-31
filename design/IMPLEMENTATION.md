@@ -2769,3 +2769,14 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   metadata; runtime tests; mypy 136.
 - Default stdin closed; 1MiB per chunk; no total bound; no PTY/echo/resize;
   HTTP input endpoint not added.
+
+
+## Basic PTY mode for shell jobs
+
+- `hellen-harness` `1a40eaf`: SandboxCommand/JobManager/ShellJobsTool pty bool;
+  Bwrap wraps via script -qefc; Landlock allows /dev/null,/dev/pts; auto-degrade
+  when script missing; metadata pty; tests fake/real bwrap/landlock/timeout;
+  mypy 268.
+- `hellen-runtime` `3f8499b`: pty in safe shell job payload; mypy 136.
+- No resize/termios/raw mode; shell.exec pty not exposed; HTTP input/PTY
+  endpoint absent; auto-degrade not fail-closed.
