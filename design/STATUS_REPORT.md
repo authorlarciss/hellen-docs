@@ -597,3 +597,10 @@ G (vectors).
 - desk 0.4.55; AppImage `Hellen-0.4.55.AppImage` sha256 `a7df9c91139406b795ef564476131f1256a469241ff82cd2aa7ee2b611c41a01`;
 - sidecar `07e27ce3f4b3e50ba97b01b33282f989a6d8a8cbecf0cc2a3665b9b28ca7cce1`;
 - HTTP embedding provider runtime; capabilities=41.
+
+
+## Release 0.4.56
+
+- desk 0.4.56; AppImage `Hellen-0.4.56.AppImage` sha256 `78bf81fe9539c33c35cbfd6b736ffa81f24d6009b708fca753005aaaedcdeea5`;
+- sidecar `885f859c33c21749cd345b447182ad4b8820b66c07d9ac7a78e239e838dafb41`;
+- local embedding provider runtime; capabilities=41.
