@@ -2713,3 +2713,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   axes/explicit; artifact+Derivation+entity CAS; tests 276, mypy 133.
 - Model key derivation version; orphan artifact on CAS fail; index rebuild
   needed; fixed 409 codes.
+
+
+## Live vector index update after /embed
+
+- `hellen-runtime` `8306dd0`: upsert EmbeddingRef/vector into configured vector
+  index after embed; indexed/warning response; metadata refresh; tests 277,
+  mypy 133.
+- Index rebuild normalized parity differs; tombstone stale entries remain until
+  rebuild but filtered; metadata best effort.

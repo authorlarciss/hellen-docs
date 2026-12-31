@@ -434,3 +434,14 @@ hellen-alphabet 60176fc feat: namespaced Kind identifiers
 
 - alphabet/axis/storage/agora/harness/runtime/UI suites passed;
 - UI 61 pytest (41 + 20 Firefox E2E), node 42.
+
+
+## Handoff update: live vector index update completed
+
+- `hellen-runtime` `8306dd0` feat: live-update vector index after entity embed;
+  dirty/working state from earlier handoff resolved;
+- `/embed` now returns indexed/warning and updates configured vector index;
+- runtime suite 277 passed, mypy 133; commit pushed.
+- still remaining: normalized parity on rebuild, stale tombstone entries until
+  rebuild, HNSW, real embedding providers, MCP HTTP/2, desktop/persistent PTY,
+  final manual E2E/UX.
