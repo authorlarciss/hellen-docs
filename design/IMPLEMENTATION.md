@@ -2731,3 +2731,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   fail-closed errors; tests fake server; mypy 265.
 - API key in memory; no retry/redirect policy/TLS pin/custom CA; normalized
   strict; timeout thread caveat.
+
+
+## HTTP embedding provider runtime config
+
+- `hellen-runtime` `348ece4`: EmbeddingConfig env/Runtime args; HttpEmbeddingProvider
+  registration/metadata/capabilities; /embed HTTP+live index; safe api_key;
+  tests 279, mypy 135.
+- URL metadata not redacted query; only Bearer headers; env ignored without URL;
+  explicit None override; custom registry conflict fail-fast.
