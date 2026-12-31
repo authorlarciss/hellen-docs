@@ -378,3 +378,59 @@ hellen-axis     53ce265 feat: add canonical keys and archive scope to QueryResul
   shell one-shot stdin.
 - осталось: MCP HTTP/2; vector live write-through/ANN/re-embedding/GC;
   desktop macOS/Windows; persistent shell stdin/PTY; final manual E2E/UX.
+
+
+## Handoff 2027-01-04 (после 0.4.54, перед возможным context reset)
+
+Актуальные head-коммиты/состояние:
+
+```text
+hellen-docs     3c152f4 docs: release 0.4.54
+hellen-harness  44b8db2 feat: add embedding provider contract and hash fallback
+hellen-runtime  a677253 feat: add entity embedding generation endpoint
+                (ВНИМАНИЕ: на момент записи runtime-impl работает над live
+                 vector index update в /embed; файлы
+                 hellen_runtime/api.py, hellen_runtime/archives.py,
+                 tau/test_runtime_entity_embed.py могут быть dirty)
+hellen-agora    a633fbd feat: execute delete plans as atomic batch when available
+hellen-storage  ab7536e feat: add provider_id to embeddings and vector index keys
+hellen-ui       f59c828 test: cover agent chat, settings and notes E2E
+hellen-desk     7bed2fc docs: record 0.4.54 hashes
+hellen-axis     8b00ed0 feat: support chunk embedding roles in similar_to
+hellen-alphabet 60176fc feat: namespaced Kind identifiers
+```
+
+Текущий релиз: **0.4.54** (UI 0.4.19, capabilities=41).
+
+Что сделано по search/embedding плану (ADR-0016 / search-plan.md):
+
+- SQLite FTS5 text index: unicode61 BM25 + trigram, snippets, archive/axes
+  scope, builder searchable axes, runtime optional text_index_path + search/
+  rebuild, stale/tombstone filtering, dedup per entity, limit after filter;
+- hybrid FTS+vector endpoint `/archives/{id}/search/hybrid` с RRF;
+- embedding provider contract (`EmbeddingModelSpec`, Request/Batch/Result,
+  IEmbeddingProvider, HashEmbeddingProvider non-semantic fallback, registry);
+- entity embedding generation `/archives/{id}/entities/{entity}/embed`:
+  hash/default provider, searchable facets text, artifact+Derivation+entity CAS,
+  custom provider registry;
+- provider_id в EmbeddingRef/vector index key, SQLite migration, provider
+  isolation; tombstones excluded from vector/text builders;
+- vector index optional path/rebuild endpoint; text index optional path/rebuild
+  endpoint; runtime text/tombstone filtering.
+
+Что осталось:
+
+- runtime live vector index update при `/embed` (в работе runtime-impl);
+- HNSW ANN adapter (exact/SQLite exact сейчас);
+- real local/remote embedding model adapters (hash provider — только fallback);
+- MCP HTTP/2;
+- desktop macOS/Windows;
+- persistent interactive shell stdin/PTY (one-shot stdin в shell.exec/job_start
+  уже есть);
+- vector live write-through для внешних записей / re-embedding job / GC;
+- final manual E2E/UX.
+
+Проверки перед handoff (до незакоммиченного runtime-impl):
+
+- alphabet/axis/storage/agora/harness/runtime/UI suites passed;
+- UI 61 pytest (41 + 20 Firefox E2E), node 42.
