@@ -2788,3 +2788,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   safe pty_requested/effective/degraded/warnings output; auto-degrade missing
   script; tests fake/real bwrap/landlock/stdin/timeout/danger; mypy 269.
 - One-shot only; no resize/termios; fake backend assumes effective.
+
+
+## HTTP shell job input
+
+- `hellen-runtime` `4479628`: session-scoped/global POST /shell-jobs/{id}/input
+  data/eof; sessions.write; JobManager.input; 400/404/409/405; safe payload;
+  tests 282, mypy 137.
+- Global alias no session lookup; empty data/eof no-op; stdin closed code;
+  request size/race semantics.
