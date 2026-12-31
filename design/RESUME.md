@@ -445,3 +445,23 @@ hellen-alphabet 60176fc feat: namespaced Kind identifiers
 - still remaining: normalized parity on rebuild, stale tombstone entries until
   rebuild, HNSW, real embedding providers, MCP HTTP/2, desktop/persistent PTY,
   final manual E2E/UX.
+
+
+## Handoff 2027-01-05 (после 0.4.56)
+
+- релиз 0.4.56: UI 0.4.19, desk 0.4.56, capabilities=41;
+- full sweep passed: alphabet/axis/storage/agora/harness/runtime/UI
+  (harness 2 skips: X11 opt-in, sentence_transformers optional; UI 61
+  pytest incl 20 Firefox E2E + node 42);
+- search/embedding stack:
+  - SQLite FTS5 unicode61/BM25 + trigram, text index runtime API/rebuild,
+    stale/tombstone filtering/dedup;
+  - vector provider_id index key, SQLite migration, object binding;
+  - hybrid FTS+vector RRF endpoint;
+  - HashEmbeddingProvider, HTTP embedding provider, LocalSentenceTransformer
+    provider (lazy optional);
+  - runtime embedding config HTTP/local, `/embed` generation + live vector
+    index update;
+  - runtime config/rebuild for vector/text indexes; provider_id/tombstones.
+- remaining: HNSW ANN; MCP HTTP/2; desktop macOS/Windows; persistent shell
+  stdin/PTY; final manual E2E/UX; real sentence_transformers smoke/setup.
