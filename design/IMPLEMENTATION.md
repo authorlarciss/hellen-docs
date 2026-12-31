@@ -2780,3 +2780,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `hellen-runtime` `3f8499b`: pty in safe shell job payload; mypy 136.
 - No resize/termios/raw mode; shell.exec pty not exposed; HTTP input/PTY
   endpoint absent; auto-degrade not fail-closed.
+
+
+## shell.exec PTY
+
+- `hellen-harness` `daef619`: optional pty bool in shell.exec; SandboxCommand.pty;
+  safe pty_requested/effective/degraded/warnings output; auto-degrade missing
+  script; tests fake/real bwrap/landlock/stdin/timeout/danger; mypy 269.
+- One-shot only; no resize/termios; fake backend assumes effective.
