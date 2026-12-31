@@ -2740,3 +2740,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   tests 279, mypy 135.
 - URL metadata not redacted query; only Bearer headers; env ignored without URL;
   explicit None override; custom registry conflict fail-fast.
+
+
+## Local sentence-transformers provider
+
+- `hellen-harness` `3eb2445`: LocalEmbeddingConfig/LocalSentenceTransformerProvider
+  lazy optional import/model_loader injection, to_thread encode, dimension
+  inference, validation; tests fake loader; mypy 266.
+- sentence_transformers not installed/real weights not downloaded; encode thread
+  safety not serialized; normalized strict.
