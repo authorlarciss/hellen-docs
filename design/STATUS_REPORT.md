@@ -646,3 +646,10 @@ G (vectors).
 - desk 0.4.62; AppImage `Hellen-0.4.62.AppImage` sha256 `ef3d9363f0e39bb8f7b5c73837eda82ad62ee0fe263ef3a25862a9d03dcbda10`;
 - sidecar `df828c57934b4db45df3ae665c11bd285866c289f0839b809aacbd5f67b5c0c3`;
 - HNSW numpy fix + bundled hnswlib/numpy; capabilities=41.
+
+
+## Release 0.4.63
+
+- desk 0.4.63; AppImage `Hellen-0.4.63.AppImage` sha256 `3110f140e000950a8a018dc122c8b2b174570ad062e1408c7193f0b35d654ddf`;
+- sidecar `d22d2ba6c8ff2e3f2f1dea40fd0adbc05480a087839994430ead950935730b35`;
+- PTY geometry/raw metadata; capabilities=41.
