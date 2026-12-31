@@ -465,3 +465,40 @@ hellen-alphabet 60176fc feat: namespaced Kind identifiers
   - runtime config/rebuild for vector/text indexes; provider_id/tombstones.
 - remaining: HNSW ANN; MCP HTTP/2; desktop macOS/Windows; persistent shell
   stdin/PTY; final manual E2E/UX; real sentence_transformers smoke/setup.
+
+
+## Handoff 2027-01-05 (после 0.4.57, context reset check)
+
+Актуальные head-коммиты:
+
+```text
+hellen-docs     8805d3e docs: release 0.4.57
+hellen-harness  2754fcd feat: add interactive stdin stream for shell jobs
+hellen-runtime  1662751 feat: expose shell.job_input capability and job stdin metadata
+hellen-agora    a633fbd feat: execute delete plans as atomic batch when available
+hellen-storage  ab7536e feat: add provider_id to embeddings and vector index keys
+hellen-ui       f59c828 test: cover agent chat, settings and notes E2E
+hellen-desk     ac76cf4 docs: record 0.4.57 hashes
+hellen-axis     8b00ed0 feat: support chunk embedding roles in similar_to
+hellen-alphabet 60176fc feat: namespaced Kind identifiers
+```
+
+Текущий релиз: **0.4.57** (UI 0.4.19, capabilities=41).
+
+Добавлено после 0.4.56:
+
+- interactive shell job stdin без PTY:
+  - `BwrapSandbox.run_stream(stdin_queue=...)`, pipe остаётся открытым до EOF;
+  - `JobManager interactive_stdin/stdin_open`, `input`/`finish_stdin`;
+  - `shell.job_input` tool (data/eof), owner/session isolation;
+  - `ShellJob.has_stdin/stdin_open`, runtime shell capabilities/metadata.
+- В работе `agent-orchestration` (на момент handoff): basic PTY mode
+  (`pty: bool`, `script -qefc`, tests real bwrap); возможно dirty harness.
+- Ещё осталось: PTY resize/termios, HNSW ANN, MCP HTTP/2, desktop
+  macOS/Windows, final manual E2E/UX, real sentence_transformers smoke.
+
+Проверки после 0.4.57 (до PTY-агента):
+
+- harness suite passed (2 skips: X11 opt-in, sentence_transformers optional);
+- runtime suite passed; mypy harness 267 / runtime 136;
+- UI 61 pytest (41 + 20 Firefox E2E), node 42.
