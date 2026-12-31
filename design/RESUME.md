@@ -502,3 +502,20 @@ hellen-alphabet 60176fc feat: namespaced Kind identifiers
 - harness suite passed (2 skips: X11 opt-in, sentence_transformers optional);
 - runtime suite passed; mypy harness 267 / runtime 136;
 - UI 61 pytest (41 + 20 Firefox E2E), node 42.
+
+
+## Handoff 2027-01-05 (после 0.4.60, full sweep)
+
+- релиз 0.4.60: UI 0.4.19, desk 0.4.60, capabilities=41;
+- full sweep passed: alphabet/axis/storage/agora/harness/runtime/UI
+  (storage 1 skip hnswlib; harness 2 skips X11 opt-in/sentence_transformers;
+  UI 61 pytest incl 20 Firefox E2E + node 42);
+- added since 0.4.56:
+  - interactive shell job stdin + PTY basic (script), shell.exec pty;
+  - HTTP shell job input endpoints;
+  - HNSW optional adapter in storage (not resolver/runtime wired; real hnswlib
+    skip/unverified);
+  - shell job metadata pty/has_stdin/stdin_open.
+- remaining: runtime HNSW wiring/real hnswlib verification; PTY resize/termios/
+  raw; MCP HTTP/2; desktop macOS/Windows; final manual E2E/UX; real
+  sentence_transformers smoke.
