@@ -2758,3 +2758,14 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   mypy 136.
 - Placeholder spec lazy dimension; metadata dimension not updated after load;
   provider_id fixed local; env ignored without model; 503 loader errors.
+
+
+## Interactive shell job stdin (no PTY)
+
+- `hellen-harness` `2754fcd`: Bwrap run_stream stdin_queue writer; JobManager
+  interactive_stdin/stdin_open + input/EOF; ShellJobsTool shell.job_input;
+  tests fake/real cat/owner/timeout/cancel; mypy 267.
+- `hellen-runtime` `1662751`: shell.job_input capability + has_stdin/stdin_open
+  metadata; runtime tests; mypy 136.
+- Default stdin closed; 1MiB per chunk; no total bound; no PTY/echo/resize;
+  HTTP input endpoint not added.
