@@ -2836,3 +2836,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `hellen-runtime` `8986600`: pty geometry/raw in safe job payload; mypy 138.
 - No dynamic resize/termios; raw EOF caveat; script auto-degrade; Landlock
   /dev/null,/dev/pts allow.
+
+
+## HNSW runtime tuning
+
+- `hellen-runtime` `9dd0b1b`: hnsw_m/ef_construction/ef_search/
+  exact_scan_threshold args/env; bounds; fail-fast without hnsw path; pass to
+  HnswVectorIndex; metadata/capabilities/rebuild/live; tests 286, mypy 138.
+- Tuning not persisted in HNSW directory; env accidental fail-fast; upper bounds
+  not imposed; real hnsw test passed.
+- runtime spec collects hnswlib/numpy committed.
