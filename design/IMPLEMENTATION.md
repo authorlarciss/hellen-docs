@@ -2817,3 +2817,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   pass 1 skip, mypy 138.
 - hnswlib optional/real fake only; tuning defaults; bootstrap rebuild cost;
   directory semantics.
+
+
+## Real hnswlib verification
+
+- installed hnswlib 0.8.0/numpy in storage/runtime venvs; real HNSW smoke
+  found numpy ndarray truthiness bug in `_query_labels`;
+- `hellen-storage` `3b9a82d` fix numpy-safe labels; real smoke passed
+  (save/load/knn/delete/reopen); fake tests pass; 195 passed, 1 skipped.
+- runtime hnsw tests passed with real hnswlib; mypy 138.
