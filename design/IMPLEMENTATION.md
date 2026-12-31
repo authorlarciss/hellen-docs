@@ -2807,3 +2807,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   pass, mypy 117.
 - hnswlib not installed/real untested; no silent fallback; save per mutation;
   tombstones accumulate; no resolver/default wiring yet.
+
+
+## Runtime HNSW backend
+
+- `hellen-runtime` `bdeec48`: optional hnsw_index_path/env/CLI; HnswVectorIndex
+  directory backend; mutual exclusion with sqlite vector_index_path; metadata
+  backend; rebuild/live embed/reopen; missing hnswlib fail-fast; tests 284
+  pass 1 skip, mypy 138.
+- hnswlib optional/real fake only; tuning defaults; bootstrap rebuild cost;
+  directory semantics.
