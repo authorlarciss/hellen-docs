@@ -2966,3 +2966,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   capabilities mcp.http1; tests 7 + existing; mypy 275.
 - SSE/redirect/OAuth close connection; stale retry risk; waiters non-FIFO;
   timeout aborts client HTTP1.1; no pipelining; delete fallback.
+
+
+## Storage-level text index sync
+
+- `hellen-runtime` `ae55a0b`: TextIndexSyncStorage decorator wraps raw storage
+  before adapter/engines; sync live/tombstone upsert/bulk/delete; worker-loop
+  index ops; shared metadata/warning; tests 299, mypy 144.
+- Sync latency per write; best-effort stale; worker loop dependency; double
+  lifecycle sync; protocol delegation caveat; direct storage API no warning.
