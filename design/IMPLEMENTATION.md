@@ -2846,3 +2846,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - Tuning not persisted in HNSW directory; env accidental fail-fast; upper bounds
   not imposed; real hnsw test passed.
 - runtime spec collects hnswlib/numpy committed.
+
+
+## Packaged sidecar HNSW verification
+
+- ran `hellen-desk/runtime-dist/hellen-runtime --hnsw-index <tmp>` (0.4.64
+  build); startup succeeded, capabilities include `vector_index`,
+  `archives.vector_index`, `vector_index.hnsw`; metadata backend hnsw with
+  tuning defaults and hnswlib bundled.
