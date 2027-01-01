@@ -2985,3 +2985,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - per-entity list_refs/decode cost; shared content hash binding; remove-before-
   extract failure stale; builder metadata; worker-loop dependency; double
   lifecycle sync.
+
+
+## Real ONNX generated-model smoke
+
+- `hellen-harness` `e37cbac`: real onnxruntime/onnx/tokenizers smoke with
+  generated tiny ONNX + WordLevel tokenizer; default loaders; batch/unicode/
+  padding/mean/normalized/dimension; fixed tokenizers 1.x compile API and
+  numpy single-output unwrap; onnx dev extra only; mypy 275, harness tests pass.
+- Artificial opset13 graph only; real transformer exports may need config;
+  onnx-embedding extra still onnxruntime+tokenizers; onnx dev only.
