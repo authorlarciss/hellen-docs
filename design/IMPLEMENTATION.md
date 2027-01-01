@@ -2939,3 +2939,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   live index; tests 290, mypy 140.
 - Placeholder spec lazy dimension; metadata dimension not updated; file/deps
   lazy; input_names needs input_ids+attention_mask; loaders args only.
+
+
+## Text index lifecycle sync
+
+- `hellen-runtime` `376c0dd`: delete/restore/purge/import best-effort FTS sync;
+  response text_index/warning; shared metadata; tests 294, mypy 141.
+- Partial sync failure stops remaining import entities; stale rows until
+  rebuild; direct storage mutations still not hooked.
