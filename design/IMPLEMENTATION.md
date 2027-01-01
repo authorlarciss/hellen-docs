@@ -2854,3 +2854,15 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   build); startup succeeded, capabilities include `vector_index`,
   `archives.vector_index`, `vector_index.hnsw`; metadata backend hnsw with
   tuning defaults and hnswlib bundled.
+
+
+## Product PTY helper with separate control fd
+
+- `hellen-harness` `9d8e5bf`: pty_helper.py openpty/setsid/TIOCSCTTY/pump;
+  Bwrap helper backend + script fallback + control fd pass_fds; JobManager
+  socketpair resize/termios; ShellJobsTool shell.job_resize/shell.job_termios;
+  Landlock /dev/null,/dev/pts,/dev/ptmx; tests real bwrap; mypy 272.
+- `hellen-runtime` `25dc1f6`: PTY control tool capabilities + pty_backend
+  metadata; mypy 138.
+- Raw EOF caveat; script fallback no dynamic control; PR_SET_PDEATHSIG cleanup;
+  no HTTP resize/termios endpoints yet.
