@@ -765,3 +765,10 @@ G (vectors).
 - desk 0.4.79; AppImage `Hellen-0.4.79.AppImage` sha256 `717ac3d69392ea8c9727cf6b44dd7f1cfe689b3cffa8380d7a1acfd380d7177d`;
 - sidecar `482b5c1a1f0849d968d302b1c8bc78e454c4f5de2a14d672428a7a9409986ae3`;
 - ADR-0017 tool plugin archive gating; capabilities=42.
+
+
+## Release 0.4.80
+
+- desk 0.4.80; AppImage `Hellen-0.4.80.AppImage` sha256 `5346ee03338cee64039f84ed09404cee755a167252c7fb6ed598a537afcb0f01`;
+- sidecar `0e8e116054d92acff833184d4f30a349fb0e334474f47c4a24c98b7c9d02781b`;
+- hellen.notes plugin wired; capabilities=42.
