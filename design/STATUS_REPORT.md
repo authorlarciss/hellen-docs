@@ -758,3 +758,10 @@ G (vectors).
 - desk 0.4.78; AppImage `Hellen-0.4.78.AppImage` sha256 `79fa2ed9e07b6023b15e19d0a2bad891bb4f12190df0c477b263de588fe94418`;
 - sidecar `635c86499fcaba009d7ff597a24aabc262e2a4e101b1b2335868a075fce19299`;
 - shell scopes master fix + packaged PTY tool-path smoke; capabilities=41.
+
+
+## Release 0.4.79
+
+- desk 0.4.79; AppImage `Hellen-0.4.79.AppImage` sha256 `717ac3d69392ea8c9727cf6b44dd7f1cfe689b3cffa8380d7a1acfd380d7177d`;
+- sidecar `482b5c1a1f0849d968d302b1c8bc78e454c4f5de2a14d672428a7a9409986ae3`;
+- ADR-0017 tool plugin archive gating; capabilities=42.
