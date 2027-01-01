@@ -3131,3 +3131,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   tests 23, mypy 21.
 - First video/audio stream only; attached_pic caveat; probe failure warnings;
   no artifact; full real Media probe not run.
+
+
+## Media thumbnail extraction
+
+- `hellen-media` `5b3fa0a`: extract_thumbnail ffmpeg JPEG; apply_import
+  thumbnails best-effort artifact role thumbnail; media.import args; tests 30,
+  mypy 23.
+- Always JPEG; retry first frame; idempotency depends deterministic ffmpeg;
+  thumbnail params not stored; real full media thumbnails not run.
