@@ -118,3 +118,11 @@ HTTP resize 40x120 -> termios -> input -> EOF -> output contains `hello pty`.
 HTTP shell-job **start** endpoint намеренно не добавлен: это отдельное
 продуктово-безопасностное решение. Smoke проверяет только approved tool-path
 и не означает покрытие HTTP start.
+
+
+## Packaged media tool-path smoke (0.4.82)
+
+`hellen-desk/scripts/smoke-media-tool-e2e.py`:
+message -> approval -> `media.import` (photo, probe+thumbnail) -> `media.find` ->
+archive entities query. Verifies `hellen.media.photo` entity and tool path;
+no HTTP media start endpoint.

@@ -3140,3 +3140,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   mypy 23.
 - Always JPEG; retry first frame; idempotency depends deterministic ffmpeg;
   thumbnail params not stored; real full media thumbnails not run.
+
+
+## Packaged media tool-path smoke
+
+- `hellen-desk` script `smoke-media-tool-e2e.py`: packaged sidecar + fake
+  OpenAI model tool-call `media.import` (approval) -> `media.find` -> archive
+  entities query; generated png probe+thumbnail; verifies hellen.media.photo
+  entity, safe output; passed on 0.4.82 sidecar.
+- Import runs only via approved tool; no HTTP media start endpoint.
