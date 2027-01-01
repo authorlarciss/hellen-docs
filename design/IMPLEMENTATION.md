@@ -2892,3 +2892,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   DELETE; capabilities/mcp.http2 metadata; tests 12 h2 + existing; mypy 273.
 - One h2 connection per exchange (no pooling); push ignored; HTTP/1.1 upgrade
   h2c unsupported; cleartext proxy h2 unsupported; OAuth token endpoint HTTP1.1.
+
+
+## MCP HTTP/2 connection pooling
+
+- `hellen-harness` `04defd0`: persistent _H2ClientConnection reader/streams/flow
+  control; pool key origin/proxy/TLS; concurrent multiplex; per-stream RST;
+  GOAWAY/EOF reconnect; pool stats capabilities; tests 15 h2; mypy 273.
+- One connection per pool key; no idle/max-stream/health; no inflight retry;
+  HTTP1.1 timeout closes client; last headers client-level; no HTTP1.1 pooling.
