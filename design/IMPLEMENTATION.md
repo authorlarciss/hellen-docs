@@ -3015,3 +3015,14 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - Registry in-memory only; dynamic axis namespace kind.local; kind policies
   local; version/template metadata only; empty axes allows any kind namespace;
   dynamic kinds not in available/tool gating; conflicts fail-closed.
+
+
+## hellen.notes archive.type plugin skeleton
+
+- new repo `hellen-notes` `0e92355`: hellen.notes manifest (dynamic_kinds,
+  template/note/link base kinds), FieldSpec/TemplateSpec/DynamicKindSpec,
+  register_template, Template/NoteLink/TemplateApplication DTOs,
+  NotesTemplateRegistry; Agora sync/put/get integration tests; 13 passed,
+  mypy 20.
+- Templates/registry in-memory; no import/export/tools/UI/version migration;
+  dynamic axes only persisted via storage schema; no remote yet.
