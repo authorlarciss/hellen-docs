@@ -744,3 +744,10 @@ G (vectors).
 - desk 0.4.76; AppImage `Hellen-0.4.76.AppImage` sha256 `d496537b892b2aa5debc128cb1ba74666cd97e8cfd094e8f5d68d48c96494d5e`;
 - sidecar `018433f75d21e02b1d96f2aa1d57868246399489141681e633e64edc52d63ae0`;
 - storage-level vector index sync; capabilities=41.
+
+
+## Release 0.4.77
+
+- desk 0.4.77; AppImage `Hellen-0.4.77.AppImage` sha256 `749c3833d94e5bd575f96025f22a819e6bdd2d36898d53cd317bdcc4f0b31c4e`;
+- sidecar `ae1a362baf1c2a6c1d9cc2d84095aa97b74cd3532388f630476b7e893b3e41a2`;
+- real ONNX smoke compatibility; capabilities=41.
