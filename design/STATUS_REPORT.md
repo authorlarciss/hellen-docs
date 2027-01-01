@@ -660,3 +660,10 @@ G (vectors).
 - desk 0.4.64; AppImage `Hellen-0.4.64.AppImage` sha256 `6a84952f9454d8db28418911a4a40ecf564defb5784371991adf078fab565bb5`;
 - sidecar `03f7de92e05116dc8296b50d086506ae08d974f7ede8e3469ecb76339afcdecd`;
 - HNSW runtime tuning; capabilities=41.
+
+
+## Release 0.4.65
+
+- desk 0.4.65; AppImage `Hellen-0.4.65.AppImage` sha256 `eb9dc5e1c97af59a7722c85e28406ae0c217d3cd1474012a823d0d36b38cb3cc`;
+- sidecar `5e50c2f2bf3d3cfb51f4332bfb0a038005ccc8e29be518db653dd054e2f028e1`;
+- product PTY helper + control fd; capabilities=41.
