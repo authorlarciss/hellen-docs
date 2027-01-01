@@ -129,3 +129,18 @@
   а не отдельные архивы;
 - cross-archive references остаются явными и не должны быть обычным
   механизмом организации контента.
+
+
+## Сессии — объекты внутри session archive
+
+`hellen.session` — archive.type plugin; `Session`, `Participant`, `Exchange`,
+`Turn`, `Step`, `Pin`, `Note`, `Summary` и т.п. — объекты/связи внутри
+одного архива типа `hellen.session`.
+
+- один session archive (`legacy` по умолчанию) содержит **N сессий**;
+- `archive_id` — контейнер/ACL/backup boundary, а не идентификатор сессии;
+- Session identity = `(archive_id, kind, session_id)`;
+- несколько session-архивов одного типа допустимы только для изоляции
+  (проект/tenant/ACL/отдельный backup), не как «архив на сессию»;
+- default UX: один session archive на runtime/пользователя, все сессии —
+  объекты в нём.
