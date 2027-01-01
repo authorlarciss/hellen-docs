@@ -3094,3 +3094,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   6 duplicate hash groups, ~9.0GB; no writes.
 - No apply/tools/UI/thumbnails/ffprobe/EXIF/audio yet; prefix not manifest axis;
   slug collisions not resolved; source_path absolute.
+
+
+## Media import apply
+
+- `hellen-media` `d406c16`: apply_import copy/reference; photo/video entities;
+  original artifacts; deterministic id from relative_path; idempotent; dedup
+  artifacts/deduplicate flag; tests 12, mypy 16.
+- Rename creates new entity; reference mode no artifact/verification; same bytes
+  different mime fail; old artifacts no GC; full 8.5GB copy not run.
