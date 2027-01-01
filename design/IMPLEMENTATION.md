@@ -3026,3 +3026,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   mypy 20.
 - Templates/registry in-memory; no import/export/tools/UI/version migration;
   dynamic axes only persisted via storage schema; no remote yet.
+
+
+## Obsidian dry-run importer
+
+- `hellen-notes` `d6de78d`: import_obsidian scan/frontmatter/templates/wikilinks/
+  folder mapping; ImportPlan/Report; CLI --dry-run; tests 17, mypy 22.
+- Real Book1: 191 md, 36 templates, 155 notes, 11 types, 325 wikilinks,
+  4 unresolved, reference missing template, episode ambiguous; no writes.
+- Minimal frontmatter parser; no name aliases; non-md embeds unresolved;
+  body bytes only length/hash; import apply not implemented.
