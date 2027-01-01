@@ -3111,3 +3111,14 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   cwd-contained import; dry-run/apply; safe no raw bytes; tests 17, mypy 19.
 - Requires harness dependency; cwd/scopes both for dry-run; no ffprobe/inspect;
   real 8.5GB apply not run.
+
+
+## Runtime media plugin wiring
+
+- `hellen-runtime` `61a61e9`: hellen-media dependency/lock; archive type/tools
+  discovery; available_archive_types media/notes/session; media real tool calls;
+  PyInstaller metadata/collect notes+media; packaged smoke notes+media; tests
+  309, mypy 149.
+- ToolLoop context risk still noted (runtime registry context works; standard
+  harness loop needs check); fresh uv sync optional hnsw/h2 caveat; editable
+  version pins; notes tools additive.
