@@ -3046,3 +3046,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   smoke 191 entries/316 artifacts/reapply skipped 191.
 - Dynamic kind schema not migrated; NoteLink entities not created yet; old
   artifacts not GC; rename creates new entity; template_version limited.
+
+
+## hellen.notes.tools plugin
+
+- `hellen-notes` `77581d0`: `hellen.tool` entry point; manifest
+  requires_archive_types hellen.notes>=1,<2; notes.find/read/list_templates/
+  create/update; archive engine/storage via context; approval/scopes/CAS/body
+  artifacts; tests 25, mypy 26.
+- Notes plugin now depends on harness contracts; create requires dynamic kind
+  registered; slug/id collisions; old artifacts not GC; no runtime/UI wiring yet.
