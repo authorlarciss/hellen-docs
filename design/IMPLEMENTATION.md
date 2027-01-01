@@ -2901,3 +2901,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   GOAWAY/EOF reconnect; pool stats capabilities; tests 15 h2; mypy 273.
 - One connection per pool key; no idle/max-stream/health; no inflight retry;
   HTTP1.1 timeout closes client; last headers client-level; no HTTP1.1 pooling.
+
+
+## MCP HTTP/2 pool tuning
+
+- `hellen-harness` `fe9aff1`: http2_max_streams/http2_idle_timeout config/env/
+  mapping; per-connection stream slot limiter; idle close/reconnect; stats/
+  capabilities; tests 18 h2; mypy 273.
+- Waiter broadcast non-FIFO; timeout cancel notification can occupy slot;
+  server request under max_streams=1 may wait; HTTP1.1 not pooled; idle race
+  handled by reopen; stats cumulative.
