@@ -2975,3 +2975,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   index ops; shared metadata/warning; tests 299, mypy 144.
 - Sync latency per write; best-effort stale; worker loop dependency; double
   lifecycle sync; protocol delegation caveat; direct storage API no warning.
+
+
+## Storage-level vector index sync
+
+- `hellen-runtime` `8e14784`: TextIndexSyncStorage extended vector sync; per
+  entity old refs delete/artifact embedding upsert; direct storage tombstone/
+  delete; shared metadata; tests 302, mypy 145.
+- per-entity list_refs/decode cost; shared content hash binding; remove-before-
+  extract failure stale; builder metadata; worker-loop dependency; double
+  lifecycle sync.
