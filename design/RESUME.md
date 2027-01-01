@@ -572,7 +572,7 @@ hellen-alphabet 60176fc feat: namespaced Kind identifiers
 
 ## Handoff 2027-01-06 (после 0.4.74, full sweep)
 
-- релиз 0.4.74: UI 0.4.19, desk 0.74, capabilities=41;
+- релиз 0.4.74: UI 0.4.19, desk 0.4.74, capabilities=41;
 - full sweep passed: alphabet/axis/storage/agora/harness/runtime/UI
   (storage skip unavailable hnswlib branch; harness 3 skips X11 opt-in/
   sentence_transformers/onnxruntime optional; UI 61 pytest + node 42);
