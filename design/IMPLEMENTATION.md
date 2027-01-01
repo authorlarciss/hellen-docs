@@ -2995,3 +2995,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   numpy single-output unwrap; onnx dev extra only; mypy 275, harness tests pass.
 - Artificial opset13 graph only; real transformer exports may need config;
   onnx-embedding extra still onnxruntime+tokenizers; onnx dev only.
+
+
+## ADR-0017 tool plugin archive-type gating
+
+- `hellen-harness` `f24faac`: ToolManifest requires_archive_types; ToolRegistry
+  available_archive_types gating; rejected diagnostics; tests; mypy 276.
+- `hellen-runtime` `6d49e7c`: available_archive_types from Agora registry;
+  build_runtime wiring; tool_plugins diagnostics safe; tests 304, mypy 146.
+- Available map passed only plugin mode (legacy responder path unchanged);
+  disabled reason missing-or-disabled; sanitized reasons; capability additive.
