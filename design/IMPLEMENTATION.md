@@ -3084,3 +3084,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   path; dry_run default; apply via apply_import; safe report; tests 31, mypy 27.
 - Requires cwd/scopes both even dry-run; engine needed dry-run; partial apply
   errors report; warnings may include frontmatter fragment.
+
+
+## hellen.media archive type skeleton + dry-run importer
+
+- new repo `hellen-media` `7cbf446`: manifest hellen.media kinds photo/video
+  together; 27 axes; policies; dry-run importer path rules; tests 6, mypy 14.
+- Real Media dry-run: 1338 files, video 1183/photo 155, unknown 4,
+  6 duplicate hash groups, ~9.0GB; no writes.
+- No apply/tools/UI/thumbnails/ffprobe/EXIF/audio yet; prefix not manifest axis;
+  slug collisions not resolved; source_path absolute.
