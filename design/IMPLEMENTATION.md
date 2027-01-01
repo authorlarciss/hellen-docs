@@ -3036,3 +3036,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   4 unresolved, reference missing template, episode ambiguous; no writes.
 - Minimal frontmatter parser; no name aliases; non-md embeds unresolved;
   body bytes only length/hash; import apply not implemented.
+
+
+## Obsidian import apply
+
+- `hellen-notes` `c319e71`: apply_import plan -> templates/dynamic kinds/
+  notes/body+legacy_source artifacts; idempotent by source path; fallback
+  needs_review; wikilinks raw facets; tests 22, mypy 24; real Book1 in-memory
+  smoke 191 entries/316 artifacts/reapply skipped 191.
+- Dynamic kind schema not migrated; NoteLink entities not created yet; old
+  artifacts not GC; rename creates new entity; template_version limited.
