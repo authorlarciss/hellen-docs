@@ -2911,3 +2911,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - Waiter broadcast non-FIFO; timeout cancel notification can occupy slot;
   server request under max_streams=1 may wait; HTTP1.1 not pooled; idle race
   handled by reopen; stats cumulative.
+
+
+## Optional ONNX embedding provider
+
+- `hellen-harness` `405d4f2`: OnnxEmbeddingConfig/Provider lazy onnxruntime+
+  tokenizers; injectable loaders; tokenizer/padding/pooling mean/cls; session
+  run/validation/dimension; registry/exports; optional extra onnx-embedding;
+  tests 7 + skip; mypy 274; also HTTP/2 auto-fallback race fix.
+- Real onnxruntime/tokenizers not installed/tested; rank-3 outputs only;
+  input_ids+attention_mask required; CPU provider only; pad token limited.
