@@ -688,3 +688,10 @@ G (vectors).
 - desk 0.4.68; AppImage `Hellen-0.4.68.AppImage` sha256 `9b55cbfcf4681546194e18e806e77af7b48dda9886e6c0adb0460a3afe0d8af9`;
 - sidecar `036a793a90ad9fe455117cdc858a46da40cb3b80f06f2182b03b0df5ab293d0a`;
 - MCP HTTP/2 pooling/multiplexing; capabilities=41.
+
+
+## Release 0.4.69
+
+- desk 0.4.69; AppImage `Hellen-0.4.69.AppImage` sha256 `41bfae5c893586d7f84df3f84765450379e9056886154bde41819a632fd38d18`;
+- sidecar `c166705cc5852545929b668f4f2ad17f51574552378f4bd5dc30cd980e529e2e`;
+- MCP HTTP/2 pool tuning; capabilities=41.
