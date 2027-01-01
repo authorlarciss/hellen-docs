@@ -2956,3 +2956,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   metadata; tests 296, mypy 142.
 - Full rebuild cost; partial failure/stale; on_error skip warnings not exposed;
   combined warnings; RuntimeInfo snapshot.
+
+
+## MCP HTTP/1.1 connection pooling
+
+- `hellen-harness` `eb5addd`: http1_max_connections default 4, idle timeout;
+  per-key pool; keep-alive reuse Content-Length/chunked; concurrent slots;
+  stale retry; timeout closes affected; SSE no reuse; proxy/TLS reuse; stats
+  capabilities mcp.http1; tests 7 + existing; mypy 275.
+- SSE/redirect/OAuth close connection; stale retry risk; waiters non-FIFO;
+  timeout aborts client HTTP1.1; no pipelining; delete fallback.
