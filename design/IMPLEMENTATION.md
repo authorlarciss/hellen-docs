@@ -2947,3 +2947,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   response text_index/warning; shared metadata; tests 294, mypy 141.
 - Partial sync failure stops remaining import entities; stale rows until
   rebuild; direct storage mutations still not hooked.
+
+
+## Vector index lifecycle sync
+
+- `hellen-runtime` `331ce8d`: delete/restore/purge/import best-effort full
+  rebuild via ArtifactVectorIndexBuilder; response vector_index/warning; shared
+  metadata; tests 296, mypy 142.
+- Full rebuild cost; partial failure/stale; on_error skip warnings not exposed;
+  combined warnings; RuntimeInfo snapshot.
