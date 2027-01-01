@@ -114,3 +114,18 @@
 - `runtime` — единый API; read-only задаётся scope.
 - `hellen-harness` — runtime-обработчик, работает через typed API
   `archive.type` (`hellen.session`/legacy `hellen.agent`).
+
+
+## Default UX: один архив на тип, несколько — advanced
+
+Тип/плагин и архив — разные вещи:
+
+- plugin/type описывает kinds/axes/relations;
+- archive — library/container с ACL, config, backup/export/lifecycle;
+- default UX: один архив на основной тип/plugin (media, notes, sessions);
+- несколько архивов одного типа — advanced: отдельный ACL/tenant/проект,
+  независимый backup/retention, отдельный config/schema;
+- книги, авторы, локации, категории, теги — это оси/объекты внутри архива,
+  а не отдельные архивы;
+- cross-archive references остаются явными и не должны быть обычным
+  механизмом организации контента.
