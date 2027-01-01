@@ -667,3 +667,10 @@ G (vectors).
 - desk 0.4.65; AppImage `Hellen-0.4.65.AppImage` sha256 `eb9dc5e1c97af59a7722c85e28406ae0c217d3cd1474012a823d0d36b38cb3cc`;
 - sidecar `5e50c2f2bf3d3cfb51f4332bfb0a038005ccc8e29be518db653dd054e2f028e1`;
 - product PTY helper + control fd; capabilities=41.
+
+
+## Release 0.4.66
+
+- desk 0.4.66; AppImage `Hellen-0.4.66.AppImage` sha256 `8f7d1c27367d1bc0864e1b92123d382a058c98383a6569ed4026be248085ebbc`;
+- sidecar `5f3d64a0ecc5b817f414104d26386e86fb35a8c2e7792912930b6a1040d33a5e`;
+- HTTP PTY resize/termios; capabilities=41.
