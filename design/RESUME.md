@@ -535,3 +535,18 @@ hellen-alphabet 60176fc feat: namespaced Kind identifiers
   - hnswlib/numpy packaged in sidecar/spec;
 - remaining: dynamic PTY resize/termios API; MCP HTTP/2; desktop
   macOS/Windows; final manual E2E/UX; real sentence_transformers smoke.
+
+
+## Handoff 2027-01-05 (после 0.4.66, full sweep)
+
+- релиз 0.4.66: UI 0.4.19, desk 0.4.66, capabilities=41;
+- full sweep passed: alphabet/axis/storage/agora/harness/runtime/UI
+  (storage skip unavailable hnswlib branch; harness skips X11 opt-in/
+  sentence_transformers optional; UI 61 pytest incl 20 Firefox E2E + node 42);
+- added since 0.4.64:
+  - product PTY helper (separate control fd) + script fallback;
+  - dynamic PTY resize/termios (tool + HTTP endpoints) + pty_backend metadata;
+  - real helper tests bwrap/landlock/seccomp/timeout/kill/interactive;
+  - packaged sidecar verified contains pty_helper/landlock_helper and HNSW.
+- remaining: MCP HTTP/2; final manual E2E/UX; optional light ONNX embedding
+  provider; packaged end-to-end PTY job via runtime HTTP (harness real tested).
