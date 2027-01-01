@@ -2882,3 +2882,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `strings runtime-dist/hellen-runtime` confirms bundled
   `hellen_harness/beta/public/pty_helper.py` and `landlock_helper.py`
   in 0.4.66 sidecar; packaged HNSW previously verified.
+
+
+## MCP HTTP/2 transport
+
+- `hellen-harness` `681a3bf`: optional h2 extra; McpServerConfig http2
+  auto/off/required; McpHttpClient h2 ALPN/h2c, JSON-RPC POST, SSE over DATA,
+  redirects/OAuth/proxy CONNECT, timeout/RST/GOAWAY, flow control, close
+  DELETE; capabilities/mcp.http2 metadata; tests 12 h2 + existing; mypy 273.
+- One h2 connection per exchange (no pooling); push ignored; HTTP/1.1 upgrade
+  h2c unsupported; cleartext proxy h2 unsupported; OAuth token endpoint HTTP1.1.
