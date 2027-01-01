@@ -568,3 +568,18 @@ hellen-alphabet 60176fc feat: namespaced Kind identifiers
   live/incremental updates for external writes; packaged end-to-end PTY job via
   runtime HTTP; MCP HTTP/1.1 pooling/health; optional compaction/GC.
 - user E2E/UX deferred to alpha stage (`hellen-desk/MANUAL_E2E.md`).
+
+
+## Handoff 2027-01-06 (после 0.4.74, full sweep)
+
+- релиз 0.4.74: UI 0.4.19, desk 0.74, capabilities=41;
+- full sweep passed: alphabet/axis/storage/agora/harness/runtime/UI
+  (storage skip unavailable hnswlib branch; harness 3 skips X11 opt-in/
+  sentence_transformers/onnxruntime optional; UI 61 pytest + node 42);
+- added since 0.4.70:
+  - placeholder/stub audit cleanup (`design/product/placeholder-audit.md`);
+  - text index lifecycle sync (delete/restore/purge/import);
+  - vector index lifecycle sync (best-effort rebuild);
+  - MCP HTTP/1.1 keep-alive connection pooling;
+- remaining technical: packaged PTY job via runtime HTTP; real ONNX/ST model
+  smoke; direct storage mutation index sync; optional compaction/GC.
