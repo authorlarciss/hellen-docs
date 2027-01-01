@@ -550,3 +550,21 @@ hellen-alphabet 60176fc feat: namespaced Kind identifiers
   - packaged sidecar verified contains pty_helper/landlock_helper and HNSW.
 - remaining: MCP HTTP/2; final manual E2E/UX; optional light ONNX embedding
   provider; packaged end-to-end PTY job via runtime HTTP (harness real tested).
+
+
+## Handoff 2027-01-06 (после 0.4.70, full sweep)
+
+- релиз 0.4.70: UI 0.4.19, desk 0.4.70, capabilities=41;
+- full sweep passed: alphabet/axis/storage/agora/harness/runtime/UI
+  (storage skip unavailable hnswlib branch; harness 3 skips X11 opt-in/
+  sentence_transformers optional/onnxruntime optional; UI 61 pytest + node 42);
+- technical additions since 0.4.66:
+  - MCP HTTP/2 transport + pooling/multiplexing + stream/idle tuning;
+  - ONNX embedding provider contract + runtime config;
+  - testing taxonomy split: `design/TESTING.md`, `design/technical-e2e.md`;
+  - headless packaged smoke now creates agent session/message/history;
+  - helper/landlock/hnswlib/numpy/h2 packaged in sidecar.
+- remaining technical: real ONNX model/onnxruntime smoke; search/embedding
+  live/incremental updates for external writes; packaged end-to-end PTY job via
+  runtime HTTP; MCP HTTP/1.1 pooling/health; optional compaction/GC.
+- user E2E/UX deferred to alpha stage (`hellen-desk/MANUAL_E2E.md`).
