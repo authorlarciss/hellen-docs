@@ -3076,3 +3076,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   tests 278 mypy; notes.* callable via normal agent loop.
 - Shallow copy; custom tool_loop not auto-injected; model ChatRequest no metadata;
   storage adapter caveat.
+
+
+## notes.import_obsidian tool
+
+- `hellen-notes` `14deebc`: notes.import_obsidian WRITE/approval; cwd-contained
+  path; dry_run default; apply via apply_import; safe report; tests 31, mypy 27.
+- Requires cwd/scopes both even dry-run; engine needed dry-run; partial apply
+  errors report; warnings may include frontmatter fragment.
