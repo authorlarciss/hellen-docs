@@ -3122,3 +3122,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - ToolLoop context risk still noted (runtime registry context works; standard
   harness loop needs check); fresh uv sync optional hnsw/h2 caveat; editable
   version pins; notes tools additive.
+
+
+## Media ffprobe enrichment
+
+- `hellen-media` `feec90d`: probe_media ffprobe JSON width/height/duration/
+  codecs/fps; apply_import probe best-effort fills axes; media.import probe arg;
+  tests 23, mypy 21.
+- First video/audio stream only; attached_pic caveat; probe failure warnings;
+  no artifact; full real Media probe not run.
