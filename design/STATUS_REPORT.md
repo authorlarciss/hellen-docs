@@ -709,3 +709,10 @@ G (vectors).
 - desk 0.4.71; AppImage `Hellen-0.4.71.AppImage` sha256 `0b2f91e1986e8d19abd3abcd97a0adfb91559cd883469c5ab92adcab8466abdb`;
 - sidecar `6832b788e12ef27f4e879433caea2ba142db0fe139a1911496b92b55ca294a26`;
 - placeholder/stub cleanup; capabilities=41.
+
+
+## Release 0.4.72
+
+- desk 0.4.72; AppImage `Hellen-0.4.72.AppImage` sha256 `f45a59ad805f4034de418c3770ed61ca50940b97266352d20503dfd3b4b74a41`;
+- sidecar `0744db760ea327805b8433d17b09639622b901cac2fa9bfff9ad6cf0aaf7113a`;
+- text index lifecycle sync; capabilities=41.
