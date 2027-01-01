@@ -3005,3 +3005,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   build_runtime wiring; tool_plugins diagnostics safe; tests 304, mypy 146.
 - Available map passed only plugin mode (legacy responder path unchanged);
   disabled reason missing-or-disabled; sanitized reasons; capability additive.
+
+
+## Dynamic kinds for archive types
+
+- `hellen-agora` `af433d7`: ArchiveTypeManifest.dynamic_kinds; DynamicKindSpec;
+  registry register/resolve/effective; engine sync/validate dynamic axes/policies;
+  tests 207, mypy 101.
+- Registry in-memory only; dynamic axis namespace kind.local; kind policies
+  local; version/template metadata only; empty axes allows any kind namespace;
+  dynamic kinds not in available/tool gating; conflicts fail-closed.
