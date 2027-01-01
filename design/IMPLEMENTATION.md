@@ -3149,3 +3149,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   entities query; generated png probe+thumbnail; verifies hellen.media.photo
   entity, safe output; passed on 0.4.82 sidecar.
 - Import runs only via approved tool; no HTTP media start endpoint.
+
+
+## Packaged notes tool-path smoke
+
+- `hellen-desk` script `smoke-notes-tool-e2e.py`: packaged sidecar + fake
+  model `notes.import_obsidian` (approval) -> `notes.find` -> archive entities;
+  temp fixture and real Book1 (`HELLEN_NOTES_VAULT`) passed: 155 notes,
+  36 templates, dynamic kinds; no HTTP import endpoint.

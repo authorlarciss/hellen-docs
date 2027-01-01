@@ -126,3 +126,12 @@ HTTP shell-job **start** endpoint намеренно не добавлен: эт
 message -> approval -> `media.import` (photo, probe+thumbnail) -> `media.find` ->
 archive entities query. Verifies `hellen.media.photo` entity and tool path;
 no HTTP media start endpoint.
+
+
+## Packaged notes tool-path smoke (0.4.82)
+
+`hellen-desk/scripts/smoke-notes-tool-e2e.py`:
+fixture and real Book1 (`HELLEN_NOTES_VAULT=~/Projects/Books/Book1/obsidian`)
+via fake model `notes.import_obsidian` approval -> `notes.find` -> archive
+entities. Book1 result: 155 notes, 36 templates, dynamic kinds; raw body not
+returned; no HTTP import endpoint.
