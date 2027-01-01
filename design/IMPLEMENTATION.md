@@ -2930,3 +2930,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   turns; packed sidecar smoke passed. In-process runtime already had extensive
   session/message/history tests; packaged smoke previously only health/
   capabilities/UI root.
+
+
+## Runtime ONNX embedding config
+
+- `hellen-runtime` `f5191f2`: OnnxEmbeddingProviderConfig args/env; lazy
+  registration; metadata/capabilities embedding.onnx; /embed fake loaders +
+  live index; tests 290, mypy 140.
+- Placeholder spec lazy dimension; metadata dimension not updated; file/deps
+  lazy; input_names needs input_ids+attention_mask; loaders args only.
