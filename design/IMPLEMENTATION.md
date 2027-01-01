@@ -3056,3 +3056,14 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   artifacts; tests 25, mypy 26.
 - Notes plugin now depends on harness contracts; create requires dynamic kind
   registered; slug/id collisions; old artifacts not GC; no runtime/UI wiring yet.
+
+
+## Runtime notes plugin wiring
+
+- `hellen-runtime` `2201527`: hellen-notes dependency/lock; archive type
+  discovery hellen.notes; notes.tools gating/registration; runtime call tests
+  307; PyInstaller spec/build script copy_metadata/collect notes; packaged
+  smoke notes gating.
+- ToolLoop context does not inject archive_engine yet (notes.* via agent loop
+  returns engine_unavailable until harness injection); optional hnsw/h2 venv
+  note; spec vs build script optional deps discrepancy; schema notes axes added.
