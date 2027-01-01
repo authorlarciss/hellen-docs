@@ -2866,3 +2866,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   metadata; mypy 138.
 - Raw EOF caveat; script fallback no dynamic control; PR_SET_PDEATHSIG cleanup;
   no HTTP resize/termios endpoints yet.
+
+
+## HTTP PTY resize/termios
+
+- `hellen-runtime` `7ac516c`: POST session/global shell-jobs/{id}/resize|termios;
+  sessions.write; JobManager control forwarding; 400/404/409/405; safe payload;
+  tests 287, mypy 139.
+- 2s control timeout; script/none precheck; termios all-null 400; ack snapshot
+  lacks echo/canonical; HTTP approval unchanged.
