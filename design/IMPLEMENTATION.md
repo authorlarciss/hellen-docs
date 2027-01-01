@@ -3067,3 +3067,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - ToolLoop context does not inject archive_engine yet (notes.* via agent loop
   returns engine_unavailable until harness injection); optional hnsw/h2 venv
   note; spec vs build script optional deps discrepancy; schema notes axes added.
+
+
+## ToolLoop archive context injection
+
+- `hellen-harness` `f4fb068`: ToolLoop context_metadata; build_runtime passes
+  archive_engine/archive_storage; per-request metadata overrides; no mutation;
+  tests 278 mypy; notes.* callable via normal agent loop.
+- Shallow copy; custom tool_loop not auto-injected; model ChatRequest no metadata;
+  storage adapter caveat.
