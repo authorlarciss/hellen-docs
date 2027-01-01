@@ -105,5 +105,16 @@ Residual risks to track:
 - [x] performance baseline script + numbers;
 - [x] placeholder/stub audit cleanup;
 - [x] testing taxonomy technical E2E vs user E2E/UX;
-- [ ] packaged PTY tool-path e2e (blocked by approval/tool-path decision);
+- [x] packaged PTY tool-path e2e (`scripts/smoke-pty-tool-e2e.py`): fake model tool call -> approval -> shell.job_start -> PTY helper -> resize/termios/input/eof; HTTP shell start deliberately NOT implemented (separate product/security decision).
 - [ ] manual user E2E/UX (alpha stage).
+
+
+## Packaged PTY tool-path smoke (0.4.78)
+
+`hellen-desk/scripts/smoke-pty-tool-e2e.py` проверяет packaged sidecar:
+fake model tool-call `shell.job_start` -> approval -> PTY helper ->
+HTTP resize 40x120 -> termios -> input -> EOF -> output contains `hello pty`.
+
+HTTP shell-job **start** endpoint намеренно не добавлен: это отдельное
+продуктово-безопасностное решение. Smoke проверяет только approved tool-path
+и не означает покрытие HTTP start.

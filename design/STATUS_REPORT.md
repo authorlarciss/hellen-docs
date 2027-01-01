@@ -751,3 +751,10 @@ G (vectors).
 - desk 0.4.77; AppImage `Hellen-0.4.77.AppImage` sha256 `749c3833d94e5bd575f96025f22a819e6bdd2d36898d53cd317bdcc4f0b31c4e`;
 - sidecar `ae1a362baf1c2a6c1d9cc2d84095aa97b74cd3532388f630476b7e893b3e41a2`;
 - real ONNX smoke compatibility; capabilities=41.
+
+
+## Release 0.4.78
+
+- desk 0.4.78; AppImage `Hellen-0.4.78.AppImage` sha256 `79fa2ed9e07b6023b15e19d0a2bad891bb4f12190df0c477b263de588fe94418`;
+- sidecar `635c86499fcaba009d7ff597a24aabc262e2a4e101b1b2335868a075fce19299`;
+- shell scopes master fix + packaged PTY tool-path smoke; capabilities=41.
