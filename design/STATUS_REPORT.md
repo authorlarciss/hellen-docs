@@ -723,3 +723,10 @@ G (vectors).
 - desk 0.4.73; AppImage `Hellen-0.4.73.AppImage` sha256 `933ac19510fc6bec1d6c229af60e5bbc44d2fb758856db5c4fcd43b964ad7828`;
 - sidecar `0e14f779acd862575db2d1060f08c58edecaad25d8eab303f3ebb90b96747d4e`;
 - vector index lifecycle sync; capabilities=41.
+
+
+## Release 0.4.74
+
+- desk 0.4.74; AppImage `Hellen-0.4.74.AppImage` sha256 `9c1a6e02ad2dfcb6273e6e02aa34e09452c83dad0d5999a30e2f3b40d3e0b222`;
+- sidecar `870cc5b6332676d0ea40fad72d2b0c49438f88cfa63bbecc4bfc07e24c3d7d65`;
+- MCP HTTP/1.1 pooling; capabilities=41.
