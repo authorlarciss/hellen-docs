@@ -597,3 +597,12 @@ hellen-alphabet 60176fc feat: namespaced Kind identifiers
   - MCP HTTP/1.1 pooling;
 - remaining technical: packaged PTY job via runtime HTTP; optional compaction/GC;
   MCP health/extra tuning; real sentence_transformers weights (optional).
+
+
+## Alpha preparation status (2027-01-06)
+
+- backend freeze documented in `design/product/alpha-readiness.md`;
+- backup/export/import tests run; performance baseline script
+  `hellen-desk/scripts/bench-headless.mjs` added; security review recorded;
+- packaged PTY tool-path e2e still pending approval/tool-path decision;
+- next focus: UX redesign / user E2E after technical freeze.
