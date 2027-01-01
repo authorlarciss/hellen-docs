@@ -2875,3 +2875,10 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   tests 287, mypy 139.
 - 2s control timeout; script/none precheck; termios all-null 400; ack snapshot
   lacks echo/canonical; HTTP approval unchanged.
+
+
+## Packaged PTY helper presence
+
+- `strings runtime-dist/hellen-runtime` confirms bundled
+  `hellen_harness/beta/public/pty_helper.py` and `landlock_helper.py`
+  in 0.4.66 sidecar; packaged HNSW previously verified.
