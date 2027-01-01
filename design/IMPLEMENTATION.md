@@ -2921,3 +2921,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   tests 7 + skip; mypy 274; also HTTP/2 auto-fallback race fix.
 - Real onnxruntime/tokenizers not installed/tested; rank-3 outputs only;
   input_ids+attention_mask required; CPU provider only; pad token limited.
+
+
+## Packaged headless agent session smoke
+
+- `hellen-desk` `c0da189`: `smoke-headless.mjs` now creates session via
+  `/api/v1/sessions`, sends message, asserts echo agent_turn, reads `/history`
+  turns; packed sidecar smoke passed. In-process runtime already had extensive
+  session/message/history tests; packaged smoke previously only health/
+  capabilities/UI root.
