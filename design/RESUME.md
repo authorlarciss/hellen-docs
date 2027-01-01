@@ -583,3 +583,17 @@ hellen-alphabet 60176fc feat: namespaced Kind identifiers
   - MCP HTTP/1.1 keep-alive connection pooling;
 - remaining technical: packaged PTY job via runtime HTTP; real ONNX/ST model
   smoke; direct storage mutation index sync; optional compaction/GC.
+
+
+## Handoff 2027-01-06 (после 0.4.77, full sweep)
+
+- релиз 0.4.77: UI 0.4.19, desk 0.4.77, capabilities=41;
+- full sweep passed: alphabet/axis/storage/agora/harness/runtime/UI
+  (storage skip unavailable hnswlib; harness skips X11/sentence_transformers;
+  UI 61 pytest + node 42);
+- added since 0.4.74:
+  - text + vector lifecycle sync and direct storage-decorator sync;
+  - real ONNX generated-model smoke with tokenizers1.x/numpy unwrap fixes;
+  - MCP HTTP/1.1 pooling;
+- remaining technical: packaged PTY job via runtime HTTP; optional compaction/GC;
+  MCP health/extra tuning; real sentence_transformers weights (optional).
