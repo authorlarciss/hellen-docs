@@ -3370,3 +3370,14 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   fail-closed; tests 52, mypy 28.
 - Policy at tool layer only; library export/apply_import no policy; approval
   gate dispatcher; update denied kind generic permission_denied.
+
+
+## Template migration apply/rollback (pure)
+
+- `hellen-notes` `9bed6a2`: apply_template_migration old/new/applications;
+  defaults added/removed/unknown; validation; allow_needs_review best-effort;
+  version bump; TemplateMigrationResult before/after; rollback returns originals;
+  tests 81, mypy 39.
+- In-memory only; no engine/storage persist; allow_needs_review migrates all
+  dirty apps with raw invalid values; mapping epoch applied_at; nested values
+  dict copies.
