@@ -3157,3 +3157,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   model `notes.import_obsidian` (approval) -> `notes.find` -> archive entities;
   temp fixture and real Book1 (`HELLEN_NOTES_VAULT`) passed: 155 notes,
   36 templates, dynamic kinds; no HTTP import endpoint.
+
+
+## NoteLink entities on import
+
+- `hellen-notes` `5c03604`: link axes/status; apply_import creates
+  hellen.notes.link entities resolved/unresolved/ambiguous; deterministic ids;
+  backlinks/template links; update reconciliation tombstone; tests 33, mypy 28;
+  Book1 in-memory 191 sources + 325 links.
+- No missing_anchor; resolution only current plan entries; stale link removal
+  requires DELETE scope; body change revs all links; manual links untouched.
