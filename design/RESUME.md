@@ -721,3 +721,12 @@ Known caveats:
 - packaged notes smoke fixed to exclude template_application from note count;
 - next: notes template renderer/export, media unsorted/agent UI, character UI,
   unified UX/user E2E.
+
+
+## Handoff 2027-01-06 (0.4.87)
+
+- release 0.4.87 (UI 0.4.19, desk 0.4.87, capabilities=42);
+- notes export/tool 2a7360d/46b9ef2; media export/tool 4cdc514/5bdcdf6;
+- notes 58 tests, media 48 tests; packaged smokes passed;
+- next: template renderer/migration, media unsorted/agent UI, character UI/UX,
+  unified user E2E.
