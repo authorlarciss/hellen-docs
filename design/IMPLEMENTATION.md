@@ -3220,3 +3220,14 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - `hellen-notes` and `hellen-media` now have GitHub remotes
   `git@github.com:authorlarciss/hellen-notes.git` and
   `git@github.com:authorlarciss/hellen-media.git`, branches `main`.
+
+
+## Runtime no-workspace sessions
+
+- `hellen-runtime` `d0b22cf`: POST /sessions cwd omitted/null -> None;
+  session payload cwd null; messages/history/regenerate/topics/pin work;
+  approvals cwd null; workspace endpoints 400 workspace_root_invalid;
+  shell/PTY endpoints 409 session_workspace_unavailable; child agent explicit
+  cwd denied; tests 313, mypy 151.
+- Global shell aliases no session cwd; old clients sending no cwd now create
+  no-workspace; UI not updated.
