@@ -702,3 +702,12 @@ Known caveats:
   - real media pilot subset 4 files; Book1 packaged notes smoke 155/36.
 - remaining: no-workspace sessions/character ACL; notes template render/migration;
   media unsorted/agent UX; notes/media UI; unified UX/user E2E.
+
+
+## Handoff 2027-01-06 (0.4.85)
+
+- release 0.4.85 (UI 0.4.19, desk 0.4.85, capabilities=42);
+- harness 3279412 no-workspace cwd=None; runtime d0b22cf HTTP no-workspace API;
+- notes/media remotes origin/main created and pushed; docs ad5ac64;
+- next: character archive-only ACL/policy, notes template render/version,
+  media unsorted/agent UI, UI/UX redesign + user E2E.

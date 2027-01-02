@@ -800,3 +800,10 @@ G (vectors).
 - desk 0.4.84; AppImage `Hellen-0.4.84.AppImage` sha256 `aeb310d33aca2faff9359ea74983e81c4881fc8e507226aab86bf84790c0034b`;
 - sidecar `85684d483ad809bc4f03590babf7f5ba1695abb4475c80d78eccdc2ce25205ac`;
 - session topics/pinning runtime API; capabilities=42.
+
+
+## Release 0.4.85
+
+- desk 0.4.85; AppImage `Hellen-0.4.85.AppImage` sha256 `159c3a4fd4a31427ceca4d76a02d41e777c32be4b2b8b9d502cb2e18f094915b`;
+- sidecar `394dfa53cf9376d36ea28a6bca06ed31c8e2ff01a6a0de4fc8931bc867e6af1f`;
+- no-workspace sessions; capabilities=42.
