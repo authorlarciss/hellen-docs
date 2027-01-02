@@ -3176,3 +3176,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   2 photo PTR Nature): copy_files/probe/thumbnails/deduplicate;
   4 media entities (photo+video); original/thumbnail artifacts/probe axes
   created; vault originals not modified.
+
+
+## media.update tool
+
+- `hellen-media` `9bbe10c`: media.update WRITE/approval/CAS; fields title/
+  category/subcategory/collection/tags/status/description/location/event/people;
+  no-op skip; preserve artifacts/origin; tests 32, mypy 24.
+- Scalar clear unsupported; slug/source/mime immutable; provenance changes;
+  approval dispatcher; CAS race mapping.
