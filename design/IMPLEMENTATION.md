@@ -3252,3 +3252,14 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - Enforcement in archive query/read/write/backlinks/notes tools not connected
   yet; empty allowed lists mean all; restricted parent rejects child all;
   JSON policy precedence over granular facets.
+
+
+## Notes archive ACL enforcement (read tools)
+
+- `hellen-notes` `8e39f68`: visibility/owner/canon/subject_character axes
+  + importer mapping; notes.find/read/list_templates enforce archive_policy
+  allowed archives/kinds/read_mode shared_related/kind_filter; hidden = not_found
+  no leak; basic write archive/kind checks; tests 39, mypy 30.
+- Global engine query/backlinks not filtered; kind_filter same visibility as
+  shared_related; canon not used; write_mode/import ACL not implemented; user
+  actor bypasses policy.
