@@ -828,3 +828,10 @@ G (vectors).
 - desk 0.4.88; AppImage `Hellen-0.4.88.AppImage` sha256 `78ccbb3e8bbd368c492c71c69760e676d476e8250c1e0124e7b5b4c51af27a89`;
 - sidecar `04c7c8af2dd08191001117a229b5ba8c1a1d0d9c8164f5e6f678dc0ea555627c`;
 - notes template tools; capabilities=42.
+
+
+## Release 0.4.89
+
+- desk 0.4.89; AppImage `Hellen-0.4.89.AppImage` sha256 `94e29fd6b1cbb5397727880570eda35f48225045c044327777317b2123b92c86`;
+- sidecar `34c49b27201ad6fb4e55382eddf0ca34fabfc2f0d1fa9d2731bc7c4993f5e074`;
+- missing-anchor detection, media ACL, template migration apply/rollback; capabilities=42.

@@ -739,3 +739,12 @@ Known caveats:
 - packaged media unsorted agent smoke c93369c;
 - next: UI/UX redesign & user scenario E2E; template migration apply/rollback;
   character UI/topics rail; media/notes archive UI.
+
+
+## Handoff 2027-01-06 (0.4.89)
+
+- release 0.4.89 (UI 0.4.19, desk 0.4.89, capabilities=42);
+- notes missing-anchor 31dbbe0, migration apply/rollback 9bed6a2;
+- media ACL 2d92286; packaged unsorted smoke; h2? see status;
+- next: UI/UX redesign & user E2E; notes.create schema/template description
+  cleanup; generic archive ACL hardening; template migration persist/UI.
