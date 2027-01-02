@@ -730,3 +730,12 @@ Known caveats:
 - notes 58 tests, media 48 tests; packaged smokes passed;
 - next: template renderer/migration, media unsorted/agent UI, character UI/UX,
   unified user E2E.
+
+
+## Handoff 2027-01-06 (0.4.88)
+
+- release 0.4.88 (UI 0.4.19, desk 0.4.88, capabilities=42);
+- notes template render/migration preview c238e4c + template tools 86e2af2;
+- packaged media unsorted agent smoke c93369c;
+- next: UI/UX redesign & user scenario E2E; template migration apply/rollback;
+  character UI/topics rail; media/notes archive UI.
