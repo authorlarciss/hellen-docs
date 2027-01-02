@@ -3329,3 +3329,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   fake model approved media.import inbox photo -> needs_review -> query entity;
   second turn approved media.update status curated/category Nature/subcategory/
   tags/description -> rev 2 verified; no raw bytes. Passed.
+
+
+## Template render + migration preview
+
+- `hellen-notes` `c238e4c`: render_template {{field}} strict placeholders/
+  defaults/required/options/multi/type errors; preview_template_migration field
+  diffs + per-application missing/unknown/invalid/values_diff advisory; tests
+  64, mypy 36.
+- No conditionals/loops/filters/escaping; no auto-apply/rollback; preview
+  doesn't flag schema-only changes if values valid; foreign template_id fails.
