@@ -3231,3 +3231,14 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   cwd denied; tests 313, mypy 151.
 - Global shell aliases no session cwd; old clients sending no cwd now create
   no-workspace; UI not updated.
+
+
+## TemplateApplication entities on notes import
+
+- `hellen-notes` `6f50893`: kind hellen.notes.template_application + axes;
+  apply_import creates deterministic app per mapped note, refs note/template,
+  source mtime applied_at, frontmatter values snapshot, metadata hashes;
+  idempotent/update; stale tombstone; report counts; tests 35, mypy 29;
+  Book1 smoke 191 source + 325 links + 152 apps = 668 entities.
+- Latest application only (no per-version history/rollback); applied_at from
+  note mtime; hard refs may block delete; removed files not reconciled.
