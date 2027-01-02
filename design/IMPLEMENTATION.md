@@ -3185,3 +3185,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   no-op skip; preserve artifacts/origin; tests 32, mypy 24.
 - Scalar clear unsupported; slug/source/mime immutable; provenance changes;
   approval dispatcher; CAS race mapping.
+
+
+## Session topics/pinning backend
+
+- `hellen-harness` `a627195`: SessionTopic DTO/kind/axes; session topic/pin
+  axes/fields; ArchiveSessionStore topics CRUD/move/delete->Unsorted/pin/unpin/
+  list ordering; legacy unsorted; archive isolation/reopen; tests, mypy 279.
+- cwd still required (no-workspace flow not supported yet); no runtime API/UI.
