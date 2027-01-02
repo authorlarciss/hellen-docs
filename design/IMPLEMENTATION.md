@@ -3302,3 +3302,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   validation; safe report; CLI; tests 41, mypy 26; real 5-file optional smoke.
 - No metadata sidecar/.obsidian/playlists; overwrite=False nonempty target
   fails whole export per-item; missing thumbnail warning only.
+
+
+## notes.export_obsidian tool
+
+- `hellen-notes` `46b9ef2`: export tool WRITE/approval scopes
+  archive.read+workspace.write; cwd-contained target path; dry_run default;
+  overwrite flag; export_vault; safe report; tests 58, mypy 34.
+- Approval gate dispatcher; export ignores archive read ACL (backup all notes/
+  templates); overwrite=false returns report ok with failed items.
