@@ -3167,3 +3167,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   Book1 in-memory 191 sources + 325 links.
 - No missing_anchor; resolution only current plan entries; stale link removal
   requires DELETE scope; body change revs all links; manual links untouched.
+
+
+## Real media pilot subset (packaged 0.4.82)
+
+- packaged sidecar + fake-model approved `media.import` on temp workspace with
+  4 real files copied from ~/Documents/Owner/Media (2 video VT Unknown,
+  2 photo PTR Nature): copy_files/probe/thumbnails/deduplicate;
+  4 media entities (photo+video); original/thumbnail artifacts/probe axes
+  created; vault originals not modified.

@@ -135,3 +135,11 @@ fixture and real Book1 (`HELLEN_NOTES_VAULT=~/Projects/Books/Book1/obsidian`)
 via fake model `notes.import_obsidian` approval -> `notes.find` -> archive
 entities. Book1 result: 155 notes, 36 templates, dynamic kinds; raw body not
 returned; no HTTP import endpoint.
+
+
+## Real media pilot subset (0.4.82)
+
+Packaged sidecar fake-model approved `media.import` on 4 real files:
+2 videos from `VT Unknown`, 2 photos from `PTR Nature`; copy+probe+thumbnails;
+result 4 `hellen.media.*` entities (photo+video), original/thumbnail artifacts,
+probe axes; source files untouched. Full 8.5GB import not run.
