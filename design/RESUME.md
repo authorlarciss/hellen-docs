@@ -665,3 +665,22 @@ Known caveats:
 - media full 8.5GB apply not run (dry-run + fixture/packaged smoke only);
 - notes body stored as artifact, links only plan entries, no missing_anchor;
 - notes/media tools require archive_engine/archive_storage context (ToolLoop/build_runtime injects now).
+
+
+## Handoff update (0.4.82, real pilots)
+
+- latest release 0.4.82; heads:
+  - docs 1fb443a, harness f4fb068, runtime 61a61e9, agora af433d7,
+    storage 3b9a82d, ui 455a563, desk 2174c2f, axis 8b00ed0,
+    alphabet 60176fc, notes 5c03604, media 5b3fa0a.
+- packaged smoke scripts in hellen-desk/scripts:
+  - smoke-headless.mjs (session create/message/history);
+  - smoke-pty-tool-e2e.py (fake-model PTY tool path);
+  - smoke-media-tool-e2e.py (fake-model media import/find);
+  - smoke-notes-tool-e2e.py (fake-model notes import/find; real Book1).
+- real media pilot subset on packaged 0.4.82: 2 videos VT Unknown + 2 photos
+  PTR Nature -> 4 media entities photo+video, original/thumbnail/probe.
+- Book1 packaged notes smoke: 155 notes, 36 templates, dynamic kinds.
+- config/status script includes hellen-notes/hellen-media; repos have no remote.
+- next: notes template apply/render/version migration; media unsorted/agent UI;
+  notes/media UI; session topics/no-cwd; unified UX.
