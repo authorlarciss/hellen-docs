@@ -3203,3 +3203,14 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - Runtime uses private sessions._log._store; topic/session owner isolation only
   archive/allowlist; create topic race caveat; PATCH pinned no auto order;
   session_pinned searchable axis added.
+
+
+## No-workspace sessions (harness)
+
+- `hellen-harness` `3279412`: Session/Approval/AgentRecordData cwd optional;
+  SessionService/AgentRuntime create_session/request cwd=None; approvals cwd
+  None; ArchiveSessionStore omits session_cwd facet; legacy missing -> None;
+  rootless workspace/shell tools fail closed; tests, mypy 280.
+- HTTP/CLI/runtime not yet updated for cwd None; approvals find_pending scans
+  all pending with post-filter for None; root-bound tools still run with
+  explicit root.
