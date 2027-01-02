@@ -3214,3 +3214,9 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - HTTP/CLI/runtime not yet updated for cwd None; approvals find_pending scans
   all pending with post-filter for None; root-bound tools still run with
   explicit root.
+
+## Plugin remotes
+
+- `hellen-notes` and `hellen-media` now have GitHub remotes
+  `git@github.com:authorlarciss/hellen-notes.git` and
+  `git@github.com:authorlarciss/hellen-media.git`, branches `main`.

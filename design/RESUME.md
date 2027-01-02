@@ -660,7 +660,7 @@ Next technical:
 - optional HNSW/ONNX/MCP tuning/GC.
 
 Known caveats:
-- `hellen-notes`/`hellen-media` have no git remote (local repos);
+- `hellen-notes`/`hellen-media` now have GitHub remotes origin/main (created 2027-01-06);
 - runtime optional hnswlib/h2 venv packages may need reinstall after `uv sync`;
 - media full 8.5GB apply not run (dry-run + fixture/packaged smoke only);
 - notes body stored as artifact, links only plan entries, no missing_anchor;
@@ -681,7 +681,7 @@ Known caveats:
 - real media pilot subset on packaged 0.4.82: 2 videos VT Unknown + 2 photos
   PTR Nature -> 4 media entities photo+video, original/thumbnail/probe.
 - Book1 packaged notes smoke: 155 notes, 36 templates, dynamic kinds.
-- config/status script includes hellen-notes/hellen-media; repos have no remote.
+- config/status script includes hellen-notes/hellen-media; repos now have origin remotes.
 - next: notes template apply/render/version migration; media unsorted/agent UI;
   notes/media UI; session topics/no-cwd; unified UX.
 
