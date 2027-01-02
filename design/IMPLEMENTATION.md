@@ -3242,3 +3242,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   Book1 smoke 191 source + 325 links + 152 apps = 668 entities.
 - Latest application only (no per-version history/rollback); applied_at from
   note mtime; hard refs may block delete; removed files not reconciled.
+
+
+## Character archive access policy (harness first slice)
+
+- `hellen-harness` `3427fcc`: ArchiveAccessPolicy DTO/read/write modes;
+  role/session profile persistence + role axes; child narrowing fail-closed;
+  no-workspace character role works; tests, mypy 281.
+- Enforcement in archive query/read/write/backlinks/notes tools not connected
+  yet; empty allowed lists mean all; restricted parent rejects child all;
+  JSON policy precedence over granular facets.
