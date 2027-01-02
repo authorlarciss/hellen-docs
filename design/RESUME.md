@@ -711,3 +711,13 @@ Known caveats:
 - notes/media remotes origin/main created and pushed; docs ad5ac64;
 - next: character archive-only ACL/policy, notes template render/version,
   media unsorted/agent UI, UI/UX redesign + user E2E.
+
+
+## Handoff 2027-01-06 (0.4.86)
+
+- release 0.4.86 (UI 0.4.19, desk 0.4.86, capabilities=42);
+- harness 3427fcc archive policy; notes 033a3e7 write ACL; runtime 724a223
+  role policy API; template applications 6f50893;
+- packaged notes smoke fixed to exclude template_application from note count;
+- next: notes template renderer/export, media unsorted/agent UI, character UI,
+  unified UX/user E2E.

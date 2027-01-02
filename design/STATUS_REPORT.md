@@ -807,3 +807,10 @@ G (vectors).
 - desk 0.4.85; AppImage `Hellen-0.4.85.AppImage` sha256 `159c3a4fd4a31427ceca4d76a02d41e777c32be4b2b8b9d502cb2e18f094915b`;
 - sidecar `394dfa53cf9376d36ea28a6bca06ed31c8e2ff01a6a0de4fc8931bc867e6af1f`;
 - no-workspace sessions; capabilities=42.
+
+
+## Release 0.4.86
+
+- desk 0.4.86; AppImage `Hellen-0.4.86.AppImage` sha256 `e23bb7b4964bda115c4418b2f5d3bbf5fd78341cba870856136f36c000f1ee0b`;
+- sidecar `0a5d25c0624b7363f48621840511c6dc721e6f14b84658b1ba56aa62f0f72b23`;
+- character archive policy, notes ACL, template applications; capabilities=42.
