@@ -2,7 +2,7 @@
 # Показать текущие head-коммиты и dirty-state всех Hellen-репозиториев.
 set -eu
 cd "$(dirname "$0")/../.."
-for d in hellen-docs hellen-harness hellen-runtime hellen-agora hellen-storage hellen-ui hellen-desk hellen-axis hellen-alphabet; do
+for d in hellen-docs hellen-harness hellen-runtime hellen-agora hellen-storage hellen-ui hellen-desk hellen-axis hellen-alphabet hellen-notes hellen-media; do
   if [ -d "$d/.git" ]; then
     printf '\n## %s\n' "$d"
     git -C "$d" status --short --branch | head -8

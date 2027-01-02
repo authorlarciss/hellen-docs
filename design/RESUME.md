@@ -606,3 +606,62 @@ hellen-alphabet 60176fc feat: namespaced Kind identifiers
   `hellen-desk/scripts/bench-headless.mjs` added; security review recorded;
 - packaged PTY tool-path e2e still pending approval/tool-path decision;
 - next focus: UX redesign / user E2E after technical freeze.
+
+
+## Handoff 2027-01-06 (Phase 1/2 plugins, context-reset safety)
+
+Текущие head-коммиты:
+
+```text
+hellen-docs     fb91b98 docs: NoteLink entities 5c03604
+hellen-harness  f4fb068 feat: inject archive context metadata into ToolLoop
+hellen-runtime  61a61e9 feat: wire first-party hellen-media plugin into runtime and sidecar
+hellen-agora    af433d7 feat: add template-defined dynamic kinds first slice
+hellen-storage  3b9a82d fix: make HNSW label handling numpy-safe
+hellen-ui       455a563 fix: remove placeholder editor context markup
+hellen-desk     2174c2f test: add packaged notes tool-path smoke
+hellen-axis     8b00ed0 feat: support chunk embedding roles in similar_to
+hellen-alphabet 60176fc feat: namespaced Kind identifiers
+hellen-notes    5c03604 feat: add NoteLink entities to notes apply_import
+hellen-media    5b3fa0a feat: add ffmpeg thumbnail extraction for media
+```
+
+Текущий релиз: **0.4.82** (UI 0.4.19, capabilities=42).
+
+Сделано после 0.4.79:
+- ADR-0017 tool plugin archive-type gating + runtime diagnostics;
+- dynamic kinds in Agora (`hellen.notes.character` etc);
+- new repo `hellen-notes`:
+  - plugin skeleton TemplateSpec/DynamicKindSpec/Template/NoteLink/TemplateApplication;
+  - dry-run Obsidian importer, apply importer (templates/dynamic notes/body+legacy_source artifacts, idempotent, reference/copy none? notes body only);
+  - NoteLink entities + link resolution/update;
+  - `hellen.notes.tools` (find/read/list_templates/create/update/import_obsidian);
+  - runtime wired + packaged sidecar metadata;
+- new repo `hellen-media`:
+  - manifest hellen.media (photo+video together, 27 axes);
+  - dry-run Media importer + path rules;
+  - apply_import copy/reference/dedup, original artifacts;
+  - ffprobe probe enrichment + ffmpeg thumbnails;
+  - `hellen.media.tools` (find/read/import);
+  - runtime wired + packaged sidecar metadata;
+- ToolLoop context_metadata archive_engine/archive_storage injection;
+- packaged smoke scripts:
+  - `smoke-headless.mjs` session create/message/history;
+  - `smoke-pty-tool-e2e.py` fake model PTY tool path;
+  - `smoke-media-tool-e2e.py` fake model media import/find;
+  - `smoke-notes-tool-e2e.py` fake model notes import/find; Book1 real smoke 155 notes/36 templates;
+- real media dry-run counts 1183 video/155 photo; real Book1 notes apply in-memory 191 source + 325 links.
+
+Next technical:
+- notes template application/render/version migration;
+- media unsorted/agent flow/UI;
+- notes/media UI archive/editor;
+- unified UX/user E2E (after backend scenario hooks);
+- optional HNSW/ONNX/MCP tuning/GC.
+
+Known caveats:
+- `hellen-notes`/`hellen-media` have no git remote (local repos);
+- runtime optional hnswlib/h2 venv packages may need reinstall after `uv sync`;
+- media full 8.5GB apply not run (dry-run + fixture/packaged smoke only);
+- notes body stored as artifact, links only plan entries, no missing_anchor;
+- notes/media tools require archive_engine/archive_storage context (ToolLoop/build_runtime injects now).
