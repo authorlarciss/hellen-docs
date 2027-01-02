@@ -3292,3 +3292,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   mypy 33; Book1 subset exact roundtrip/import counts.
 - No .obsidian config/plugin export; BOM/empty frontmatter delimiters not exact;
   source_path required; created notes get <slug>.md facet.
+
+
+## Media export/backup
+
+- `hellen-media` `4cdc514`: export_media photo/video original artifacts to
+  relative_path; reference fallback source_path with content_hash check;
+  optional thumbnails; dry-run default; no silent overwrite; traversal/dup
+  validation; safe report; CLI; tests 41, mypy 26; real 5-file optional smoke.
+- No metadata sidecar/.obsidian/playlists; overwrite=False nonempty target
+  fails whole export per-item; missing thumbnail warning only.
