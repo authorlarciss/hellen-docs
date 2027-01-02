@@ -3263,3 +3263,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - Global engine query/backlinks not filtered; kind_filter same visibility as
   shared_related; canon not used; write_mode/import ACL not implemented; user
   actor bypasses policy.
+
+
+## Runtime role archive policy API
+
+- `hellen-runtime` `724a223`: roles create/get/list/update archive_policy;
+  GET role detail; strict validation; null clear/preserve; session payload
+  top-level archive_policy + profile archive_policy when present; character
+  role no-cwd session; tests 315, mypy 152.
+- Runtime only exposes/validates/persists; enforcement stays harness/notes;
+  explicit session profile replaces role profile; legacy invalid policy -> null.
