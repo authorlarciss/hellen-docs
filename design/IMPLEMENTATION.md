@@ -3273,3 +3273,12 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   role no-cwd session; tests 315, mypy 152.
 - Runtime only exposes/validates/persists; enforcement stays harness/notes;
   explicit session profile replaces role profile; legacy invalid policy -> null.
+
+
+## Notes write-mode ACL + clarifications
+
+- `hellen-notes` `033a3e7`: clarification append-only kind; write_mode
+  all/approval_only/edit_own/append_clarification enforced in create/update/
+  import; owner/author_character auto; tests 45, mypy 31.
+- approval_only trusts dispatcher approval_id; clarification create-only;
+  import checks planned kinds not side-effect kinds; other repos not changed.
