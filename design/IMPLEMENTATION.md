@@ -3311,3 +3311,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   overwrite flag; export_vault; safe report; tests 58, mypy 34.
 - Approval gate dispatcher; export ignores archive read ACL (backup all notes/
   templates); overwrite=false returns report ok with failed items.
+
+
+## media.export tool
+
+- `hellen-media` `5bdcdf6`: export tool WRITE/approval scopes
+  archive.read+workspace.write; cwd-contained path; dry_run/overwrite/
+  include_thumbnails/copy_reference args; export_media safe report; tests 48,
+  mypy 27.
+- Approval dispatcher; overwrite=false returns report ok with failed; export
+  ignores archive read ACL (backup all media); reference fail-closed.
