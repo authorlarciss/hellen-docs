@@ -3339,3 +3339,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   64, mypy 36.
 - No conditionals/loops/filters/escaping; no auto-apply/rollback; preview
   doesn't flag schema-only changes if values valid; foreign template_id fails.
+
+
+## Notes template persistence and tools
+
+- `hellen-notes` `86e2af2`: template_fields facet/persistence; notes.create_template
+  WRITE/approval dynamic kind registration; notes.render_template READ ACL;
+  notes.create derives kind from template_id; tests 71, mypy 37.
+- Description not persisted; create schema still requires kind/title so schema
+  validator may reject kind-less create; no rollback on sync failure; legacy
+  template without template_fields not renderable.
