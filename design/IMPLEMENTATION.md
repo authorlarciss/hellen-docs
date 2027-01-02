@@ -3282,3 +3282,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   import; owner/author_character auto; tests 45, mypy 31.
 - approval_only trusts dispatcher approval_id; clarification create-only;
   import checks planned kinds not side-effect kinds; other repos not changed.
+
+
+## Notes Obsidian export
+
+- `hellen-notes` `2a7360d`: export_vault templates/notes/dynamic/clarification
+  exact body + legacy_source frontmatter; excludes links/apps; dry-run default;
+  no silent overwrite; path traversal validation; report safe; CLI; tests 53,
+  mypy 33; Book1 subset exact roundtrip/import counts.
+- No .obsidian config/plugin export; BOM/empty frontmatter delimiters not exact;
+  source_path required; created notes get <slug>.md facet.
