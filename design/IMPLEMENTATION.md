@@ -3321,3 +3321,11 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   mypy 27.
 - Approval dispatcher; overwrite=false returns report ok with failed; export
   ignores archive read ACL (backup all media); reference fail-closed.
+
+
+## Packaged media unsorted agent smoke
+
+- `hellen-desk` `smoke-media-unsorted-e2e.py`: packaged 0.4.87 sidecar;
+  fake model approved media.import inbox photo -> needs_review -> query entity;
+  second turn approved media.update status curated/category Nature/subcategory/
+  tags/description -> rev 2 verified; no raw bytes. Passed.

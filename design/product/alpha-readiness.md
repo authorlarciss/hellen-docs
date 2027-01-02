@@ -143,3 +143,11 @@ Packaged sidecar fake-model approved `media.import` on 4 real files:
 2 videos from `VT Unknown`, 2 photos from `PTR Nature`; copy+probe+thumbnails;
 result 4 `hellen.media.*` entities (photo+video), original/thumbnail artifacts,
 probe axes; source files untouched. Full 8.5GB import not run.
+
+
+## Packaged media unsorted agent smoke (0.4.87)
+
+`hellen-desk/scripts/smoke-media-unsorted-e2e.py`:
+approved `media.import` on inbox file (needs_review) -> `media.update`
+classification (curated, category/subcategory/tags/description) -> rev bump.
+Verifies unsorted agent flow through packaged tool path.
