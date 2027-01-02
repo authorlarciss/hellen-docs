@@ -3359,3 +3359,14 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   counts; tests 73, mypy 38.
 - Inline code not excluded; block id limited; heading last segment lenient;
   missing_anchor counted separately.
+
+
+## Media tools archive_policy enforcement
+
+- `hellen-media` `2d92286`: media.find/read/update/import/export enforce
+  allowed archives/kinds/read_mode/write_mode; restricted read fail-closed
+  (media no visibility); hidden not_found no leak; approval_only approval_id;
+  edit_own/append_clarification deny media writes; export/import whole-plan
+  fail-closed; tests 52, mypy 28.
+- Policy at tool layer only; library export/apply_import no policy; approval
+  gate dispatcher; update denied kind generic permission_denied.
