@@ -3349,3 +3349,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
 - Description not persisted; create schema still requires kind/title so schema
   validator may reject kind-less create; no rollback on sync failure; legacy
   template without template_fields not renderable.
+
+
+## Notes missing-anchor detection
+
+- `hellen-notes` `31dbbe0`: link_status missing_anchor; ATX headings and ^block
+  anchor check against target body; fenced code ignored; target ref retained;
+  warning missing_anchor:<target>; precedence unresolved/ambiguous; report
+  counts; tests 73, mypy 38.
+- Inline code not excluded; block id limited; heading last segment lenient;
+  missing_anchor counted separately.
