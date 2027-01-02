@@ -684,3 +684,21 @@ Known caveats:
 - config/status script includes hellen-notes/hellen-media; repos have no remote.
 - next: notes template apply/render/version migration; media unsorted/agent UI;
   notes/media UI; session topics/no-cwd; unified UX.
+
+
+## Handoff 2027-01-06 (после 0.4.84, full sweep)
+
+- релиз 0.4.84: UI 0.4.19, desk 0.4.84, capabilities=42;
+- full sweep passed: alphabet/axis/storage/agora/harness/runtime/notes/media/UI;
+  storage skip unavailable hnswlib branch; harness 2 skips X11/ST;
+- added since 0.4.80:
+  - notes plugin: apply imports, NoteLink entities, tools find/read/create/
+    update/import_obsidian, runtime/sidecar wiring, packaged Book1 smoke;
+  - media plugin: dry-run importer, apply copy/reference/dedup, ffprobe
+    enrichment, thumbnails, tools find/read/import/update, runtime/sidecar
+    wiring, packaged real media pilot;
+  - ToolLoop context archive_engine/storage;
+  - session topics/pinning backend + runtime API;
+  - real media pilot subset 4 files; Book1 packaged notes smoke 155/36.
+- remaining: no-workspace sessions/character ACL; notes template render/migration;
+  media unsorted/agent UX; notes/media UI; unified UX/user E2E.
