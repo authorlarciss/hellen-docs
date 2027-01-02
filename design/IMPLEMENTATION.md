@@ -3193,3 +3193,13 @@ ready `api_url`/health/capabilities, agents API + ProjectScope.
   axes/fields; ArchiveSessionStore topics CRUD/move/delete->Unsorted/pin/unpin/
   list ordering; legacy unsorted; archive isolation/reopen; tests, mypy 279.
 - cwd still required (no-workspace flow not supported yet); no runtime API/UI.
+
+
+## Session topics runtime API
+
+- `hellen-runtime` `9c3fddf`: /api/v1/session-topics CRUD/pin/delete;
+  sessions topic/pin/filter; create topic_id; scopes/allowlist; delete topic
+  Unsorted; tests 310, mypy 150.
+- Runtime uses private sessions._log._store; topic/session owner isolation only
+  archive/allowlist; create topic race caveat; PATCH pinned no auto order;
+  session_pinned searchable axis added.
